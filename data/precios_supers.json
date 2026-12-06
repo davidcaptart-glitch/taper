@@ -2,7 +2,7 @@
  "supers": {
   "condis": {
    "nombre": "Condis",
-   "fecha": "2026-11-29",
+   "fecha": "2026-12-06",
    "productos": {
     "arroz": {
      "precio": 1.19,
@@ -10,8 +10,8 @@
      "nombre": "Arroz Condis Extra 1 Kg",
      "aprox": false,
      "url": "https://compraonline.condis.es/arroz-condis-extra-1-kg/p/103009/es_ES",
-     "anterior": 1.3,
-     "fecha": "2026-11-29"
+     "anterior": 1.19,
+     "fecha": "2026-12-06"
     },
     "pasta": {
      "precio": 0.8,
@@ -20,7 +20,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pasta-condis-macarrones-500-g/p/121147/es_ES",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espaguetis": {
      "precio": 0.8,
@@ -29,7 +29,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pasta-condis-spagueti-500-g/p/121146/es_ES",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cuscus": {
      "precio": 1.99,
@@ -38,7 +38,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/cous-cous-gallo--500-g/p/123090/es_ES",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lentejas": {
      "precio": 0.85,
@@ -47,7 +47,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/lentejas-extra-condis-cocidas-400-g/p/511046/es_ES",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "garbanzos": {
      "precio": 0.75,
@@ -56,7 +56,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/garbanzos-extra-condis-cocidos-400-g/p/511045/es_ES",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias": {
      "precio": 0.79,
@@ -65,7 +65,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/alubias-extra-condis-cocidas-blanca-400-g/p/511044/es_ES",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_tri": {
      "precio": 1.01,
@@ -74,7 +74,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tomate-condis-triturado-800-g/p/524000/es_ES",
      "anterior": 1.01,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "atun": {
      "precio": 2.39,
@@ -83,7 +83,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/atún-claro-condis-en-aceite-girasol--3-x-52-g/p/536029/es_ES",
      "anterior": 2.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "maiz": {
      "precio": 1.59,
@@ -92,7 +92,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/maiz-condis-dulce-140grs-x-3-unidades/p/518012/es_ES",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortillas": {
      "precio": 1.0,
@@ -101,7 +101,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tortillas-dulcesol-trigo-6-unidad/p/116388/es_ES",
      "anterior": 1.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla": {
      "precio": 1.39,
@@ -110,7 +110,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/cebolla-condis-bolsa-1-kg/p/191095/es_ES",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patata": {
      "precio": 4.75,
@@ -119,7 +119,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/patata-condis-versátil-bolsa-3-kg/p/191640/es_ES",
      "anterior": 4.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "boniato": {
      "precio": 1.23,
@@ -128,7 +128,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/boniato-2-unidades-700g-aprox./p/190060/es_ES",
      "anterior": 1.23,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ajo": {
      "precio": 1.99,
@@ -137,7 +137,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/ajos-condis-morados-220-g/p/191203/es_ES",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pechuga": {
      "precio": 3.98,
@@ -146,16 +146,16 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/pechuga-de-pollo-fileteada-400-g-aprox./p/15064/es_ES",
      "anterior": 3.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "muslos": {
-     "precio": 3.7,
+     "precio": 3.9,
      "envase": 400,
      "nombre": "Muslo De Pollo Deshuesado 400 G",
      "aprox": true,
      "url": "https://compraonline.condis.es/muslo-de--pollo-deshuesado-400-g/p/15218/es_ES",
      "anterior": 3.7,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada": {
      "precio": 4.75,
@@ -164,7 +164,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/preparado-cal-mallafré-de-carne-picada-mixta-400-g/p/12155/es_ES",
      "anterior": 4.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lomo": {
      "precio": 5.36,
@@ -173,7 +173,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/lomo-de-cerdo-duroc-50%-condis-fileteado-420-g-aprox./p/12559/es_ES",
      "anterior": 5.36,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger": {
      "precio": 2.49,
@@ -182,7 +182,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/burger-de-pollo-tradicional-200-g/p/15532/es_ES",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salmon": {
      "precio": 7.59,
@@ -191,7 +191,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/lomos-condis-salmon-con-piel-250-g/p/182871/es_ES",
      "anterior": 7.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "merluza": {
      "precio": 5.69,
@@ -200,7 +200,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tronquito-condis-merluza-640-g/p/182759/es_ES",
      "anterior": 5.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gambas": {
      "precio": 14.95,
@@ -209,7 +209,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/gamba-pelada-gr-bolsa/p/492089/es_ES",
      "anterior": 14.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calamar": {
      "precio": 5.49,
@@ -218,16 +218,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/anilla-condis-de-pota-360-g/p/182762/es_ES",
      "anterior": 5.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "brocoli": {
-     "precio": 2.49,
+     "precio": 2.99,
      "envase": 360,
      "nombre": "Brócoli Findus 360 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/brócoli-findus-360-g/p/180114/es_ES",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espinacas": {
      "precio": 2.89,
@@ -236,7 +236,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/espinacas-findus-hojas-400-g/p/180216/es_ES",
      "anterior": 2.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "judias": {
      "precio": 1.79,
@@ -245,7 +245,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/judías-verdes-condis-redondas-troceadas-1-kg/p/180091/es_ES",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salteado": {
      "precio": 1.17,
@@ -254,7 +254,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salteado-condis-tradicional-450-g/p/180110/es_ES",
      "anterior": 1.17,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guisantes": {
      "precio": 1.89,
@@ -263,7 +263,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/guisantes-condis--1-kg/p/180072/es_ES",
      "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "huevos": {
      "precio": 4.09,
@@ -272,7 +272,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/huevos-condis-gallina-criada-en-suelo-l-12-unidades/p/170606/es_ES",
      "anterior": 4.09,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso": {
      "precio": 1.99,
@@ -281,25 +281,25 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/queso-rallado-condis-mozzarella-200-g/p/345019/es_ES",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pimiento": {
-     "precio": 2.57,
-     "envase": 651,
+     "precio": 2.92,
+     "envase": 650,
      "nombre": "Pimiento Rojo 2 Unidades 650G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/pimiento-rojo-2-unidades-650g-aprox./p/191688/es_ES",
-     "anterior": 2.27,
-     "fecha": "2026-11-29"
+     "anterior": 2.57,
+     "fecha": "2026-12-06"
     },
     "calabacin": {
-     "precio": 1.17,
+     "precio": 1.77,
      "envase": 600,
      "nombre": "Calabacín 2 Unidades 600G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/calabacín-2-unidades-600g-aprox./p/191089/es_ES",
      "anterior": 1.17,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "zanahoria": {
      "precio": 0.99,
@@ -308,16 +308,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/zanahoria-condis-bolsa-500-g/p/191086/es_ES",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate": {
-     "precio": 1.74,
+     "precio": 1.58,
      "envase": 699,
      "nombre": "Tomate De Pera 6 Unidades 700G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/tomate-de-pera-6-unidades-700g-aprox./p/191825/es_ES",
-     "anterior": 2.07,
-     "fecha": "2026-11-29"
+     "anterior": 1.74,
+     "fecha": "2026-12-06"
     },
     "ensalada": {
      "precio": 2.75,
@@ -326,7 +326,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/ensalada-hc-maxi-gourmet-300-g/p/194454/es_ES",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "champi": {
      "precio": 1.95,
@@ -335,16 +335,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/champiñón-condis-laminado-bandeja-250-g/p/191083/es_ES",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "limon": {
-     "precio": 0.65,
+     "precio": 0.62,
      "envase": 250,
      "nombre": "Limón 2 Unidades 250G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/limón-2-unidades-250g-aprox./p/190485/es_ES",
      "anterior": 0.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "yogur": {
      "precio": 0.88,
@@ -353,7 +353,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/yogur-alteza-natural-4-x-125-g/p/782162/es_ES",
      "anterior": 0.88,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_rallado": {
      "precio": 0.59,
@@ -362,7 +362,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pan-condis-rallado-500-g/p/119007/es_ES",
      "anterior": 0.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamon": {
      "precio": 2.29,
@@ -380,7 +380,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pasta-condis-fideo-cazuela-n-4-500-g/p/121148/es_ES",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pollo": {
      "precio": 0.8,
@@ -389,7 +389,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/caldo-condis-pollo-brik-1-l/p/116056/es_ES",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pescado": {
      "precio": 1.39,
@@ -398,7 +398,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/caldo-condis-pescado-1-l/p/116371/es_ES",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo": {
      "precio": 6.48,
@@ -407,7 +407,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/filete-extrafino-pechuga-pavo-500g-aprox./p/15676/es_ES",
      "anterior": 6.48,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger_pavo": {
      "precio": 2.25,
@@ -416,7 +416,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/burger-pavo-y-espinacas-240g/p/15549/es_ES",
      "anterior": 2.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ternera": {
      "precio": 10.33,
@@ -425,7 +425,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/bistec-1ªb--ternera-cortado-450-g/p/11434/es_ES",
      "anterior": 10.33,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lasana": {
      "precio": 1.75,
@@ -434,7 +434,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/lasaña-gallo-placas-horno-224-g/p/121985/es_ES",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacalao": {
      "precio": 8.69,
@@ -443,7 +443,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/filetes-condis-bacalao-300-g/p/182869/es_ES",
      "anterior": 8.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nata": {
      "precio": 1.8,
@@ -452,7 +452,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/nata-cocina-condis-15%-200-ml-3-unidades/p/304018/es_ES",
      "anterior": 1.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mostaza": {
      "precio": 3.65,
@@ -461,7 +461,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/mostaza-maille-dijon-original-215-g/p/110015/es_ES",
      "anterior": 3.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "edamame": {
      "precio": 2.6,
@@ -470,16 +470,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/edamame-sushi-king-bolsa-400-g/p/781951/es_ES",
      "anterior": 2.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "esparragos": {
-     "precio": 5.99,
+     "precio": 5.49,
      "envase": 250,
      "nombre": "Espárragos Trigueros 250 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/espárragos--trigueros-250-g/p/191149/es_ES",
      "anterior": 5.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bonito": {
      "precio": 5.25,
@@ -488,7 +488,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/bonito-condis-aceite-oliva-140-g/p/536167/es_ES",
      "anterior": 5.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caballa": {
      "precio": 1.65,
@@ -497,7 +497,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/filete-caballa-alteza-aceite-oliva-65-g/p/545087/es_ES",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sardinas": {
      "precio": 1.59,
@@ -506,7 +506,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/sardina-alteza-aceite-oliva-84-g/p/545088/es_ES",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_integral": {
      "precio": 0.9,
@@ -515,16 +515,16 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/pan-molde-condis-integral-460-g/p/213154/es_ES",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "langostinos": {
-     "precio": 5.29,
+     "precio": 4.99,
      "envase": 280,
      "nombre": "Colas Royal De Langostinos 280 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/colas-royal-de-langostinos-280-g/p/182552/es_ES",
      "anterior": 5.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanadilla": {
      "precio": 1.25,
@@ -542,7 +542,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/hummus-condis-receta-clásica-200-g/p/122218/es_ES",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "noquis": {
      "precio": 1.09,
@@ -551,16 +551,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/gnocchi-condis-patata-500-g/p/121847/es_ES",
      "anterior": 1.09,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "berenjena": {
-     "precio": 1.37,
+     "precio": 1.53,
      "envase": 699,
      "nombre": "Berenjena 2 Unidades 700G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/berenjena-2-unidades-700g-aprox./p/191050/es_ES",
-     "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "anterior": 1.37,
+     "fecha": "2026-12-06"
     },
     "quinoa": {
      "precio": 1.56,
@@ -569,7 +569,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/quinoa-blanca-y-roja-brillante-250-g/p/103051/es_ES",
      "anterior": 1.56,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "copos_maiz": {
      "precio": 1.55,
@@ -578,7 +578,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/cereales-condis-corn-flakes-500-g/p/121466/es_ES",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pesto": {
      "precio": 2.53,
@@ -587,7 +587,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salsa-gallo-pesto-190-g/p/110265/es_ES",
      "anterior": 2.53,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salchichas": {
      "precio": 0.79,
@@ -596,7 +596,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salchichas-campofrio-frankfurt-140-g/p/370075/es_ES",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pina": {
      "precio": 2.59,
@@ -605,7 +605,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/piña-condis-en-su-jugo-3-unidades/p/509076/es_ES",
      "anterior": 2.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "leche": {
      "precio": 0.87,
@@ -614,7 +614,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/leche-condis-semidesnatada-1-l/p/704048/es_ES",
      "anterior": 0.87,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calabaza": {
      "precio": 2.99,
@@ -632,7 +632,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/alvalle-gazpacho-original-1l/p/117109/es_ES",
      "anterior": 3.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "anacardos": {
      "precio": 3.38,
@@ -641,7 +641,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/anacardo-crudo-200g/p/190303/es_ES",
      "anterior": 3.38,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "feta": {
      "precio": 3.35,
@@ -650,16 +650,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/queso-feta-patros-griego-150-g/p/320032/es_ES",
      "anterior": 3.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "manzana": {
-     "precio": 1.43,
-     "envase": 799,
+     "precio": 1.8,
+     "envase": 800,
      "nombre": "Manzana Golden 4 Unidades 800G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/manzana-golden-4-unidades-800g-aprox./p/190530/es_ES",
-     "anterior": 1.8,
-     "fecha": "2026-11-29"
+     "anterior": 1.43,
+     "fecha": "2026-12-06"
     },
     "pan_burger": {
      "precio": 0.85,
@@ -668,7 +668,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/bocatas-condis-burger-4-unidades-300-g/p/211096/es_ES",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_frito": {
      "precio": 0.99,
@@ -677,7 +677,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tomate-condis-frito-vidrio-560-g/p/524086/es_ES",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "avena": {
      "precio": 1.99,
@@ -686,7 +686,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/copos-avena-kollin-suaves-500-g/p/122224/es_ES",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "platano": {
      "precio": 1.56,
@@ -695,16 +695,16 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/banana-extra-4-unidades-800g-aprox./p/190675/es_ES",
      "anterior": 1.56,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "naranja": {
-     "precio": 2.99,
-     "envase": 1201,
+     "precio": 3.54,
+     "envase": 1200,
      "nombre": "Naranja De Mesa 4 Unidades 1200G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/naranja-de-mesa-4-unidades-1200g-aprox./p/190579/es_ES",
-     "anterior": 3.35,
-     "fecha": "2026-11-29"
+     "anterior": 2.99,
+     "fecha": "2026-12-06"
     },
     "mandarina": {
      "precio": 3.39,
@@ -721,35 +721,35 @@
      "nombre": "Kiwi Zespri 4 Unidades 500G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/kiwi-zespri-4-unidades-500g-aprox./p/190003/es_ES",
-     "anterior": 3.0,
-     "fecha": "2026-11-29"
+     "anterior": 3.48,
+     "fecha": "2026-12-06"
     },
     "pera": {
-     "precio": 1.83,
+     "precio": 1.99,
      "envase": 799,
      "nombre": "Pera Conferencia Importación 4 Unidades 800G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/pera-conferencia-importación-4-unidades-800g-aprox./p/190655/es_ES",
      "anterior": 1.83,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aguacate": {
-     "precio": 3.82,
+     "precio": 4.37,
      "envase": 550,
      "nombre": "Aguacate 2 Unidades 550G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/aguacate-2-unidades-550g-aprox./p/190015/es_ES",
      "anterior": 3.82,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepino": {
-     "precio": 1.17,
-     "envase": 600,
+     "precio": 1.67,
+     "envase": 601,
      "nombre": "Pepino 2 Unidades 600G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/pepino-2-unidades-600g-aprox./p/191680/es_ES",
-     "anterior": 1.37,
-     "fecha": "2026-11-29"
+     "anterior": 1.17,
+     "fecha": "2026-12-06"
     },
     "frutos_rojos": {
      "precio": 2.25,
@@ -758,7 +758,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/frutos-iammi-rojos-congelados-300-g/p/182935/es_ES",
      "anterior": 2.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_fresco": {
      "precio": 1.25,
@@ -767,7 +767,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/queso-condis-fresco-pack-4-unidades-250-g/p/315106/es_ES",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_lonchas": {
      "precio": 2.45,
@@ -776,16 +776,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/queso-condis-tierno-lonchas-200-g/p/325283/es_ES",
      "anterior": 2.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo_fiambre": {
-     "precio": 3.69,
+     "precio": 3.99,
      "envase": 340,
      "nombre": "Pechuga De Pavo Elpozo Bienstar Reducido En Sal 340 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/pechuga-de-pavo-elpozo-bienstar-reducido-en-sal-340-g/p/355530/es_ES",
      "anterior": 3.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "serrano": {
      "precio": 3.19,
@@ -794,7 +794,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/jamón-serrano-condis-finas-lonchas-150-g/p/431064/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "kefir": {
      "precio": 1.75,
@@ -803,7 +803,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/kéfir-alteza-natural-500-g/p/782272/es_ES",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "crema_cacahuete": {
      "precio": 3.25,
@@ -812,7 +812,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/crema-we-natural-cacahuete-475-g/p/110438/es_ES",
      "anterior": 3.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacao": {
      "precio": 6.75,
@@ -821,7 +821,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/cacao-valor-natural-100%-250-g/p/206092/es_ES",
      "anterior": 6.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "miel": {
      "precio": 2.95,
@@ -830,7 +830,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/miel-alteza-antigoteo-500-g/p/217337/es_ES",
      "anterior": 2.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mermelada": {
      "precio": 1.49,
@@ -839,7 +839,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/mermelada-condis-fresa-sin-azúcar-350-g/p/506202/es_ES",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nueces": {
      "precio": 3.39,
@@ -848,7 +848,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/nuez-pelada-200g/p/190195/es_ES",
      "anterior": 3.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "almendras": {
      "precio": 3.79,
@@ -857,7 +857,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/almendra-cruda-200g/p/190301/es_ES",
      "anterior": 3.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasas": {
      "precio": 1.59,
@@ -866,7 +866,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/pasas-sultanas-200g/p/190202/es_ES",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chia": {
      "precio": 1.95,
@@ -875,7 +875,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/chia-sos-vidasana-200-g/p/103055/es_ES",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortitas_arroz": {
      "precio": 1.1,
@@ -884,7 +884,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tortitas-alteza-arroz-con-sal-130-g/p/125493/es_ES",
      "anterior": 1.1,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tofu": {
      "precio": 3.75,
@@ -893,7 +893,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tofu-bio-casa-amella-fresco-250-g/p/125293/es_ES",
      "anterior": 3.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "soja_texturizada": {
      "precio": 2.75,
@@ -902,7 +902,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/soja-luengo-texturizada-200-g/p/104041/es_ES",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_verduras": {
      "precio": 0.82,
@@ -911,7 +911,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/caldo-condis-deshidratado-verduras-12-pastillas/p/116270/es_ES",
      "anterior": 0.82,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_soja": {
      "precio": 5.39,
@@ -920,7 +920,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salsa-kikkoman-soja-250-ml/p/110273/es_ES",
      "anterior": 5.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina_garbanzo": {
      "precio": 1.95,
@@ -929,7 +929,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/harina-las-panaeras-garbanzos-500-g/p/491953/es_ES",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bebida_soja": {
      "precio": 0.79,
@@ -938,7 +938,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/bebida-vegana-condis-soja-1-l/p/210719/es_ES",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina": {
      "precio": 0.72,
@@ -947,7 +947,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/harina-trigo-condis-1-kg/p/118010/es_ES",
      "anterior": 0.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa": {
      "precio": 2.23,
@@ -956,16 +956,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/alcachofa-condis-troceada-400-g/p/180101/es_ES",
      "anterior": 2.23,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "repollo": {
-     "precio": 0.89,
-     "envase": 748,
+     "precio": 0.97,
+     "envase": 752,
      "nombre": "1/2 Col Repollo 750 G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/1/2-col-repollo-750-g-aprox./p/191125/es_ES",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_pita": {
      "precio": 2.6,
@@ -974,7 +974,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pan-de-pita-star-6-unidades/p/217004/es_ES",
      "anterior": 2.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceitunas": {
      "precio": 1.95,
@@ -983,16 +983,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/aceitunas-excelencia-negra-rodajas-150-g/p/725303/es_ES",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcaparras": {
-     "precio": 1.65,
+     "precio": 1.89,
      "envase": 60,
      "nombre": "Alcaparra Serpis Encurtidos 60 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/alcaparra-serpis-encurtidos-60-g/p/529054/es_ES",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacahuetes": {
      "precio": 1.5,
@@ -1001,7 +1001,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/cacahuete-pelado-200-g/p/190193/es_ES",
      "anterior": 1.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pipas_calabaza": {
      "precio": 2.6,
@@ -1010,16 +1010,16 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/pipas-de-calabaza-peladas-200g/p/190204/es_ES",
      "anterior": 2.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_cherry": {
-     "precio": 1.69,
+     "precio": 1.79,
      "envase": 250,
      "nombre": "Tomate Cherry Pera 250 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/tomate-cherry-pera-250-g/p/191147/es_ES",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "rucula": {
      "precio": 1.89,
@@ -1028,7 +1028,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/ensalada-hc-rucula-100-g/p/194453/es_ES",
      "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa_bote": {
      "precio": 2.15,
@@ -1037,7 +1037,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/corazones-de-alcachofa-condis-12/16-extra-165-g/p/502079/es_ES",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mango": {
      "precio": 1.55,
@@ -1046,7 +1046,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/mango-450g-aprox./p/190516/es_ES",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "remolacha": {
      "precio": 0.99,
@@ -1055,7 +1055,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/remolacha-cocida-y-pelada-500-g/p/191750/es_ES",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "piquillo": {
      "precio": 1.25,
@@ -1064,7 +1064,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pimientos-condis-piquillo-tiras-220-g/p/508124/es_ES",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_jyq": {
      "precio": 3.19,
@@ -1073,7 +1073,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pack-pizza-tarradellas-jamón-y-queso-450-g/p/181324/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_barbacoa": {
      "precio": 3.19,
@@ -1082,7 +1082,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-barbacoa-440-g/p/181266/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_4quesos": {
      "precio": 3.19,
@@ -1091,7 +1091,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-4-quesos-450-g/p/181067/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_carbonara": {
      "precio": 3.19,
@@ -1100,7 +1100,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-carbonara-450-g/p/181321/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pepperoni": {
      "precio": 3.19,
@@ -1109,7 +1109,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-pepperoni-400-g/p/181264/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_atunbacon": {
      "precio": 3.19,
@@ -1118,7 +1118,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-atún-y-bacon-450-g/p/181054/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pollobacon": {
      "precio": 3.19,
@@ -1127,7 +1127,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-pollo-410-g/p/181795/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_serrana": {
      "precio": 3.19,
@@ -1136,7 +1136,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradellas-jamón-serrano-410-g/p/181703/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_frankfurt": {
      "precio": 3.19,
@@ -1145,7 +1145,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pizza-tarradella-frankfurt-420-g/p/182901/es_ES",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patatas_fritas": {
      "precio": 1.69,
@@ -1154,7 +1154,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/patatas-condis-prefritas-1-kg/p/180073/es_ES",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_perrito": {
      "precio": 0.9,
@@ -1163,7 +1163,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/bocatas-condis-hot-dog-6-unidades-330-g/p/211095/es_ES",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frankfurt": {
      "precio": 2.55,
@@ -1172,7 +1172,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salchichas-oscar-mayer-jumbo-classic-350-g/p/370922/es_ES",
      "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cheddar": {
      "precio": 2.15,
@@ -1190,7 +1190,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/bacon-condis-ahumado-200-g/p/325983/es_ES",
      "anterior": 2.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guanciale": {
      "precio": 2.99,
@@ -1199,7 +1199,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/tiras-bacon-petali-di-guanciale-100-g/p/325905/es_ES",
      "anterior": 2.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nachos": {
      "precio": 1.65,
@@ -1208,7 +1208,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/nachos-zanuy-sal-200-g/p/116336/es_ES",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guacamole": {
      "precio": 1.99,
@@ -1217,7 +1217,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/guacamole--suave-200-g/p/194337/es_ES",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_barbacoa": {
      "precio": 3.49,
@@ -1226,7 +1226,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salsa-heinz-bbq-classic-400-g/p/110424/es_ES",
      "anterior": 3.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "san_jacobos": {
      "precio": 5.75,
@@ -1235,7 +1235,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/san-jacobo-cocinera--310-g/p/181181/es_ES",
      "anterior": 5.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_pizza": {
      "precio": 1.15,
@@ -1244,7 +1244,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/masa-pizza-condis-refrigerada-260-g/p/122140/es_ES",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mozzarella_fresca": {
      "precio": 1.59,
@@ -1253,16 +1253,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/mozzarella-bianca-fresca-125-g/p/325970/es_ES",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alas_pollo": {
-     "precio": 2.17,
-     "envase": 549,
+     "precio": 3.02,
+     "envase": 550,
      "nombre": "Alas De Pollo 550 G",
      "aprox": true,
      "url": "https://compraonline.condis.es/alas--de-pollo-550-g/p/15066/es_ES",
-     "anterior": 2.89,
-     "fecha": "2026-11-29"
+     "anterior": 2.17,
+     "fecha": "2026-12-06"
     },
     "burger_vacuno": {
      "precio": 5.99,
@@ -1271,7 +1271,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/hamburguesa-cal-mallafré-100%-ternera-4-unidades/p/11095/es_ES",
      "anterior": 5.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceite_girasol": {
      "precio": 1.85,
@@ -1280,7 +1280,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/aceite-condis-girasol-1-l/p/102016/es_ES",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ketchup": {
      "precio": 1.14,
@@ -1289,7 +1289,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/kétchup-condis-pet-560-g/p/110391/es_ES",
      "anterior": 1.14,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mayonesa": {
      "precio": 1.39,
@@ -1298,7 +1298,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/mayonesa-alteza-frasco-450-ml/p/110528/es_ES",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alioli": {
      "precio": 1.95,
@@ -1307,7 +1307,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salsa-chovi-allioli-pet-250-g/p/110259/es_ES",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chorizo": {
      "precio": 3.29,
@@ -1316,7 +1316,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/chorizo-condis-dulce-280-g/p/424431/es_ES",
      "anterior": 3.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mantequilla": {
      "precio": 3.55,
@@ -1324,8 +1324,8 @@
      "nombre": "Mantequilla Asturiana Barqueta S/Sal 250 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/mantequilla-asturiana-barqueta-s/sal-250-g/p/303015/es_ES",
-     "anterior": 3.89,
-     "fecha": "2026-11-29"
+     "anterior": 3.55,
+     "fecha": "2026-12-06"
     },
     "grana_padano": {
      "precio": 2.75,
@@ -1333,8 +1333,8 @@
      "nombre": "Queso Galbani Grana Padano Rallado 60 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/queso-galbani-grana-padano-rallado-60-g/p/325662/es_ES",
-     "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "anterior": 2.75,
+     "fecha": "2026-12-06"
     },
     "pan_molde": {
      "precio": 0.85,
@@ -1343,7 +1343,7 @@
      "aprox": true,
      "url": "https://compraonline.condis.es/pan-molde-condis-blanco-460-g/p/213155/es_ES",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepinillos": {
      "precio": 1.39,
@@ -1352,7 +1352,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/pepinillos-condis-pequeños-especiados-230-g/p/529061/es_ES",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_burger": {
      "precio": 2.65,
@@ -1361,7 +1361,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/salsa-hellmann's-burger-250-g/p/110084/es_ES",
      "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla_frita": {
      "precio": 4.99,
@@ -1370,7 +1370,7 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/cebolla-carmencita-frita-125-g/p/721091/es_ES",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sazonador_fajitas": {
      "precio": 1.39,
@@ -1379,16 +1379,16 @@
      "aprox": false,
      "url": "https://compraonline.condis.es/sazonador-old-el-paso-fajitas-30-g/p/116176/es_ES",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calamares_romana": {
-     "precio": 3.39,
+     "precio": 3.79,
      "envase": 400,
      "nombre": "Anillas Pescanova Romana Sin Gluten 400 G",
      "aprox": false,
      "url": "https://compraonline.condis.es/anillas-pescanova-romana-sin-gluten-400-g/p/182099/es_ES",
      "anterior": 3.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamoncitos": {
      "precio": 3.29,
@@ -1396,17 +1396,17 @@
      "nombre": "Jamoncitos De Pollo 550 G",
      "aprox": true,
      "url": "https://compraonline.condis.es/jamoncitos--de-pollo-550-g/p/15065/es_ES",
-     "anterior": 2.72,
-     "fecha": "2026-11-29"
+     "anterior": 3.29,
+     "fecha": "2026-12-06"
     },
     "carcasa_pollo": {
-     "precio": 1.49,
+     "precio": 1.75,
      "envase": 700,
      "nombre": "Carcasas De Pollo 700G Aprox.",
      "aprox": true,
      "url": "https://compraonline.condis.es/carcasas-de-pollo-700g-aprox./p/15073/es_ES",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     }
    },
    "fallos": [
@@ -2886,7 +2886,7 @@
   },
   "consum": {
    "nombre": "Consum",
-   "fecha": "2026-11-29",
+   "fecha": "2026-12-06",
    "productos": {
     "arroz": {
      "precio": 1.15,
@@ -2895,7 +2895,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/arroz-redondo-extra-origen-espana/7022762",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasta": {
      "precio": 1.2,
@@ -2904,7 +2904,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/macarrones-paquete/7259104",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espaguetis": {
      "precio": 1.2,
@@ -2913,7 +2913,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/spaghetti-paquete/7262488",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cuscus": {
      "precio": 1.99,
@@ -2922,7 +2922,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cous-cous/7427672",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lentejas": {
      "precio": 0.89,
@@ -2931,7 +2931,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/lenteja-pardina-cocida-frasco/7043982",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "garbanzos": {
      "precio": 0.8,
@@ -2940,7 +2940,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/garbanzo-cocido-frasco/7043987",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias": {
      "precio": 0.75,
@@ -2949,7 +2949,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/alubia-blanca-cocida-frasco/7043979",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_tri": {
      "precio": 1.0,
@@ -2958,7 +2958,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tomate-triturado-lata/7029213",
      "anterior": 1.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_frito": {
      "precio": 0.9,
@@ -2967,7 +2967,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tomate-frito-frasco/7029218",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "atun": {
      "precio": 2.7,
@@ -2976,7 +2976,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/atun-claro-aceite-girasol-pack-de-3/7046092",
      "anterior": 2.7,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "coco": {
      "precio": 1.4,
@@ -2985,7 +2985,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/jugo-de-coco-para-cocinar-lata/7311207",
      "anterior": 1.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "maiz": {
      "precio": 1.55,
@@ -2994,7 +2994,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/maiz-dulce-lata-pack-de-3/7301708",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortillas": {
      "precio": 1.5,
@@ -3003,7 +3003,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tortillas-wrap-de-trigo-6-unidades/7392264",
      "anterior": 1.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla": {
      "precio": 1.55,
@@ -3012,7 +3012,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cebolla-seca-malla-1-kg/76018",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patata": {
      "precio": 4.65,
@@ -3021,7 +3021,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/patata-espana-aptas-todo-uso-culinario/303677",
      "anterior": 4.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "boniato": {
      "precio": 2.55,
@@ -3030,7 +3030,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/boniato-rojo/179481",
      "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ajo": {
      "precio": 1.85,
@@ -3039,7 +3039,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/ajos-secos-malla/2600815",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pechuga": {
      "precio": 8.15,
@@ -3048,7 +3048,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/filetes-pechuga-de-pollo/601609",
      "anterior": 8.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "muslos": {
      "precio": 7.39,
@@ -3057,7 +3057,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/contramuslos-de-pollo-deshuesados/5948997",
      "anterior": 7.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada": {
      "precio": 3.29,
@@ -3066,7 +3066,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/preparado-picada-mixta/925594",
      "anterior": 3.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada_pollo": {
      "precio": 3.35,
@@ -3075,7 +3075,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/preparado-picada-pollo/7234300",
      "anterior": 3.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lomo": {
      "precio": 7.39,
@@ -3084,7 +3084,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/filetes-de-lomo-extrafinos/7450658",
      "anterior": 7.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger": {
      "precio": 2.65,
@@ -3093,7 +3093,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/burger-meat-pollo-4-unidades/7235617",
      "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salmon": {
      "precio": 21.9,
@@ -3102,7 +3102,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/porciones-de-salmon-rosado/7435563",
      "anterior": 21.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "merluza": {
      "precio": 5.39,
@@ -3111,7 +3111,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/filete-merluza-cabo-msc-sin-piel/7416498",
      "anterior": 5.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gambas": {
      "precio": 5.99,
@@ -3120,7 +3120,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/gambas-peladas-mediana/7424237",
      "anterior": 5.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calamar": {
      "precio": 5.0,
@@ -3129,7 +3129,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/calamar-troceado/7420177",
      "anterior": 5.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "brocoli": {
      "precio": 2.03,
@@ -3138,7 +3138,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/brocoli/7219483",
      "anterior": 2.03,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espinacas": {
      "precio": 1.05,
@@ -3147,7 +3147,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/espinacas-cortadas/7220650",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "judias": {
      "precio": 1.49,
@@ -3156,7 +3156,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/judia-fina-troceada/7220648",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salteado": {
      "precio": 1.19,
@@ -3165,7 +3165,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salteado-tradicional/7221612",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guisantes": {
      "precio": 1.78,
@@ -3174,7 +3174,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/guisantes-finos/7219512",
      "anterior": 1.78,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "huevos": {
      "precio": 3.05,
@@ -3183,7 +3183,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/huevos-l-grandes-docena/7098395",
      "anterior": 3.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso": {
      "precio": 1.6,
@@ -3192,7 +3192,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/mozzarella-rallada-especial-pizza/7036155",
      "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pimiento": {
      "precio": 3.29,
@@ -3200,17 +3200,17 @@
      "nombre": "Pimiento Rojo",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/pimiento-rojo/66290",
-     "anterior": 3.49,
-     "fecha": "2026-11-29"
+     "anterior": 3.29,
+     "fecha": "2026-12-06"
     },
     "calabacin": {
-     "precio": 1.59,
+     "precio": 1.9,
      "envase": 1000,
      "nombre": "Calabacín Verde",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/calabacin-verde/5526694",
-     "anterior": 1.9,
-     "fecha": "2026-11-29"
+     "anterior": 1.59,
+     "fecha": "2026-12-06"
     },
     "zanahoria": {
      "precio": 1.2,
@@ -3219,7 +3219,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/zanahoria-de-mesa-bolsa/4501508",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate": {
      "precio": 2.2,
@@ -3227,8 +3227,8 @@
      "nombre": "Tomate Pera",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/tomate-pera/63016",
-     "anterior": 2.4,
-     "fecha": "2026-11-29"
+     "anterior": 2.2,
+     "fecha": "2026-12-06"
     },
     "ensalada": {
      "precio": 0.85,
@@ -3237,7 +3237,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/ensalada-4-estaciones-bolsa/7054323",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "champi": {
      "precio": 6.6,
@@ -3246,7 +3246,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/champinon-laminado-peso-variable/7314896",
      "anterior": 6.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "limon": {
      "precio": 2.2,
@@ -3255,7 +3255,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/limon-malla/2124360",
      "anterior": 2.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "yogur": {
      "precio": 0.75,
@@ -3264,7 +3264,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/yogur-natural-pack-de-4-unidades/7340888",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_rallado": {
      "precio": 0.6,
@@ -3273,7 +3273,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pan-rallado-clasico-paquete/7050516",
      "anterior": 0.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamon": {
      "precio": 1.6,
@@ -3282,7 +3282,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/jamon-cocido-extra-finas-lonchas/7293749",
      "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fideos": {
      "precio": 1.2,
@@ -3291,16 +3291,16 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/fideo-4-paquete/7364979",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pollo": {
-     "precio": 0.75,
+     "precio": 0.7,
      "envase": 1000,
      "nombre": "Caldo Líquido Casero de Pollo  Brik 1 L",
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/caldo-liquido-casero-de-pollo-brik/7069292",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pescado": {
      "precio": 0.95,
@@ -3309,7 +3309,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/caldo-liquido-pescado-brik/7069297",
      "anterior": 0.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo": {
      "precio": 8.99,
@@ -3318,7 +3318,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/pechuga-de-pavo-fileteada/5848916",
      "anterior": 8.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger_pavo": {
      "precio": 2.75,
@@ -3327,7 +3327,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/burger-meat-pollo-y-pavo/7440449",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fideos_arroz": {
      "precio": 2.49,
@@ -3336,7 +3336,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tallarines-de-arroz/7250314",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "solomillo": {
      "precio": 8.19,
@@ -3345,7 +3345,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/solomillo-de-cerdo/3339975",
      "anterior": 8.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ternera": {
      "precio": 18.5,
@@ -3354,7 +3354,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/filete-1-de-anojo-plancha--freir/7307304",
      "anterior": 18.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias_rojas": {
      "precio": 1.59,
@@ -3363,7 +3363,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/alubia-roja-cocida-frasco/7022473",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lasana": {
      "precio": 1.65,
@@ -3372,7 +3372,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/lasana-facil-precocida-caja-18-placas/7024578",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacalao": {
      "precio": 7.99,
@@ -3381,7 +3381,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/porciones-de-bacalao-s-piel-en-su-punto-de-sal/7423465",
      "anterior": 7.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "emperador": {
      "precio": 16.55,
@@ -3390,7 +3390,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/rodaja-emperador/7434256",
      "anterior": 16.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "teriyaki": {
      "precio": 2.79,
@@ -3399,7 +3399,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-teriyaki-botella/7420656",
      "anterior": 2.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nata": {
      "precio": 1.85,
@@ -3408,7 +3408,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/nata-para-cocinar-minibrik-pack-de-3/7264096",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mostaza": {
      "precio": 3.69,
@@ -3417,7 +3417,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/mostaza-dijon-originale-frasco/382226",
      "anterior": 3.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "edamame": {
      "precio": 1.72,
@@ -3426,7 +3426,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/edamame-en-grano/7317956",
      "anterior": 1.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "esparragos": {
      "precio": 4.64,
@@ -3435,7 +3435,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/esparrago-verde/7352438",
      "anterior": 4.64,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bonito": {
      "precio": 1.85,
@@ -3444,7 +3444,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/bonito-del-norte-en-aceite-de-oliva/7462906",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caballa": {
      "precio": 2.9,
@@ -3453,7 +3453,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/filete-de-caballa-sur-aceite-de-oliva/7200199",
      "anterior": 2.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sardinas": {
      "precio": 2.15,
@@ -3462,7 +3462,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/sardinillas-en-aceite-de-oliva-pack-2/7325793",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_integral": {
      "precio": 0.9,
@@ -3471,7 +3471,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/pan-molde-100-integral-0-azucares-anadidos/7069800",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "langostinos": {
      "precio": 4.4,
@@ -3480,7 +3480,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cola-de-langostino-pelada-y-cruda/7407500",
      "anterior": 4.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanadilla": {
      "precio": 1.0,
@@ -3489,7 +3489,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/masa-empanadillas/7484483",
      "anterior": 1.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasta_lentejas": {
      "precio": 1.65,
@@ -3498,16 +3498,16 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pasta-de-lenteja-roja/7417186",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "hummus": {
-     "precio": 1.05,
+     "precio": 1.0,
      "envase": 220,
      "nombre": "Hummus Clásico 220 Gr",
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/hummus-clasico/7470284",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "noquis": {
      "precio": 1.0,
@@ -3516,7 +3516,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/gnocchis-patatas/7437283",
      "anterior": 1.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "berenjena": {
      "precio": 1.99,
@@ -3525,7 +3525,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/berenjena-negra/5526686",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "quinoa": {
      "precio": 1.55,
@@ -3534,7 +3534,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/quinoa-roja-y-blanca-vasitos/7270044",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "dorada": {
      "precio": 24.75,
@@ -3543,7 +3543,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/filete-de-dorada-crianza-de-espana/7269967",
      "anterior": 24.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "copos_maiz": {
      "precio": 2.15,
@@ -3552,7 +3552,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/corn-flakes-classic-sin-azucar-y-sin-gluten/7256873",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pesto": {
      "precio": 1.95,
@@ -3561,7 +3561,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-pesto/7283869",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salchichas": {
      "precio": 1.65,
@@ -3570,7 +3570,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salchichas-de-pavo-7-unidades/7105380",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pina": {
      "precio": 2.1,
@@ -3579,7 +3579,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pina-en-su-jugo-pack-de-3/7059426",
      "anterior": 2.1,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "leche": {
      "precio": 0.83,
@@ -3588,7 +3588,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/leche-semidesnatada-brik/7080604",
      "anterior": 0.83,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calabaza": {
      "precio": 1.82,
@@ -3597,7 +3597,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/calabaza-troceada-bandeja/7234552",
      "anterior": 1.82,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gazpacho": {
      "precio": 1.6,
@@ -3606,7 +3606,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/gazpacho-tradicional/7150308",
      "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tinta": {
      "precio": 2.15,
@@ -3615,7 +3615,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tinta-de-sepia-8-bolsitas/7017684",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "anacardos": {
      "precio": 2.7,
@@ -3624,7 +3624,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/anacardos-crudos/7442135",
      "anterior": 2.7,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "feta": {
      "precio": 3.15,
@@ -3633,7 +3633,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-feta-dop/7486850",
      "anterior": 3.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "manzana": {
      "precio": 2.69,
@@ -3642,7 +3642,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/manzana-golden-bolsa/7487775",
      "anterior": 2.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_burger": {
      "precio": 0.85,
@@ -3651,7 +3651,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pan-maxi-burger-4-unidades/7069821",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_barra": {
      "precio": 0.5,
@@ -3660,7 +3660,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/barra-de-pan-/7370323",
      "anterior": 0.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "avena": {
      "precio": 0.89,
@@ -3669,7 +3669,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/copos-de-avena/7427933",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "platano": {
      "precio": 1.55,
@@ -3678,16 +3678,16 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/banana/7243525",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "naranja": {
-     "precio": 2.15,
+     "precio": 1.95,
      "envase": 1000,
      "nombre": "Naranja",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/naranja/7149755",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mandarina": {
      "precio": 2.15,
@@ -3696,25 +3696,25 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/mandarina-granel/489831",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "kiwi": {
-     "precio": 4.65,
+     "precio": 3.35,
      "envase": 1000,
      "nombre": "Kiwi",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/kiwi/1934918",
      "anterior": 4.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pera": {
-     "precio": 2.49,
+     "precio": 2.35,
      "envase": 1000,
      "nombre": "Pera Conferencia",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/pera-conferencia/17210",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aguacate": {
      "precio": 5.6,
@@ -3723,16 +3723,16 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/aguacate-premadurado/53017",
      "anterior": 5.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepino": {
-     "precio": 1.85,
+     "precio": 1.99,
      "envase": 1000,
      "nombre": "Pepino",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/pepino/53512",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fresas": {
      "precio": 1.9,
@@ -3741,7 +3741,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/fresa-entera/7463214",
      "anterior": 1.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frutos_rojos": {
      "precio": 2.0,
@@ -3750,7 +3750,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/frutos-del-bosque/7317035",
      "anterior": 2.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_batido": {
      "precio": 1.79,
@@ -3759,7 +3759,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-fresco-batido/7452782",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_fresco": {
      "precio": 2.05,
@@ -3768,7 +3768,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-fresco-pack-de-2-unidades/7061252",
      "anterior": 2.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_lonchas": {
      "precio": 1.99,
@@ -3777,7 +3777,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-tierno-mezcla-lonchas/7142052",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo_fiambre": {
      "precio": 2.3,
@@ -3786,7 +3786,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pechuga-de-pavo-finas-lonchas/7069305",
      "anterior": 2.3,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "serrano": {
      "precio": 2.45,
@@ -3795,7 +3795,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/jamon-gran-reserva-finas-lonchas/7446115",
      "anterior": 2.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "kefir": {
      "precio": 1.5,
@@ -3804,7 +3804,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/kefir-natural-liquido/7357460",
      "anterior": 1.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "crema_cacahuete": {
      "precio": 2.85,
@@ -3813,7 +3813,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/crema-de-cacahuete/7345820",
      "anterior": 2.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacao": {
      "precio": 6.75,
@@ -3822,7 +3822,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cacao-puro-en-polvo-sin-azucar/7114630",
      "anterior": 6.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "miel": {
      "precio": 3.2,
@@ -3831,7 +3831,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/miel-milflores-dosificador/7028280",
      "anterior": 3.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mermelada": {
      "precio": 1.25,
@@ -3840,7 +3840,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/mermelada-fresa-0-azucares-anadidos/7185288",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nueces": {
      "precio": 2.4,
@@ -3849,7 +3849,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/nuez-grano-doypack/7375595",
      "anterior": 2.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "almendras": {
      "precio": 2.3,
@@ -3858,7 +3858,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/almendra-natural-piel-doy-pack/7368699",
      "anterior": 2.3,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasas": {
      "precio": 1.85,
@@ -3867,7 +3867,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pasas-sultanas/7452931",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chia": {
      "precio": 2.95,
@@ -3876,7 +3876,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/semillas-de-chia/7450166",
      "anterior": 2.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortitas_arroz": {
      "precio": 1.25,
@@ -3885,7 +3885,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tortitas-arroz-vitalday/7220833",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tofu": {
      "precio": 3.45,
@@ -3894,7 +3894,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tofu-bio/7300015",
      "anterior": 3.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "soja_texturizada": {
      "precio": 2.35,
@@ -3903,7 +3903,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/soja-texturizada-paquete/7312049",
      "anterior": 2.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_verduras": {
      "precio": 0.85,
@@ -3912,7 +3912,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/caldo-vegetal-12-pastillas/7421407",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_soja": {
      "precio": 1.2,
@@ -3921,7 +3921,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-soja/7468861",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina_garbanzo": {
      "precio": 1.69,
@@ -3930,7 +3930,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/harina-de-garbanzo-paquete/7321276",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "crema_soja": {
      "precio": 1.75,
@@ -3939,7 +3939,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/preparado-para-cocinar-vegetal-soja/7279511",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "seitan": {
      "precio": 3.69,
@@ -3948,7 +3948,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/seitan-bio/7374882",
      "anterior": 3.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bebida_soja": {
      "precio": 0.65,
@@ -3957,7 +3957,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/bebida-de-soja-con-calcio-brik/7113764",
      "anterior": 0.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina": {
      "precio": 0.72,
@@ -3966,7 +3966,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/harina-de-trigo-clasica/7426091",
      "anterior": 0.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tahini": {
      "precio": 2.95,
@@ -3975,7 +3975,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/crema-de-sesamo-tahini-tarro/7370930",
      "anterior": 2.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "setas": {
      "precio": 1.61,
@@ -3984,7 +3984,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salteado-setas/7392509",
      "anterior": 1.61,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa": {
      "precio": 2.65,
@@ -3993,7 +3993,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/alcachofa-troceada/7219504",
      "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "repollo": {
      "precio": 2.15,
@@ -4002,7 +4002,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/repollo-liso-partido/7156334",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_pita": {
      "precio": 1.75,
@@ -4011,7 +4011,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pan-de-pita-pack-de-6-unidades/7247294",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceitunas": {
      "precio": 1.99,
@@ -4020,7 +4020,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/aceitunas-negras-en-rodajas-tarro/7318426",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcaparras": {
      "precio": 1.35,
@@ -4029,7 +4029,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/alcaparras-en-vinagre-tarro/7242634",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacahuetes": {
      "precio": 1.05,
@@ -4038,7 +4038,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cacahuete-tostado-sin-sal-bolsa/7408474",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanada": {
      "precio": 1.45,
@@ -4056,7 +4056,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pipa-calabaza-pelada-cruda/7483852",
      "anterior": 1.7,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cogollos": {
      "precio": 1.19,
@@ -4065,7 +4065,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cogollos-3-unidades-peso-aprox-330-gr/2124386",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_cherry": {
      "precio": 2.2,
@@ -4074,7 +4074,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tomate-cherry-cubeta/7218167",
      "anterior": 2.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "rucula": {
      "precio": 0.85,
@@ -4083,7 +4083,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/rucula-bolsa/7216125",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa_bote": {
      "precio": 1.6,
@@ -4092,7 +4092,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/corazones-alcachofa-6-8-unidades/7443195",
      "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mango": {
      "precio": 2.9,
@@ -4101,7 +4101,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/mango/54346",
      "anterior": 2.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "remolacha": {
      "precio": 1.15,
@@ -4110,7 +4110,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/remolacha-cocida-y-pelada/7099880",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "piquillo": {
      "precio": 1.19,
@@ -4119,7 +4119,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pimientos-piquillo-entero-8-12-piezas-frasco/7044121",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_jyq": {
      "precio": 2.5,
@@ -4128,7 +4128,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-jamon-y-queso/7151343",
      "anterior": 2.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_barbacoa": {
      "precio": 2.5,
@@ -4137,7 +4137,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-barbacoa-al-horno-de-piedra/7168011",
      "anterior": 2.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_4quesos": {
      "precio": 2.9,
@@ -4146,7 +4146,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-4-quesos-al-horno-de-piedra/7142479",
      "anterior": 2.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_carbonara": {
      "precio": 2.9,
@@ -4155,7 +4155,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-carbonara-masa-fina/7203813",
      "anterior": 2.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pepperoni": {
      "precio": 2.6,
@@ -4164,7 +4164,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-pepperoni/7423965",
      "anterior": 2.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_atunbacon": {
      "precio": 2.9,
@@ -4173,7 +4173,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-atun-y-bacon/7142482",
      "anterior": 2.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pollobacon": {
      "precio": 3.19,
@@ -4182,7 +4182,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-pollo-y-bacon-con-masa-5-semillas/7317253",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_serrana": {
      "precio": 3.19,
@@ -4191,7 +4191,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pizza-jamon-serrano/7070753",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patatas_fritas": {
      "precio": 2.75,
@@ -4200,7 +4200,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/patatas-horno-extra-crujiente/7417413",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_brioche": {
      "precio": 1.89,
@@ -4209,7 +4209,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/p-hamburguesa-brioche-con-mantequilla-4-und/7356173",
      "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_perrito": {
      "precio": 0.9,
@@ -4218,7 +4218,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pan-hot-dog-6-unidades/7069826",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frankfurt": {
      "precio": 1.35,
@@ -4227,7 +4227,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salchichas-frankfurt-sabor-ahumado/7404408",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cheddar": {
      "precio": 2.39,
@@ -4236,7 +4236,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-cheddar-en-lonchas/7399249",
      "anterior": 2.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacon": {
      "precio": 1.85,
@@ -4245,7 +4245,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/bacon-en-lonchas/7154487",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guanciale": {
      "precio": 2.19,
@@ -4254,7 +4254,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/guanciale/7467582",
      "anterior": 2.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nachos": {
      "precio": 0.9,
@@ -4263,7 +4263,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/nachos-blancos-bolsa/7391829",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guacamole": {
      "precio": 1.8,
@@ -4281,7 +4281,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/jalapenos-en-rodajas-bote/7392231",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_barbacoa": {
      "precio": 1.15,
@@ -4290,7 +4290,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-barbacoa/7438518",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "san_jacobos": {
      "precio": 1.45,
@@ -4299,7 +4299,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/san-jacobos-4-unidades/7069859",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_pizza": {
      "precio": 1.2,
@@ -4308,7 +4308,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/masa-de-pizza-redonda/7195449",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mozzarella_fresca": {
      "precio": 0.9,
@@ -4317,7 +4317,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/queso-mozzarella-fresca/7173094",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alas_pollo": {
      "precio": 5.45,
@@ -4326,7 +4326,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/alas-partidas-de-pollo/7112365",
      "anterior": 5.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger_vacuno": {
      "precio": 4.2,
@@ -4335,7 +4335,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/burger-de-vacuno-4-unidades/7098734",
      "anterior": 4.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceite_girasol": {
      "precio": 1.85,
@@ -4344,7 +4344,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/aceite-de-girasol-botella/7285166",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ketchup": {
      "precio": 1.05,
@@ -4353,7 +4353,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/ketchup/7309383",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mayonesa": {
      "precio": 1.05,
@@ -4362,7 +4362,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/mayonesa-tarro/7399301",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alioli": {
      "precio": 1.65,
@@ -4371,7 +4371,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-allioli-pet/7262413",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_yogur": {
      "precio": 1.19,
@@ -4380,7 +4380,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-yogur/7309412",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "relleno_kebab": {
      "precio": 3.89,
@@ -4389,7 +4389,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/kebab-loncheado-pollo/7337280",
      "anterior": 3.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortillas_maxi": {
      "precio": 1.5,
@@ -4398,7 +4398,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/tortillas-wrap-de-trigo-6-unidades/7392264",
      "anterior": 1.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chorizo": {
      "precio": 2.49,
@@ -4407,7 +4407,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/chorizo-extra/7189769",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mantequilla": {
      "precio": 2.05,
@@ -4416,7 +4416,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/mantequilla-pastilla/7104599",
      "anterior": 2.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_molde": {
      "precio": 0.8,
@@ -4425,7 +4425,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pan-de-molde-clasico-16-rebanadas/7069797",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepinillos": {
      "precio": 1.45,
@@ -4434,7 +4434,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/pepinillos-finos-vinagre-frasco/7083327",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_burger": {
      "precio": 2.85,
@@ -4443,7 +4443,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/salsa-burger-champions/7479129",
      "anterior": 2.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla_frita": {
      "precio": 1.59,
@@ -4452,7 +4452,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/cebolla-crujiente-bote/7196520",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sazonador_fajitas": {
      "precio": 1.29,
@@ -4470,7 +4470,7 @@
      "aprox": false,
      "url": "https://tienda.consum.es/es/p/anillas-a-la-romana/7366636",
      "anterior": 4.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamoncitos": {
      "precio": 4.05,
@@ -4479,7 +4479,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/muslitos-de-pollo/220707",
      "anterior": 4.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gallina": {
      "precio": 5.8,
@@ -4488,7 +4488,7 @@
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/gallina-para-caldo/5154539",
      "anterior": 5.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "carcasa_pollo": {
      "precio": 1.7,
@@ -4496,11 +4496,12 @@
      "nombre": "Carcasas de Pollo",
      "aprox": true,
      "url": "https://tienda.consum.es/es/p/carcasas-de-pollo/224972",
-     "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "anterior": 1.7,
+     "fecha": "2026-12-06"
     }
    },
    "fallos": [
+    "masa_empanada: HTTP Error 404: Not Found",
     "guacamole: HTTP Error 404: Not Found",
     "sazonador_fajitas: HTTP Error 404: Not Found"
    ]
@@ -6097,7 +6098,7 @@
   },
   "bonpreu": {
    "nombre": "Bonpreu",
-   "fecha": "2026-11-29",
+   "fecha": "2026-12-06",
    "productos": {
     "arroz": {
      "precio": 1.15,
@@ -6106,7 +6107,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-arros-extra/84755",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasta": {
      "precio": 1.19,
@@ -6115,7 +6116,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-macarrons-gruixuts/79534",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espaguetis": {
      "precio": 1.19,
@@ -6124,7 +6125,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-espaguetis/78267",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cuscus": {
      "precio": 1.99,
@@ -6133,7 +6134,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bacchini-cuscos-precuit/15810",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lentejas": {
      "precio": 0.89,
@@ -6142,7 +6143,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-llenties-cuites/17744",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "garbanzos": {
      "precio": 0.79,
@@ -6151,7 +6152,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cigrons-cuits-extra/17785",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias": {
      "precio": 0.75,
@@ -6160,7 +6161,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-mongetes-cuites-extra/17690",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_tri": {
      "precio": 0.99,
@@ -6169,7 +6170,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-tomaquet-triturat-extra/59481",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_frito": {
      "precio": 0.89,
@@ -6178,7 +6179,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-tomaquet-fregit/60771",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "atun": {
      "precio": 4.2,
@@ -6187,7 +6188,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-tonyina-clara-en-oli-de-gira-sol/58136",
      "anterior": 4.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "coco": {
      "precio": 1.95,
@@ -6196,7 +6197,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/kara-llet-de-coco/92262",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "maiz": {
      "precio": 1.55,
@@ -6205,7 +6206,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-blat-de-moro-dolc/29864",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortillas": {
      "precio": 0.99,
@@ -6214,7 +6215,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-tortilles-de-blat/24241",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla": {
      "precio": 1.59,
@@ -6223,7 +6224,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-ceba-seca-km0-en-malla-d-1-kg/07375",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patata": {
      "precio": 5.49,
@@ -6232,7 +6233,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-patata-blanca-bossa-4-kg/04657",
      "anterior": 5.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "boniato": {
      "precio": 2.55,
@@ -6241,16 +6242,16 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/moniato-1u/08728",
      "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ajo": {
-     "precio": 1.59,
+     "precio": 1.89,
      "envase": 250,
      "nombre": "LA COLLITA Alls secs en malla de 250 g",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-alls-secs-en-malla-de-250-g/18002",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pechuga": {
      "precio": 9.99,
@@ -6259,7 +6260,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-filet-de-pollastre/03763",
      "anterior": 9.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "muslos": {
      "precio": 8.95,
@@ -6268,7 +6269,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cuixa-de-pollastre-desossada/01734",
      "anterior": 8.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada": {
      "precio": 5.65,
@@ -6277,7 +6278,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-preparat-de-porc-i-vedella/43192",
      "anterior": 5.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada_pollo": {
      "precio": 3.25,
@@ -6286,16 +6287,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-preparat-de-carn-picada-de-pollastre/31885",
      "anterior": 3.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lomo": {
-     "precio": 9.85,
+     "precio": 8.99,
      "envase": 1000,
      "nombre": "BONPREU Llom de porc extra fi",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-llom-de-porc-extra-fi/55251",
      "anterior": 9.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger": {
      "precio": 5.99,
@@ -6304,7 +6305,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-burger-meat-de-pollastre/54357",
      "anterior": 5.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salmon": {
      "precio": 5.95,
@@ -6313,7 +6314,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/exkimo-salmo-sense-pell/24826",
      "anterior": 5.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "merluza": {
      "precio": 8.95,
@@ -6322,7 +6323,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-filets-de-lluc-del-cap-sense-pell/76608",
      "anterior": 8.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gambas": {
      "precio": 4.99,
@@ -6331,7 +6332,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-gamba-pelada-crua-mitjana/27125",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calamar": {
      "precio": 4.49,
@@ -6340,7 +6341,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-calamar-trossejat/39721",
      "anterior": 4.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "brocoli": {
      "precio": 2.19,
@@ -6349,7 +6350,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-brocoli/89668",
      "anterior": 2.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espinacas": {
      "precio": 0.95,
@@ -6358,7 +6359,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-espinacs/14186",
      "anterior": 0.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "judias": {
      "precio": 1.55,
@@ -6367,7 +6368,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-mongetes-tendres-rodones/32178",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salteado": {
      "precio": 1.16,
@@ -6376,7 +6377,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-saltat-de-verdures/20622",
      "anterior": 1.16,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guisantes": {
      "precio": 1.39,
@@ -6385,7 +6386,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pesols-fins/62774",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "huevos": {
      "precio": 3.05,
@@ -6394,7 +6395,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-ous-frescos-de-gallines-soltes-en-el-galliner-l/38974",
      "anterior": 3.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso": {
      "precio": 1.65,
@@ -6403,7 +6404,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-formatge-ratllat-mozzarella/81420",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pimiento": {
      "precio": 3.29,
@@ -6412,7 +6413,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/pebrot-dolc-vermell-1-u/07313",
      "anterior": 3.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calabacin": {
      "precio": 1.85,
@@ -6421,7 +6422,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/carbasso-1-u/07315",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "zanahoria": {
      "precio": 0.79,
@@ -6430,7 +6431,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-pastanagues-en-bossa-de-500-g/06681",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate": {
      "precio": 2.69,
@@ -6439,7 +6440,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/tomaquet-de-pera-1-u/04016",
      "anterior": 2.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ensalada": {
      "precio": 0.85,
@@ -6448,7 +6449,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-amanida-4-estacions/35633",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "champi": {
      "precio": 1.69,
@@ -6457,7 +6458,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-xampinyons-laminats-safata-250-g/04453",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "limon": {
      "precio": 2.19,
@@ -6466,7 +6467,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-llimona-malla-1-kg/23901",
      "anterior": 2.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "yogur": {
      "precio": 1.34,
@@ -6475,7 +6476,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-iogurt-natural/90812",
      "anterior": 1.34,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_rallado": {
      "precio": 0.85,
@@ -6484,7 +6485,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pa-ratllat-en-bossa-de-750-grams/83912",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamon": {
      "precio": 2.05,
@@ -6493,7 +6494,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pernil-cuit/83518",
      "anterior": 2.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fideos": {
      "precio": 0.85,
@@ -6502,16 +6503,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-fideus-gruixuts/60793",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pollo": {
-     "precio": 0.75,
+     "precio": 0.7,
      "envase": 1000,
      "nombre": "BONPREU Brou de pollastre  UHT",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-brou-de-pollastre-uht/13238",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pescado": {
      "precio": 0.95,
@@ -6520,7 +6521,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-brou-de-peix-i-marisc-uht/81028",
      "anterior": 0.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo": {
      "precio": 5.59,
@@ -6529,7 +6530,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pit-filetejat-d-indiot-tall-prim/46785",
      "anterior": 5.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger_pavo": {
      "precio": 4.99,
@@ -6538,7 +6539,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-burger-d-indiot/00837",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fideos_arroz": {
      "precio": 1.4,
@@ -6546,8 +6547,8 @@
      "nombre": "ORIENTAL SELECTION Noodles d'arròs",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/oriental-selection-noodles-d-arros/12497",
-     "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "anterior": 1.4,
+     "fecha": "2026-12-06"
     },
     "solomillo": {
      "precio": 9.45,
@@ -6556,7 +6557,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-filet-de-porc-al-buit/09106",
      "anterior": 9.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ternera": {
      "precio": 21.99,
@@ -6565,7 +6566,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-de-l-era-bistec-de-vedella/09452",
      "anterior": 21.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias_rojas": {
      "precio": 1.2,
@@ -6574,7 +6575,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-mongetes-vermelles-cuites-extra/17897",
      "anterior": 1.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lasana": {
      "precio": 1.65,
@@ -6583,7 +6584,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/el-pavo-pasta-per-lasanya/06271",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacalao": {
      "precio": 7.99,
@@ -6592,7 +6593,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-filets-de-bacalla-d-islandia-al-punt-de-sal/67161",
      "anterior": 7.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "emperador": {
      "precio": 4.59,
@@ -6601,7 +6602,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/fandicosta-rodanxa-de-peix-espasa/26774",
      "anterior": 4.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "teriyaki": {
      "precio": 2.39,
@@ -6610,7 +6611,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/maggi-salsa-teriyaki/41399",
      "anterior": 2.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nata": {
      "precio": 1.75,
@@ -6619,7 +6620,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-nata-liquida-per-cuinar/16527",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mostaza": {
      "precio": 3.99,
@@ -6628,7 +6629,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/maille-mostassa-de-dijon/02324",
      "anterior": 3.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "edamame": {
      "precio": 1.85,
@@ -6637,7 +6638,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/sushi-king-edamame-de-faves-de-soja-amb-closca/59501",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "esparragos": {
      "precio": 3.99,
@@ -6646,7 +6647,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-esparrecs-verds-prims-en-manat-de-250g/25431",
      "anterior": 3.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bonito": {
      "precio": 3.25,
@@ -6655,7 +6656,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-bonitol-del-nord-en-oli-d-oliva/16819",
      "anterior": 3.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caballa": {
      "precio": 1.59,
@@ -6664,7 +6665,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cavalla-del-sud-amb-oli-d-oliva/15207",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sardinas": {
      "precio": 1.59,
@@ -6673,7 +6674,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-sardines-en-oli-d-oliva/25913",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_integral": {
      "precio": 0.9,
@@ -6682,7 +6683,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pa-de-motlle-100-integral/59865",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "langostinos": {
      "precio": 4.99,
@@ -6691,7 +6692,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/pescanova-llagosti-pelat-cru/69361",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanadilla": {
      "precio": 1.25,
@@ -6700,7 +6701,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/buitoni-massa-per-a-crestes-i-postres/55677",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasta_lentejas": {
      "precio": 1.99,
@@ -6709,7 +6710,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/gallo-nature-espirals-de-llenties/45742",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "hummus": {
      "precio": 1.35,
@@ -6718,7 +6719,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/terra-i-tast-hummus-de-cigrons/31874",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "noquis": {
      "precio": 0.99,
@@ -6727,25 +6728,25 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-nyoquis-de-patata/58811",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "berenjena": {
-     "precio": 2.19,
+     "precio": 1.49,
      "envase": 1000,
      "nombre": " Albergínia negra 1 u.",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/alberginia-negra-1-u/07319",
      "anterior": 2.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "quinoa": {
-     "precio": 1.56,
+     "precio": 1.55,
      "envase": 250,
      "nombre": "BRILLANTE Quinoa blanca i vermella",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/brillante-quinoa-blanca-i-vermella/21190",
      "anterior": 1.56,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "dorada": {
      "precio": 28.95,
@@ -6754,7 +6755,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/filet-d-orada/22795",
      "anterior": 28.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "copos_maiz": {
      "precio": 1.5,
@@ -6763,7 +6764,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-flocs-de-blat-de-moro/08946",
      "anterior": 1.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pesto": {
      "precio": 1.9,
@@ -6772,7 +6773,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-salsa-pesto/18067",
      "anterior": 1.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salchichas": {
      "precio": 1.75,
@@ -6781,7 +6782,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/wudy-salsitxes-de-pollastre-i-indiot-classiques/37995",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pina": {
      "precio": 2.49,
@@ -6790,7 +6791,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-rodanxes-de-pinya-amb-el-seu-suc/26737",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "leche": {
      "precio": 0.83,
@@ -6799,7 +6800,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-llet-semidesnatada-en-cartro/81178",
      "anterior": 0.83,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calabaza": {
      "precio": 1.99,
@@ -6808,7 +6809,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-carbassa-tallada/27250",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gazpacho": {
      "precio": 1.79,
@@ -6817,7 +6818,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/summum-gaspatxo-en-cartro-d-1-litre/50548",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tinta": {
      "precio": 0.69,
@@ -6826,7 +6827,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/nortindal-tinta-sipia-4-sobres/65547",
      "anterior": 0.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "anacardos": {
      "precio": 1.99,
@@ -6835,7 +6836,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-anacards-crus/57714",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "feta": {
      "precio": 2.5,
@@ -6844,7 +6845,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/hotos-daus-de-formatge-feta/80902",
      "anterior": 2.5,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "manzana": {
      "precio": 2.69,
@@ -6853,7 +6854,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-poma-golden-de-girona-km0-bossa-1-5-kg/49235",
      "anterior": 2.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_burger": {
      "precio": 0.85,
@@ -6862,16 +6863,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-panet-rodo-per-a-hamburgueses/24409",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_barra": {
-     "precio": 0.79,
+     "precio": 0.89,
      "envase": 300,
      "nombre": " Barra de pa",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/barra-de-pa/14481",
      "anterior": 0.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "avena": {
      "precio": 0.85,
@@ -6880,7 +6881,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-flocs-de-civada/07381",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "platano": {
      "precio": 1.55,
@@ -6889,16 +6890,16 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/banana-1-u/07424",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "naranja": {
-     "precio": 2.15,
+     "precio": 1.69,
      "envase": 1000,
      "nombre": " Taronja 1 u.",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/taronja-1-u/07398",
      "anterior": 2.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mandarina": {
      "precio": 2.15,
@@ -6906,8 +6907,8 @@
      "nombre": " Mandarina 1 u.",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/mandarina-1-u/09910",
-     "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "anterior": 2.15,
+     "fecha": "2026-12-06"
     },
     "kiwi": {
      "precio": 3.49,
@@ -6916,16 +6917,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/zespri-kiwi-verd-en-safata-de-500-g/01086",
      "anterior": 3.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pera": {
-     "precio": 2.49,
+     "precio": 2.35,
      "envase": 1000,
      "nombre": " Pera Conference Km0 1 u.",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/pera-conference-km0-1-u/07422",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aguacate": {
      "precio": 5.59,
@@ -6934,7 +6935,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/alvocat-1-u/07426",
      "anterior": 5.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepino": {
      "precio": 1.85,
@@ -6943,7 +6944,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/cogombre-1-u/07318",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fresas": {
      "precio": 2.69,
@@ -6952,7 +6953,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ardo-maduixes/75555",
      "anterior": 2.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frutos_rojos": {
      "precio": 2.85,
@@ -6961,7 +6962,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ardo-fruites-del-bosc/97903",
      "anterior": 2.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_batido": {
      "precio": 1.72,
@@ -6970,7 +6971,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-formatge-fresc-batut/47285",
      "anterior": 1.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_fresco": {
      "precio": 1.29,
@@ -6979,7 +6980,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-formatge-fresc/43886",
      "anterior": 1.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_lonchas": {
      "precio": 2.49,
@@ -6988,7 +6989,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-formatge-de-vaca-tendre-a-talls/55562",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo_fiambre": {
      "precio": 2.59,
@@ -6997,7 +6998,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pit-d-indiot-cuit-a-talls-fins/31184",
      "anterior": 2.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "serrano": {
      "precio": 3.69,
@@ -7006,7 +7007,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pernil-serrano-reserva/26398",
      "anterior": 3.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "kefir": {
      "precio": 1.1,
@@ -7015,7 +7016,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ubach-quefir-natural-km0/67546",
      "anterior": 1.1,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "crema_cacahuete": {
      "precio": 2.75,
@@ -7024,7 +7025,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-crema-de-cacauet/64813",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacao": {
      "precio": 4.4,
@@ -7033,7 +7034,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-cacau-pur-desgreixat-en-pols-0-sucres-afegits/31460",
      "anterior": 4.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "miel": {
      "precio": 3.2,
@@ -7042,7 +7043,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/reina-apicola-mel-de-mil-flors/79514",
      "anterior": 3.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mermelada": {
      "precio": 1.45,
@@ -7051,7 +7052,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-melmelada-de-maduixa-sense-sucres-afegits/78629",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nueces": {
      "precio": 3.59,
@@ -7060,7 +7061,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-nous-sense-closca-crues/64662",
      "anterior": 3.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "almendras": {
      "precio": 2.4,
@@ -7069,7 +7070,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-ametlles-crues-amb-pell-km0/13709",
      "anterior": 2.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasas": {
      "precio": 1.32,
@@ -7078,7 +7079,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-panses-sultanes-dessecades/26788",
      "anterior": 1.32,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chia": {
      "precio": 2.09,
@@ -7087,7 +7088,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-llavors-de-xia-ecologiques/34332",
      "anterior": 2.09,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortitas_arroz": {
      "precio": 1.15,
@@ -7096,7 +7097,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-coquetes-d-arros/16743",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tofu": {
      "precio": 2.45,
@@ -7105,16 +7106,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-tofu-ecologic/20917",
      "anterior": 2.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "soja_texturizada": {
-     "precio": 1.99,
+     "precio": 2.25,
      "envase": 250,
      "nombre": "IFA Soja texturitzada",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-soja-texturitzada/55161",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_verduras": {
      "precio": 0.85,
@@ -7123,7 +7124,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-brou-de-verdures-en-pastilles/90407",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_soja": {
      "precio": 1.65,
@@ -7132,7 +7133,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/camill-salsa-de-soja-tradicional/21086",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina_garbanzo": {
      "precio": 2.59,
@@ -7141,7 +7142,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-farina-de-cigro-sense-gluten-ecologica/63503",
      "anterior": 2.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "seitan": {
      "precio": 3.45,
@@ -7150,7 +7151,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/vegetalia-seitan-ecologic/56072",
      "anterior": 3.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bebida_soja": {
      "precio": 0.75,
@@ -7159,7 +7160,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-beguda-de-soja-uht-0-sucres/67596",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina": {
      "precio": 0.72,
@@ -7168,7 +7169,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-farina-de-blat/87095",
      "anterior": 0.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tahini": {
      "precio": 2.94,
@@ -7177,7 +7178,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-crema-tahina/88975",
      "anterior": 2.94,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "coliflor": {
      "precio": 1.59,
@@ -7186,7 +7187,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-coliflor/04754",
      "anterior": 1.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "setas": {
      "precio": 1.79,
@@ -7195,7 +7196,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-saltat-de-bolets/32286",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa": {
      "precio": 2.55,
@@ -7204,7 +7205,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-carxofa-trossejada/32277",
      "anterior": 2.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcachofa_bote": {
      "precio": 1.85,
@@ -7213,7 +7214,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cors-de-carxofa-sencers-6-8-unitats/37142",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_jyq": {
      "precio": 2.99,
@@ -7222,25 +7223,25 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pizza-fresca-de-pernil-i-formatge/55167",
      "anterior": 2.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_4quesos": {
      "precio": 2.89,
      "envase": 1,
-     "nombre": "BONPREU Pizza fresca 4 formatges",
+     "nombre": "BONPREU Pizza 4 formatges",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pizza-fresca-4-formatges/55173",
      "anterior": 2.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_barbacoa": {
-     "precio": 2.75,
+     "precio": 2.99,
      "envase": 1,
      "nombre": "BONPREU Pizza fresca barbacoa",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pizza-fresca-barbacoa/51164",
      "anterior": 2.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pollobacon": {
      "precio": 4.19,
@@ -7249,7 +7250,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pizza-de-pollastre-i-baco/98482",
      "anterior": 4.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_carbonara": {
      "precio": 3.19,
@@ -7258,7 +7259,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-pizza-fresca-carbonara/78406",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_pepperoni": {
      "precio": 3.19,
@@ -7267,7 +7268,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-pizza-fresca-pepperoni/61521",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_atunbacon": {
      "precio": 3.19,
@@ -7276,7 +7277,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-pizza-fresca-de-tonyina-i-baco/48425",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_serrana": {
      "precio": 3.19,
@@ -7285,7 +7286,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-pizza-fresca-de-pernil-serrano/43102",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_frankfurt": {
      "precio": 3.19,
@@ -7294,7 +7295,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-pizza-fresca-frankfurt/12775",
      "anterior": 3.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "repollo": {
      "precio": 3.76,
@@ -7303,7 +7304,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-col-valenciana-enfilmada-de-450-g/02215",
      "anterior": 3.76,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceitunas": {
      "precio": 1.45,
@@ -7312,7 +7313,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-olives-negres-a-rodanxes/41863",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alcaparras": {
      "precio": 1.89,
@@ -7321,7 +7322,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/serpis-taperes-en-vinagre/07077",
      "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacahuetes": {
      "precio": 1.05,
@@ -7330,16 +7331,16 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cacauets-repelats-torrats-sense-sal-afegida/55354",
      "anterior": 1.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanada": {
      "precio": 1.45,
      "envase": 230,
-     "nombre": "CASA TARRADELLAS Base quadrada per Empanada",
+     "nombre": "CASA TARRADELLAS Base quadrada per a empanada",
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/casa-tarradellas-base-quadrada-per-empanada/30057",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_pizza": {
      "precio": 0.99,
@@ -7348,7 +7349,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-base-rodona-per-a-pizza/21561",
      "anterior": 0.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alas_pollo": {
      "precio": 5.99,
@@ -7357,16 +7358,16 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-ales-de-pollastre-partides/01509",
      "anterior": 5.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamoncitos": {
-     "precio": 4.59,
+     "precio": 4.95,
      "envase": 1000,
      "nombre": "BONPREU Cuixetes de pollastre en format familiar",
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-cuixetes-de-pollastre-en-format-familiar/04346",
      "anterior": 4.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pipas_calabaza": {
      "precio": 1.69,
@@ -7375,7 +7376,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pipes-de-carbassa-crues/31961",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_cherry": {
      "precio": 1.69,
@@ -7384,7 +7385,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-tomaquet-cirerol-pera-en-safata-de-250-g/00944",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "rucula": {
      "precio": 0.85,
@@ -7393,7 +7394,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/la-collita-brots-de-ruca/47387",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "remolacha": {
      "precio": 1.15,
@@ -7402,7 +7403,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/huercasa-remolatxa-al-vapor-en-bossa-de-2-u/39449",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "piquillo": {
      "precio": 1.85,
@@ -7411,7 +7412,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pebrots-del-piquillo-sencers-extra/00535",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patatas_fritas": {
      "precio": 1.89,
@@ -7420,7 +7421,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-patates-per-al-forn/06983",
      "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frankfurt": {
      "precio": 2.45,
@@ -7429,7 +7430,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/campofrio-salsitxes-frankfurt/20315",
      "anterior": 2.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cheddar": {
      "precio": 2.0,
@@ -7438,7 +7439,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-formatge-cheddar-a-talls/58429",
      "anterior": 2.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacon": {
      "precio": 1.75,
@@ -7447,7 +7448,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-baco-cuit-fumat/46101",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guanciale": {
      "precio": 2.49,
@@ -7456,7 +7457,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ferrarini-guanciale-a-cintes/77953",
      "anterior": 2.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nachos": {
      "precio": 0.89,
@@ -7465,7 +7466,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-natxos-de-blat-de-moro/62594",
      "anterior": 0.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guacamole": {
      "precio": 1.79,
@@ -7474,7 +7475,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/trops-guacamole/26333",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jalapenos": {
      "precio": 1.49,
@@ -7483,7 +7484,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/dani-jalapenos-a-rodanxes/80646",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_barbacoa": {
      "precio": 3.49,
@@ -7492,7 +7493,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/heinz-salsa-barbacoa-classic/88768",
      "anterior": 3.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "san_jacobos": {
      "precio": 1.45,
@@ -7501,7 +7502,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-san-jacobos/52193",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mozzarella_fresca": {
      "precio": 0.9,
@@ -7510,7 +7511,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/spiga-mozzarella-fresca/85955",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger_vacuno": {
      "precio": 6.49,
@@ -7519,7 +7520,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-burger-meat-de-vedella/43136",
      "anterior": 6.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceite_girasol": {
      "precio": 1.85,
@@ -7528,7 +7529,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-oli-refinat-de-gira-sol/81048",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "ketchup": {
      "precio": 0.98,
@@ -7537,7 +7538,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-quetxup/03705",
      "anterior": 0.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mayonesa": {
      "precio": 1.95,
@@ -7546,7 +7547,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/hellmann-s-maionesa/05488",
      "anterior": 1.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alioli": {
      "precio": 1.55,
@@ -7555,7 +7556,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/chovi-allioli/55202",
      "anterior": 1.55,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_yogur": {
      "precio": 1.19,
@@ -7564,7 +7565,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-salsa-iogurt/66467",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "relleno_kebab": {
      "precio": 3.25,
@@ -7573,7 +7574,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/gourmet-kebab-de-pollastre/49349",
      "anterior": 3.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chorizo": {
      "precio": 3.49,
@@ -7582,7 +7583,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-xorico-dolc-extra/24374",
      "anterior": 3.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mantequilla": {
      "precio": 2.05,
@@ -7591,7 +7592,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-mantega/10647",
      "anterior": 2.05,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "grana_padano": {
      "precio": 1.99,
@@ -7600,7 +7601,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/zanetti-formatge-grana-padano-en-pols/33958",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_brioche": {
      "precio": 1.39,
@@ -7609,7 +7610,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-panet-de-brioix-per-hamburguesa/10167",
      "anterior": 1.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_perrito": {
      "precio": 0.9,
@@ -7618,7 +7619,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-panet-llarg-hot-dog/10166",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortillas_maxi": {
      "precio": 1.49,
@@ -7627,7 +7628,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-wrap-de-farina-de-blat/81927",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_molde": {
      "precio": 0.8,
@@ -7636,7 +7637,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-pa-de-motlle/59855",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pepinillos": {
      "precio": 1.0,
@@ -7645,7 +7646,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-cogombres-mitjans/39444",
      "anterior": 1.0,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_burger": {
      "precio": 2.65,
@@ -7654,7 +7655,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/hellmann-s-salsa-burger/85993",
      "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cebolla_frita": {
      "precio": 1.15,
@@ -7663,7 +7664,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-ceba-fregida-cruixent/82539",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "sazonador_fajitas": {
      "precio": 0.9,
@@ -7672,7 +7673,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/ifa-condiment-per-fajita/39736",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "calamares_romana": {
      "precio": 4.99,
@@ -7681,7 +7682,7 @@
      "aprox": false,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-anelles-de-pota-argentina-a-la-romana/53560",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gallina": {
      "precio": 5.2,
@@ -7690,7 +7691,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-mitja-gallina/04095",
      "anterior": 5.2,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "carcasa_pollo": {
      "precio": 2.59,
@@ -7699,7 +7700,7 @@
      "aprox": true,
      "url": "https://www.compraonline.bonpreuesclat.cat/products/bonpreu-carcasses-de-pollastre/08156",
      "anterior": 2.59,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     }
    },
    "fallos": []
@@ -9206,7 +9207,7 @@
   },
   "alcampo": {
    "nombre": "Alcampo",
-   "fecha": "2026-11-29",
+   "fecha": "2026-12-06",
    "productos": {
     "arroz": {
      "precio": 1.15,
@@ -9215,7 +9216,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-arroz-redondo-extra-paquete-de-1-kg/18165",
      "anterior": 1.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasta": {
      "precio": 0.85,
@@ -9224,7 +9225,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pasta-macarron-paquete-de-500-g/16539",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espaguetis": {
      "precio": 0.85,
@@ -9233,7 +9234,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pasta-spaguetti-paquete-de-500-g/16542",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lentejas": {
      "precio": 0.75,
@@ -9242,7 +9243,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-lentejas-extra-ya-cocidas-bote-210-g/28665",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "garbanzos": {
      "precio": 0.8,
@@ -9251,7 +9252,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-garbanzos-extra-cocidos-bote-400-g/24455",
      "anterior": 0.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alubias": {
      "precio": 0.75,
@@ -9260,7 +9261,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-alubias-blancas-judias-extra-cocidas-bote-400-g/24457",
      "anterior": 0.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_tri": {
      "precio": 1.01,
@@ -9269,7 +9270,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-tomate-triturado-lata-de-800-g/10074",
      "anterior": 1.01,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_frito": {
      "precio": 0.88,
@@ -9278,7 +9279,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-tomate-frito-elaborado-sin-gluten-frasco-de-550-g/26530",
      "anterior": 0.88,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "atun": {
      "precio": 2.34,
@@ -9287,7 +9288,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-atun-claro-en-aceite-de-girasol-pack-3-latas-52-g/22039",
      "anterior": 2.34,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "maiz": {
      "precio": 1.55,
@@ -9295,8 +9296,8 @@
      "nombre": "PRODUCTO ALCAMPO Maíz dulce 3 uds x 140 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-maiz-dulce-3-uds-x-140-g/28059",
-     "anterior": 1.63,
-     "fecha": "2026-11-29"
+     "anterior": 1.55,
+     "fecha": "2026-12-06"
     },
     "tortillas": {
      "precio": 1.02,
@@ -9305,7 +9306,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-tortillas-de-trigo-8-uds-320-g/23384",
      "anterior": 1.02,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "patata": {
      "precio": 3.99,
@@ -9314,7 +9315,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/alcampo-cultivamos-lo-bueno-patatas-para-cocer-malla-2-kg/202272",
      "anterior": 3.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pechuga": {
      "precio": 7.3,
@@ -9323,7 +9324,7 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/auchan-pechuga-de-pollo-fileteada-6-8-uds-producto-alcampo/24024",
      "anterior": 7.3,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "muslos": {
      "precio": 10.95,
@@ -9332,7 +9333,7 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/alcampo-cultivamos-lo-bueno-escalopes-de-pollo-certificado-contramuslo-deshuesado-bandeja/42695",
      "anterior": 10.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "picada": {
      "precio": 4.95,
@@ -9341,7 +9342,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/bandeja-de-preparado-de-carne-picada-mixta-vacuno-cerdo-roler-500-g/909820",
      "anterior": 4.95,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "lomo": {
      "precio": 9.45,
@@ -9350,7 +9351,7 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/filetes-de-cinta-de-lomo-de-cerdo-con-corte-fino/77351",
      "anterior": 9.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "burger": {
      "precio": 5.29,
@@ -9359,7 +9360,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/roler-burger-meat-de-pollo-elaboradas-sin-gluten-6-x-90-g/524458",
      "anterior": 5.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salmon": {
      "precio": 8.81,
@@ -9377,7 +9378,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-filetes-de-merluza-del-cabo-ultracongelados-y-sin-piel-400-g-producto-alcampo/67612",
      "anterior": 4.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "gambas": {
      "precio": 6.29,
@@ -9386,7 +9387,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/amura-gamba-pelada-cruda-ultracongelada-p-n-e-600-g/99293",
      "anterior": 6.29,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "brocoli": {
      "precio": 1.8,
@@ -9395,7 +9396,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-brocoli-seleccionado-y-ultracongelado-1-kg-producto-alcampo/67876",
      "anterior": 1.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "espinacas": {
      "precio": 1.63,
@@ -9404,7 +9405,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-economico-alcampo-espinacas-ultracongeladas-en-porciones-producto-economico-alcampo-750-g/20483",
      "anterior": 1.63,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "judias": {
      "precio": 1.3,
@@ -9413,7 +9414,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-judias-verdes-redondas-troceadas-y-ultracongeladas-1-kg-producto-alcampo/69554",
      "anterior": 1.3,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "guisantes": {
      "precio": 1.16,
@@ -9422,16 +9423,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-economico-alcampo-guisantes-ultracongelados-producto-economico-alcampo-750-g/20463",
      "anterior": 1.16,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "huevos": {
-     "precio": 3.04,
+     "precio": 3.05,
      "envase": 12,
      "nombre": "AUCHAN Huevos de gallinas sueltas en el gallinero clase L y cat. A 12 uds Producto Alcampo.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-huevos-de-gallinas-sueltas-en-el-gallinero-clase-l-y-cat-a-12-uds-producto-alcampo/804318",
      "anterior": 3.04,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso": {
      "precio": 1.6,
@@ -9440,7 +9441,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-queso-mozzarella-rallado-especial-pizzas-200-g-producto-alcampo/51626",
      "anterior": 1.6,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "zanahoria": {
      "precio": 1.49,
@@ -9449,34 +9450,34 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/alcampo-cultivamos-lo-bueno-zanahorias-tiernas-bandeja-de-500-g/58166",
      "anterior": 1.49,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate": {
-     "precio": 1.69,
+     "precio": 2.08,
      "envase": 1000,
      "nombre": "Tomate pera al peso.",
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/tomate-pera-al-peso/55530",
-     "anterior": 2.08,
-     "fecha": "2026-11-29"
+     "anterior": 1.69,
+     "fecha": "2026-12-06"
     },
     "ensalada": {
-     "precio": 1.61,
+     "precio": 1.53,
      "envase": 450,
      "nombre": "AUCHAN Ensalada maxi 4 estaciones bolsa de 450 g. Producto Alcampo",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-ensalada-maxi-4-estaciones-bolsa-de-450-g-producto-alcampo/57759",
      "anterior": 1.61,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "champi": {
-     "precio": 1.65,
+     "precio": 1.39,
      "envase": 250,
      "nombre": "ALCAMPO CULTIVAMOS LO BUENO Champiñón laminado  Bandeja de 250 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/alcampo-cultivamos-lo-bueno-champinon-laminado-bandeja-de-250-g/57687",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "limon": {
      "precio": 1.79,
@@ -9485,7 +9486,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/limones-malla-750-g/57229",
      "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "yogur": {
      "precio": 0.69,
@@ -9494,7 +9495,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-yogur-natural-4-x-125-g-producto-alcampo/51414",
      "anterior": 0.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_rallado": {
      "precio": 0.85,
@@ -9503,7 +9504,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pan-rallado-750-g/804840",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamon": {
      "precio": 1.94,
@@ -9512,16 +9513,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-jamon-cocido-de-categoria-extra-cortado-en-finas-lonchas-150-g-producto-alcampo/80746",
      "anterior": 1.94,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pollo": {
-     "precio": 2.4,
+     "precio": 2.29,
      "envase": 1000,
      "nombre": "GALLINA BLANCA Caldo de pollo suave brik de 1 l",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/gallina-blanca-caldo-de-pollo-suave-brik-de-1-l/95260",
      "anterior": 2.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_pescado": {
      "precio": 2.22,
@@ -9530,7 +9531,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/gallina-blanca-caldo-de-pescado-brik-de-1-l/95715",
      "anterior": 2.22,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo": {
      "precio": 8.99,
@@ -9539,7 +9540,7 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/auchan-filetes-de-pechuga-de-pavo-producto-alcampo/24845",
      "anterior": 8.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "fideos_arroz": {
      "precio": 2.28,
@@ -9548,7 +9549,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/tiger-khan-pasta-fideos-de-arroz-sin-gluten-tiger-khan-250-g/207810",
      "anterior": 2.28,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "solomillo": {
      "precio": 9.99,
@@ -9557,7 +9558,7 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/solomillo-fresco-de-cerdo-blanco/71153",
      "anterior": 9.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "emperador": {
      "precio": 8.39,
@@ -9566,16 +9567,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/wofco-emperador-pez-espada-congelado-cortado-en-rodajas-600-g/837854",
      "anterior": 8.39,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "teriyaki": {
-     "precio": 4.06,
+     "precio": 2.9,
      "envase": 300,
      "nombre": "TIGER KHAN Salsa teriyaki 300 ml.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/tiger-khan-salsa-teriyaki-300-ml/63785",
-     "anterior": 4.03,
-     "fecha": "2026-11-29"
+     "anterior": 4.06,
+     "fecha": "2026-12-06"
     },
     "nata": {
      "precio": 1.85,
@@ -9584,7 +9585,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-nata-para-cocinar-3-x-200-ml-producto-alcampo/249379",
      "anterior": 1.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "edamame": {
      "precio": 1.35,
@@ -9593,16 +9594,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/la-cuerva-edamame-ultracongelado-sin-conservantes-ni-colorantes-300-g/794014",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_integral": {
-     "precio": 0.9,
+     "precio": 0.95,
      "envase": 16,
      "nombre": "PRODUCTO ALCAMPO Pan de molde 100% integral de trigo, 0 % azúcares añadidos 460 g.",
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pan-de-molde-100-integral-de-trigo-0-azucares-anadidos-460-g/475429",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "hummus": {
      "precio": 1.88,
@@ -9611,7 +9612,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-hummus-de-garbanzo-vegano-175g/728707",
      "anterior": 1.88,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "noquis": {
      "precio": 1.45,
@@ -9620,7 +9621,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/gallo-pasta-noquis-de-patata-400-g/62685",
      "anterior": 1.45,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pesto": {
      "precio": 1.9,
@@ -9629,34 +9630,34 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-salsa-de-pesto-verde-185-g/312946",
      "anterior": 1.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salchichas": {
-     "precio": 0.69,
+     "precio": 0.82,
      "envase": 200,
      "nombre": "MILSABOR Salchichas cocidas mixtas (pavo, pollo y cerdo) con sabor ahumado, tipo Viena 200 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/milsabor-salchichas-cocidas-mixtas-pavo-pollo-y-cerdo-con-sabor-ahumado-tipo-viena-200-g/579648",
      "anterior": 0.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "leche": {
-     "precio": 0.83,
+     "precio": 0.88,
      "envase": 1000,
      "nombre": "AUCHAN Leche semidesnatada de vaca 1 l. Producto Alcampo",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-leche-semidesnatada-de-vaca-1-l-producto-alcampo/53549",
      "anterior": 0.83,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "manzana": {
-     "precio": 1.84,
+     "precio": 1.78,
      "envase": 1000,
      "nombre": "Manzanas golden al peso.",
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/manzanas-golden-al-peso/74694",
-     "anterior": 1.94,
-     "fecha": "2026-11-29"
+     "anterior": 1.84,
+     "fecha": "2026-12-06"
     },
     "pan_burger": {
      "precio": 1.33,
@@ -9665,7 +9666,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pan-rustico-para-hamburguesa-4-x-75-g/946871",
      "anterior": 1.33,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_barra": {
      "precio": 0.44,
@@ -9674,7 +9675,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/barra-de-pan-comun-250-g/78854",
      "anterior": 0.44,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "avena": {
      "precio": 0.84,
@@ -9683,7 +9684,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-copos-de-avena-integrales-500-g/15697",
      "anterior": 0.84,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mandarina": {
      "precio": 1.75,
@@ -9691,8 +9692,8 @@
      "nombre": "Mandarinas malla 1 kg.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/mandarinas-malla-1-kg/57509",
-     "anterior": 1.89,
-     "fecha": "2026-11-29"
+     "anterior": 1.75,
+     "fecha": "2026-12-06"
     },
     "kiwi": {
      "precio": 3.89,
@@ -9701,7 +9702,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/kiwis-1-kg/75101",
      "anterior": 3.89,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pera": {
      "precio": 1.98,
@@ -9710,16 +9711,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/pera-conferencia-cesta-de-1-kg/56915",
      "anterior": 1.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aguacate": {
-     "precio": 2.49,
+     "precio": 1.99,
      "envase": 500,
      "nombre": "Aguacate malla de 500 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/aguacate-malla-de-500-g/766535",
-     "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "anterior": 2.49,
+     "fecha": "2026-12-06"
     },
     "fresas": {
      "precio": 2.22,
@@ -9728,7 +9729,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/la-cuerva-fresas-dulces-ultracongeladas-y-100-naturales-la-cuerva-300-g/801645",
      "anterior": 2.22,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frutos_rojos": {
      "precio": 2.96,
@@ -9746,7 +9747,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/la-asturiana-queso-fresco-batido-0-400g/637752",
      "anterior": 2.03,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_fresco": {
      "precio": 4.19,
@@ -9755,7 +9756,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/flor-de-burgos-queso-fresco-flor-de-burgos-tarrina-500-g/85269",
      "anterior": 4.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "queso_lonchas": {
      "precio": 1.99,
@@ -9764,7 +9765,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-queso-tierno-mezcla-en-lonchas-200-g-producto-alcampo/527219",
      "anterior": 1.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pavo_fiambre": {
      "precio": 2.47,
@@ -9773,7 +9774,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-pechuga-cocida-de-pavo-sin-gluten-y-sin-lactosa-y-cortadas-en-lonchas-200-g-producto-alcampo/80359",
      "anterior": 2.47,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "kefir": {
      "precio": 2.28,
@@ -9782,7 +9783,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/pastoret-kefir-natural-de-leche-de-vaca-de-pasto-500-g/95413",
      "anterior": 2.28,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "crema_cacahuete": {
      "precio": 2.65,
@@ -9791,7 +9792,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-crema-de-cacahuete-100-cacahuete-molido-en-molino-de-piedra-500-g/475221",
      "anterior": 2.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cacao": {
      "precio": 4.15,
@@ -9800,7 +9801,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-cacao-en-polvo-puro-100-cacao-250-g/474465",
      "anterior": 4.15,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "miel": {
      "precio": 4.99,
@@ -9809,7 +9810,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-miel-de-flores-1-kg/455932",
      "anterior": 4.99,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "nueces": {
      "precio": 1.98,
@@ -9818,7 +9819,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/frumesa-nueces-peladas-150-g/237121",
      "anterior": 1.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pasas": {
      "precio": 1.31,
@@ -9827,7 +9828,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pasas-sultanas-200-g/524039",
      "anterior": 1.31,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tortitas_arroz": {
      "precio": 1.19,
@@ -9836,7 +9837,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-tortitas-de-arroz-auchan-130-gramos/28824",
      "anterior": 1.19,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "caldo_verduras": {
      "precio": 0.85,
@@ -9845,7 +9846,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pastillas-de-caldo-de-verduras-12-uds-120-g/44019",
      "anterior": 0.85,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_soja": {
      "precio": 1.35,
@@ -9854,7 +9855,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/ippon-salsa-de-soja-receta-original-250-ml/510795",
      "anterior": 1.35,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina_garbanzo": {
      "precio": 1.83,
@@ -9863,7 +9864,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/don-pedro-harina-de-garbanzo-400-gr/625169",
      "anterior": 1.83,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "harina": {
      "precio": 0.72,
@@ -9872,7 +9873,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-economico-alcampo-harina-de-trigo-1-kg/13643",
      "anterior": 0.72,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "coliflor": {
      "precio": 1.8,
@@ -9881,7 +9882,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-coliflor-seleccionada-y-ultracongelada-1-kg-producto-alcampo/69556",
      "anterior": 1.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_pita": {
      "precio": 1.98,
@@ -9890,16 +9891,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/nora-panes-de-pita-6-uds-350-g/99016",
      "anterior": 1.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "masa_empanada": {
-     "precio": 1.75,
+     "precio": 1.4,
      "envase": 230,
      "nombre": "CASA TARRADELLAS Masa fresca cuadrada para elaborar empanadas CASA TARRADELLAS 230 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/casa-tarradellas-masa-fresca-cuadrada-para-elaborar-empanadas-casa-tarradellas-230-g/989918",
      "anterior": 1.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pipas_calabaza": {
      "precio": 2.28,
@@ -9908,7 +9909,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/medina-pipas-de-calabaza-peladas-crudas-medina-frutos-secos-crudos-125-g/862100",
      "anterior": 2.28,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "tomate_cherry": {
      "precio": 2.79,
@@ -9917,7 +9918,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/tomates-cherry-bandeja-de-500-g/57324",
      "anterior": 2.79,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "rucula": {
      "precio": 1.58,
@@ -9926,7 +9927,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-rucula-bolsa-de-100-g-producto-alcampo/57762",
      "anterior": 1.58,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pizza_jyq": {
      "precio": 2.13,
@@ -9935,16 +9936,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/palacios-pizza-refrigerada-de-jamon-y-queso-palacios-330-g/636009",
      "anterior": 2.13,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_brioche": {
-     "precio": 2.8,
+     "precio": 2.9,
      "envase": 4,
      "nombre": "ST. PIERRE Pan de hamburguesa brioche 4 uds 250 g.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/st-pierre-pan-de-hamburguesa-brioche-4-uds-250-g/201319",
      "anterior": 2.8,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "pan_perrito": {
      "precio": 0.9,
@@ -9953,7 +9954,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-pan-para-perritos-calientes-hot-dogs-6-uds-330-g/28518",
      "anterior": 0.9,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "frankfurt": {
      "precio": 2.44,
@@ -9962,7 +9963,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/campofrio-salchichas-cocidas-tipo-frankfurt-sabor-ahumado-campofrio-4-x-140-g/54326",
      "anterior": 2.44,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "cheddar": {
      "precio": 3.14,
@@ -9971,16 +9972,16 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/tgt-la-bocateria-queso-en-lonchas-cheddar-200-g/97310",
      "anterior": 3.14,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "bacon": {
-     "precio": 1.75,
+     "precio": 1.89,
      "envase": 200,
      "nombre": "AUCHAN Bacon cocido ahumado en lonchas 200 g Producto Alcampo.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-bacon-cocido-ahumado-en-lonchas-200-g-producto-alcampo/54130",
-     "anterior": 1.79,
-     "fecha": "2026-11-29"
+     "anterior": 1.75,
+     "fecha": "2026-12-06"
     },
     "guacamole": {
      "precio": 1.69,
@@ -9989,7 +9990,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-guacamole-suave-elaborado-con-aguacates-frescos-200-g/569085",
      "anterior": 1.69,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_barbacoa": {
      "precio": 1.11,
@@ -9998,7 +9999,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-salsa-barbacoa-340-g/549279",
      "anterior": 1.11,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mozzarella_fresca": {
      "precio": 1.31,
@@ -10007,7 +10008,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-mozzarella-fresca-125-g-producto-alcampo/53007",
      "anterior": 1.31,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "aceite_girasol": {
      "precio": 1.85,
@@ -10015,8 +10016,8 @@
      "nombre": "PRODUCTO ALCAMPO Aceite de girasol botella de 1 l.",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-aceite-de-girasol-botella-de-1-l/19818",
-     "anterior": 1.87,
-     "fecha": "2026-11-29"
+     "anterior": 1.85,
+     "fecha": "2026-12-06"
     },
     "ketchup": {
      "precio": 0.98,
@@ -10025,7 +10026,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-ketchup-560-g/629975",
      "anterior": 0.98,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "mayonesa": {
      "precio": 1.25,
@@ -10034,7 +10035,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-mayonesa-clasica-frasco-de-450-ml/16647",
      "anterior": 1.25,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "alioli": {
      "precio": 1.4,
@@ -10043,7 +10044,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-salsa-alioli-bote-de-300-ml/24675",
      "anterior": 1.4,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_yogur": {
      "precio": 1.16,
@@ -10052,7 +10053,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/producto-alcampo-salsa-de-yogur-bote-de-300-g/25123",
      "anterior": 1.16,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "chorizo": {
      "precio": 2.49,
@@ -10060,8 +10061,8 @@
      "nombre": "AUCHAN Sarta de chorizo dulce de categoria extra 280 g. Producto Alcampo",
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-sarta-de-chorizo-dulce-de-categoria-extra-280-g-producto-alcampo/80099",
-     "anterior": 2.39,
-     "fecha": "2026-11-29"
+     "anterior": 2.49,
+     "fecha": "2026-12-06"
     },
     "grana_padano": {
      "precio": 1.65,
@@ -10070,7 +10071,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/auchan-queso-rallado-grana-padano-dop-100-g-producto-alcampo/84634",
      "anterior": 1.65,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "salsa_burger": {
      "precio": 2.57,
@@ -10079,7 +10080,7 @@
      "aprox": false,
      "url": "https://www.compraonline.alcampo.es/products/hellmann-s-salsa-burger-250-ml/23080",
      "anterior": 2.57,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     },
     "jamoncitos": {
      "precio": 3.75,
@@ -10088,14 +10089,15 @@
      "aprox": true,
      "url": "https://www.compraonline.alcampo.es/products/auchan-jamoncitos-de-pollo-bandeja-al-peso-producto-alcampo/23807",
      "anterior": 3.75,
-     "fecha": "2026-11-29"
+     "fecha": "2026-12-06"
     }
    },
    "fallos": [
-    "salmon: Alcampo: KRUSTASUR Lomos de salmón sin piel, congelados 2 x 125 g. no está disponible"
+    "salmon: Alcampo: KRUSTASUR Lomos de salmón sin piel, congelados 2 x 125 g. no está disponible",
+    "frutos_rojos: Alcampo: AUCHAN Mezcla de frutos rojos ultracongelados 450 g Producto Alcampo. no está disponible"
    ]
   }
  },
  "codigo_postal": "08784",
- "ejecutado": "2026-11-29T13:39:53+00:00"
+ "ejecutado": "2026-12-06T13:35:44+00:00"
 }
