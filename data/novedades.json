@@ -1059,6 +1059,17 @@
         "En la ficha de cada plato del menú: por qué ha salido ese plato.",
         "Al rehacer el menú te enseño qué platos han cambiado y cuánto cuesta ahora."
       ]
+    },
+    {
+      "version": 127,
+      "fecha": "2026-12-23",
+      "titulo": "La semana, a un toque",
+      "cambios": [
+        "Nueva pestaña Semana en la barra de abajo: qué se come cada día, sin pasar por el mes.",
+        "Al subir un ticket puedes corregir cantidades, importes y el total, quitar lo que sobre y añadir lo que falte antes de guardarlo.",
+        "La lista compartida se pone al día en los dos móviles: también cuando marcas la compra entera, y si te quedas sin cobertura en el súper.",
+        "Los packs de recetas y el menú imprimible son gratis. Los coins quedan solo para el aspecto de la app y aparecen después de tu primera compra."
+      ]
     }
   ]
 }

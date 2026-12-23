@@ -57,6 +57,7 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - los cambios de un día por comidas (`S.days[d].kids[id] = {comida, cena}`);
 - una familia nueva (Ana y Leo, alta el 23-12-2026): gasto sin presupuesto, vista previa del presupuesto (`tryHome`), primer día sin tickets ni congelar, sin código postal, comedor del cole, código de recuperación y permiso para subir la copia en iPhone;
 - la compra que se entiende (v126): cantidades (`buyTxt`), comparativa de súperes (`compareSupers`, `useSuper`, precios de más de 14 días fuera), envío o tienda (`shopPlans`) y por qué sale cada plato (`whyDish`, `menuDiff`).
+- fase 3 (v127): la pestaña Semana y los avisos que la abren (`goWeek`), los coins ocultos hasta la primera compra y solo para lo estético (`firstBuyDone`, `packsOn`), y la lista compartida, donde manda el último cambio (`trackShare`, `markOf`).
 
 ## Cómo funciona por dentro
 

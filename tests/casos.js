@@ -362,4 +362,51 @@ caso("por-que", "Por qué este plato: cada razón es cierta para ese hueco", () 
   T.ok("por-que", N, ev(`menuDiff({...__a,dish:{}},__b).map(x=>x.id).join()`) === "2027-01-13|cena,2027-01-14|comida,2027-01-14|cena", "los cambios no salen en orden: día, comida y cena");
 });
 
+caso("pestana-semana", "Semana: tiene su pestaña y los avisos abren el día que toca", () => {
+  const N = "Semana: tiene su pestaña y los avisos abren el día que toca";
+  const { ev } = casaNueva(), html = require("fs").readFileSync(require("path").join(__dirname, "..", "index.html"), "utf8");
+  T.ok("pestana-semana", N, (html.match(/data-tab="(\w+)"/g) || []).join() === ["hoy", "semana", "menu", "compra", "despensa"].map(x => `data-tab="${x}"`).join(), "las pestañas no son Hoy, Semana, Mes, Compra y En casa");
+  for (const [tag, d] of [["day|2026-12-30", "2026-12-30"], ["cook|2027-01-05|cena", "2027-01-05"], ["thaw|2026-12-28|cena", "2026-12-28"]]) {
+    ev(`tab="hoy";notifAction("abrir","${tag}")`);
+    T.ok("pestana-semana", N, ev(`tab`) === "semana" && ev(`daySel`) === d && ev(`weekSel`) === ev(`weekStartFor("${d}")`), `${tag}: abre ${ev("tab")} en ${ev("daySel")}`);
+  }
+  ev(`goWeek();syncMenuWeek()`);
+  T.ok("pestana-semana", N, ev(`daySel`) === "2026-12-23", "sin fecha no abre en hoy");
+});
+
+caso("coins-despues", "Coins: no se enseñan hasta la primera compra hecha y solo pagan cosas estéticas", () => {
+  const N = "Coins: no se enseñan hasta la primera compra hecha y solo pagan cosas estéticas";
+  const { ev } = casaNueva(), perfil = () => { ev(`renderPerfil()`); return ev(`main.innerHTML`) };
+  const visible = h => h.replace(/<details class="more"><summary>Ver el detalle[\s\S]*?<\/details>/, "");   // el detalle de privacidad sí los nombra
+  T.ok("coins-despues", N, !ev(`firstBuyDone()`) && /Aspecto/.test(perfil()) && !/coins|🪙/i.test(visible(perfil()).replace(/data-acc="coins"/g, "")), "recién hecho el alta, el perfil ya habla de coins");
+  ev(`(function(){const l=Object.values(shopping("2027-01").lists).find(l=>l.items.length>1);__k=l.key;S.checks[checkKey("2027-01",l.key,l.items[0].pid)]=true;save()})()`);
+  T.ok("coins-despues", N, !ev(`firstBuyDone()`), "tachar una sola cosa ya cuenta como compra hecha");
+  ev(`markShopDone("2027-01",__k)`);
+  T.ok("coins-despues", N, ev(`firstBuyDone()`) && /🪙/.test(perfil()), "con una compra hecha siguen sin salir");
+  T.ok("coins-despues", N, !ev(`buildSchedule().some(a=>/coins/i.test(a.title+a.body))`), "algún aviso habla de coins");
+  T.ok("coins-despues", N, ev(`Object.entries(SHOP).filter(([,v])=>!v.free).every(([k,v])=>/^(skin|av|tema)_/.test(k)&&v.c>0)`), "se vende algo que no es estético");
+  // Los packs son gratis y se quitan y ponen
+  const r = ev(`R.find(r=>r.pack==="oficina").id`);
+  T.ok("coins-despues", N, !ev(`hasPack(RX["${r}"])`) && ev(`(S.packs=["oficina"],hasPack(RX["${r}"]))`), "añadir el pack no lo pone en el menú");
+  ev(`S.packs=null;S.owned=["pack_oficina"]`);
+  T.ok("coins-despues", N, ev(`hasPack(RX["${r}"])`), "quien lo canjeó con coins lo ha perdido");
+});
+
+caso("lista-compartida", "Lista compartida: manda el último cambio, sea de quien sea", () => {
+  const N = "Lista compartida: manda el último cambio, sea de quien sea";
+  const { ev } = casaNueva();
+  ev(`S.share={codigo:"ABCDEF",clave:"x"};save()`);
+  ev(`(function(){const l=Object.values(shopping("2027-01").lists).find(l=>l.items.length>3);__l=l;__c=l.items.map(it=>checkKey("2027-01",l.key,it.pid))})()`);
+  ev(`markShopDone("2027-01",__l.key)`);
+  const h = () => ev(`shareSnapshot().compra.hechas`);
+  T.ok("lista-compartida", N, ev(`__c.every(k=>shareSnapshot().compra.hechas[k]&&shareSnapshot().compra.hechas[k][0]===1)`), "«Ya lo he comprado» no llega a la otra persona");
+  const k = ev(`__c[0]`), t = h()[k][1];
+  T.ok("lista-compartida", N, t > 0, "la marca va sin hora");
+  const m = (on, at) => ev(`markOf("${k}",{"${k}":{on:${on},at:${at}}},shareSnapshot().compra.hechas)`);
+  T.ok("lista-compartida", N, m(false, t - 1000) === true, "una marca vieja de la otra persona pisa la compra hecha después");
+  T.ok("lista-compartida", N, m(false, t + 1000) === false, "lo que la otra persona destacha después no cuenta");
+  ev(`delete S.checks["${k}"];save()`);
+  T.ok("lista-compartida", N, h()[k][0] === 0 && m(true, t - 1000) === false, "destachar en casa no llega a la otra persona");
+});
+
 T.fin();

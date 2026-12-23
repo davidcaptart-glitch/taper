@@ -25,7 +25,7 @@ function renderHeader(){
   document.querySelector("nav.tabs").hidden=!onb;
   document.getElementById("monthLabel").textContent=monthName(month);
   // El congelador está dentro de la despensa
-  // Pestañas: Hoy · Mes (menu) · Compra · En casa (despensa, con congelador y tickets dentro); recetas va con el Mes y el perfil, en el avatar
+  // Pestañas: Hoy · Semana · Mes (menu) · Compra · En casa (despensa, con congelador y tickets dentro); recetas va con el Mes y el perfil, en el avatar
   const navTab={congelador:"despensa",tickets:"despensa",recetas:"menu"}[tab]||tab;
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===navTab?"page":"false"));
   {const av=document.getElementById("avatar");if(av){av.hidden=!onb;av.textContent=((S.people.find(p=>p.id==="yo")||{}).name||"Tú").trim().charAt(0).toUpperCase();av.setAttribute("aria-current",tab==="perfil"?"page":"false");av.onclick=()=>{tab="perfil";render();scrollTo(0,0)}}}
@@ -38,11 +38,12 @@ function render(){
   setTimeout(renderBell,0);
   const vk=tab+"|"+(tab==="wizard"?(wiz.single||wiz.i):"")+"|"+month;
   main.classList.toggle("anim",vk!==lastView);lastView=vk;
-  if(tab==="menu"&&S.onboarded&&mesSub==="semana")syncMenuWeek();   // en el calendario del mes manda el mes elegido
+  if(tab==="semana"&&S.onboarded)syncMenuWeek();   // en el calendario del mes manda el mes elegido
   renderHeader();
   document.body.classList.toggle("wizmode",tab==="wizard");
   if(tab==="wizard")return renderWizard();
   if(tab==="hoy")renderHoy();
+  if(tab==="semana")renderMenu();
   if(tab==="menu")renderMes();
   if(tab==="compra")renderCompra();
   if(tab==="recetas")renderRecetas();
@@ -418,17 +419,23 @@ function openShopReminder(r){
   dlg.querySelector("#srDone").onclick=()=>{markShopDone(r.m,r.key);render();askTicket(r.m,r.key)};
   dlg.querySelector("#srLater").onclick=()=>{S.shopSnooze=S.shopSnooze||{};S.shopSnooze[shopKey(r.m,r.key)]=addDays(todayISO(),1);save();dlg.close();render();toast("Te lo recuerdo mañana")};
 }
+// Ir a la pestaña Semana: en el día que se diga (si es una fecha) o en hoy
+function goWeek(d){
+  tab="semana";
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d||"")){weekSel=weekStartFor(d);menuMonth=monthOfWeek(weekSel);daySel=d}
+  else{weekSel=menuMonth=daySel=null}
+}
 // Acciones que llegan desde una notificación ("Ya está" o tocarla)
 function notifAction(tipo,tag){
-  if(tag&&tag.startsWith("rate|")){tab="menu";render();openRateDialog(true);return}
+  if(tag&&tag.startsWith("rate|")){goWeek();render();openRateDialog(true);return}
   // ¿Entrenaste? Sí / No desde la notificación (si ya estaba contestado, no se cambia)
-  if(tag&&tag.startsWith("sport|")){const [,d,i]=tag.split("|");tab="menu";
+  if(tag&&tag.startsWith("sport|")){const [,d,i]=tag.split("|");goWeek(d);
     if((tipo==="si"||tipo==="no")&&!((((S.sport||{})[d]||{}).res||{})[i]))withRecalc(()=>setSport(d,Number(i),tipo));else render();return}
   // Reparte y congela: «Ya está» marca todas las bolsas que faltaban
   if(tag&&tag.startsWith("frz|")){const [,m,key]=tag.split("|");
     if(tipo==="hecho"){S.bags=S.bags||{};for(const b of bagsPending(shopping(m),key))S.bags[b.id]=todayISO();save();render();toast("Bolsas apuntadas como congeladas")}
     else {month=m;tab="compra";listSel=key;render();scrollTo(0,0)}return}
-  if(tag&&(tag.startsWith("thaw|")||tag.startsWith("thawt|"))){tab="menu";
+  if(tag&&(tag.startsWith("thaw|")||tag.startsWith("thawt|"))){goWeek(tag.split("|")[1]);
     if(tipo==="hecho"){S.thawChecked=S.thawChecked||{};S.thawChecked[tag.slice(tag.indexOf("|")+1)]=true;save();toast("Apuntado: descongelado")}render();return}
   if(!tag)return;
   const [k,a,b]=tag.split("|");
@@ -439,12 +446,12 @@ function notifAction(tipo,tag){
   if(tipo!=="abrir")return;
   try{
     if(k==="tk"){tab="compra";month=a;render();askTicket(a,b);return}
-    if(k==="plan"){tab="menu";render();openWeekPlanner(/^\d{4}-\d{2}-\d{2}$/.test(a||"")&&S.plans[a]?a:addDays(weekStartFor(todayISO()),weekDone(weekStartFor(todayISO()))?7:0));return}
+    if(k==="plan"){goWeek(a);render();openWeekPlanner(/^\d{4}-\d{2}-\d{2}$/.test(a||"")&&S.plans[a]?a:addDays(weekStartFor(todayISO()),weekDone(weekStartFor(todayISO()))?7:0));return}
     if(k==="mprep"){tab="menu";render();if(a)openMonthPrep(a);return}
-    if(k==="sess"){tab="menu";render();openSession(a||todayISO());return}
-    if(k==="cook"){const sid=tag.slice(5),wk=S.plans[weekStartFor(a)],v=wk&&wk.slots[sid];tab="menu";render();if(v&&RX[v.recipe])openRecipe(v.recipe,sid);return}
+    if(k==="sess"){goWeek(a);render();openSession(a||todayISO());return}
+    if(k==="cook"){const sid=tag.slice(5),wk=S.plans[weekStartFor(a)],v=wk&&wk.slots[sid];goWeek(a);render();if(v&&RX[v.recipe])openRecipe(v.recipe,sid);return}
     if(k==="freezer"){tab="congelador";render();scrollTo(0,0);return}
-    if(k==="day"||k==="eat"||k==="pack"){tab="menu";render();scrollTo(0,0);return}
+    if(k==="day"||k==="eat"||k==="pack"){goWeek(a);render();scrollTo(0,0);return}
   }catch(e){console.error(e)}
 }
 
@@ -490,9 +497,8 @@ function smallLine(d){
     return `<div class="smi"><button class="smimg" data-open="${r.id}" aria-label="${esc(r.name)}">${dishImg(r,"s")}</button><span><small>${SMALL[m][0]} ${SMALL[m][1]}${ll?" · 🎒":""}</small><button class="name smn" data-open="${r.id}">${esc(r.name)}</button></span><button class="smre" data-smre="${d}|${m}" aria-label="Cambiar ${SMALL[m][1].toLowerCase()}">↻</button></div>`}).join("")}</div>`;
 }
 
-/* ---------- Menú imprimible (se canjea en la tienda) ---------- */
+/* ---------- Menú imprimible ---------- */
 function printMenu(m){
-  if(!owns("imprimible")){openShop();return}
   const weeks=weeksInMonth(m).filter(s=>S.plans[s]);const sh=shopping(m);
   const cell=(d,meal)=>{const x=dishOfMeal(d,meal),dv=(S.plans[weekStartFor(d)]||{slots:{}}).slots[d+"|"+meal];if(dv&&dv.despensa)return esc(despSlotTxt(dv));return x.recipe?esc(x.recipe.name):x.state==="fuera"?"<i>Fuera</i>":x.state==="libre"?"<i>Libre</i>":"–"};
   let h=`<div class="pr-head"><b>Táper</b><span>Menú de ${esc(monthName(m))}</span></div>`;
@@ -523,7 +529,7 @@ function nextMeal(){
       const sl=slotFor(d,meal),v=sl&&wk.slots[sl.id],r=v&&RX[v.recipe];if(r)return {d,meal,sl,r,i}}}
   return null;
 }
-// La tarjeta del próximo plato (todayCard) vive en hoy.js: la usan Hoy y el detalle de la semana
+// La tarjeta del próximo plato (todayCard) vive en hoy.js
 // Tira de días de la semana actual: toca uno para ir a él
 function dayStrip(st){
   if(!st){const n=nextMeal();st=weekStartFor(n?n.d:todayISO())}const ds=weekDates(st);if(!S.plans[st])return "";
@@ -565,7 +571,7 @@ function syncMenuWeek(){
 function renderMenu(){
   const ws=syncMenuWeek();
   const weeks=[weekSel];
-  let h=`<section class="view">`+viewHead(monthName(month),"Qué *comemos*",`${servidorOn()?`<button class="btn ghost small" id="shareMenu" title="Compartir el menú con alguien de casa" aria-label="Compartir el menú">${ico("users")}</button>`:""}<button class="btn ghost small" id="printMenu" title="Menú imprimible" aria-label="Menú imprimible">${ico("printer")}</button>`)+followChips()+safetyCard()+budgetCard()+afinarCard()+monthPrepCard()+((n=>n&&weekStartFor(n.d)===weekSel)(nextMeal())?todayCard():"")+weekPicker(ws,weekSel)+dayStrip(weekSel)+useUpCard()+`<div class="row" style="justify-content:flex-end;margin:4px 0 -4px"><button class="btn ghost small" id="startDay">📅 ${S.home.start&&S.home.start>todayISO()?"Cambiar el día de inicio":"Empezar el plan otro día"}</button></div>`+installCard()+reviewCard()+surveyCard()+thawCard()+sportCard()+rateCard();
+  let h=`<section class="view">`+viewHead(monthName(month),"Qué *comemos*",`${servidorOn()?`<button class="btn ghost small" id="shareMenu" title="Compartir el menú con alguien de casa" aria-label="Compartir el menú">${ico("users")}</button>`:""}<button class="btn ghost small" id="printMenu" title="Menú imprimible" aria-label="Menú imprimible">${ico("printer")}</button>`)+followChips()+safetyCard()+budgetCard()+afinarCard()+monthPrepCard()+weekPicker(ws,weekSel)+dayStrip(weekSel)+useUpCard()+`<div class="row" style="justify-content:flex-end;margin:4px 0 -4px"><button class="btn ghost small" id="startDay">📅 ${S.home.start&&S.home.start>todayISO()?"Cambiar el día de inicio":"Empezar el plan otro día"}</button></div>`+installCard()+reviewCard()+surveyCard()+thawCard()+sportCard()+rateCard();
   for(const start of weeks){
     const wk=S.plans[start], dates=weekDates(start);
     h+=`<div class="week"><div class="weekhead"><h2>${shortDate(start)} – ${shortDate(dates[6])}</h2>${wk&&wk.confirmed?`<span class="badge ok">Planificada</span>`:wk?`<span class="badge">Previsión</span>`:""}</div>`;
@@ -1146,7 +1152,7 @@ function shopListHTML(m,sh,key){
   if(!l.items.length&&!(l.covered||[]).length)h+=`<p class="small muted" style="margin:6px 2px">Nada que comprar en esta lista.</p>`;
   // «Ya lo he comprado» y el ticket (que se puede subir siempre, también días después)
   const tks=(S.tickets||[]).filter(t=>t.m===m&&t.list===key),banner=ticketDue().some(x=>x.m===m&&x.key===key);
-  if(banner)h+=`<div class="tkban"><span class="ti">${ico("receipt")}</span><span><b>Sube el ticket de esta compra</b><small>+3 coins y me ayudas a afinar los precios</small></span><button class="btn small" data-tkup>Subir</button><button class="tkx" data-tkskip aria-label="No tengo ticket">✕</button></div>`;
+  if(banner)h+=`<div class="tkban"><span class="ti">${ico("receipt")}</span><span><b>Sube el ticket de esta compra</b><small>Sé lo que has gastado y afino los precios</small></span><button class="btn small" data-tkup>Subir</button><button class="tkx" data-tkskip aria-label="No tengo ticket">✕</button></div>`;
   const tkb=banner?"":`<button class="btn ghost small" data-tkup>${ico("receipt")} ${tks.length?"Subir otro ticket":"Subir el ticket"}</button>`;
   const tki=tks.length?`<span class="small muted">🧾 ${tks.length===1?"Ticket subido":tks.length+" tickets subidos"}: ${eur(tks.reduce((t,x)=>t+x.food,0))} en comida</span>`:"";
   if(l.items.length&&!shopIsDone(m,l))h+=`<button class="btn wide" data-shopdone style="margin:12px 0 6px">${key==="mes"&&l.mode!=="tienda"?"✓ Ya he hecho el pedido":"✓ Ya lo he comprado"}</button><div class="row" style="margin:0 0 4px">${tkb}<button class="btn ghost small" data-sendlist>${ico("share")} Enviar la lista</button></div>`;
@@ -1167,7 +1173,7 @@ function bindShopList(root,m,sh,key){
   const AO=aisleOpen[k]||{};q("details[data-aisle]").forEach(d=>d.addEventListener("toggle",()=>{AO[d.dataset.aisle]=d.open}));
   q("[data-ck]").forEach(i=>i.onchange=()=>{S.checkedAt=S.checkedAt||{};const ck=i.dataset.ck;
     if(i.checked){S.checks[ck]=true;S.checkedAt[ck]=todayISO();snapBought(ck,l.items.find(it=>checkKey(m,key,it.pid)===ck))}else{delete S.checks[ck];delete S.checkedAt[ck];if(S.bought)delete S.bought[ck]}
-    i.closest(".item").classList.toggle("done",i.checked);save();if(S.share)markShared(S.share.codigo,ck,i.checked);
+    i.closest(".item").classList.toggle("done",i.checked);save();
     // Lista completa: se pide el ticket
     if(i.checked&&l.items.every(it=>S.checks[checkKey(m,key,it.pid)])&&!(S.tickets||[]).some(t=>t.m===m&&t.list===key))setTimeout(()=>{render();askTicket(m,key)},400)});
 }
@@ -1293,15 +1299,19 @@ function renderRecetas(){
     if(recFilter==="d_vege")return ["vegano","vege"].includes(recipeDiet(r));
     switch(recFilter){case "pequenas":return r.small;case "comunidad":return !!r.sug;case "fav":return dp>=1.5;case "nuevas":return !tried.has(r.id);case "no":return dp<=-1;case "c":return r.type==="c";case "l":return r.type==="l";case "kid":return r.kid;case "todas":return true;default:return r.vars.some(v=>v.app===recFilter)}
   });
+  if(recFilter.startsWith("pack_")&&SHOP[recFilter]){const on=packsOn().includes(recFilter.slice(5)),v=SHOP[recFilter];
+    h+=`<div class="infobox"><b>${v.ico} ${esc(v.t)}</b> · ${esc(v.d)}. ${on?"Sus platos salen en tu menú.":"Gratis. Al añadirlo, sus platos pueden salir en tu menú."} <button class="btn ${on?"ghost":""} small" id="packTog">${on?"Quitar de mi menú":"Añadir a mi menú"}</button></div>`}
   h+=`${recFilter!=="todas"||qn?`<p class="small muted">${list.length} ${list.length===1?"receta":"recetas"}</p>`:""}<div class="rgrid">`;
   for(const r of list.slice(0,recLimit)){const dp=dishPref(a,r.id),can=!!variantFor(r);
-    if(!hasPack(r)){h+=`<button class="rtile locked" data-lockpack="${r.pack}"><span class="rtimg">${dishImg(r,"m")}<span class="lock">🔒 ${esc(SHOP["pack_"+r.pack]?SHOP["pack_"+r.pack].t:"Pack")}</span></span><span class="rtt"><b>${esc(r.name)}</b><small>Desbloquéalo en la tienda de coins</small></span></button>`;continue}
+    if(!hasPack(r)&&recFilter!=="pack_"+r.pack){h+=`<button class="rtile locked" data-lockpack="${r.pack}"><span class="rtimg">${dishImg(r,"m")}<span class="lock">${SHOP["pack_"+r.pack]?SHOP["pack_"+r.pack].ico+" "+esc(SHOP["pack_"+r.pack].t):"Pack"}</span></span><span class="rtt"><b>${esc(r.name)}</b><small>Gratis: añade el pack a tu menú</small></span></button>`;continue}
     h+=`<button class="rtile ${dp<=-1||!can?"no":""}" data-open="${r.id}"><span class="rtimg">${dishImg(r,"m")}${dp>=1.5?`<span class="rtfav">❤️</span>`:""}<span class="rtbad"><span>⏱ ${recipeTime(r)}′</span>${r.kcal?`<span>🔥 ${r.kcal}</span>`:""}</span></span>
       <span class="rtt"><b>${r.sug?"💡 ":""}${esc(r.name)}</b><small>${r.prot||"?"} g proteína · ${r.type==="c"?"con hidratos":"ligera"}${!can?" · no tienes el aparato":""}${dp<=-1?" · descartada":""}</small></span></button>`;continue;
     h+=`<button class="rcard ${dp<=-1||!can?"no":""}" data-open="${r.id}">${dishImg(r,"s")}<span class="t"><b>${dp>=1.5?"❤️ ":""}${r.sug?"💡 ":""}${esc(r.name)}</b><small>${recipeTime(r)} min · ${r.prot||"?"} g proteína${r.kcal?" · "+r.kcal+" kcal":""}${!can?" · no tienes el aparato":""}${dp<=-1?" · descartada":""}</small></span><span class="pill ${r.type==="c"?"carga":"ligera"}">${r.type==="c"?"⚡":"🥗"}</span></button>`}
   main.innerHTML=h+`</div>${list.length>recLimit?`<button class="btn ghost wide" id="recMore" style="margin:14px 0">Ver más recetas (${list.length-recLimit})</button>`:""}</section>`;
   document.getElementById("recMore")?.addEventListener("click",()=>{recLimit+=36;const y=scrollY;render();scrollTo(0,y)});
-  main.querySelectorAll("[data-lockpack]").forEach(b=>b.onclick=()=>openShop());
+  main.querySelectorAll("[data-lockpack]").forEach(b=>b.onclick=()=>{recFilter="pack_"+b.dataset.lockpack;recSearch="";recLimit=36;render();scrollTo(0,0)});
+  document.getElementById("packTog")?.addEventListener("click",()=>{const pk=recFilter.slice(5),on=packsOn();S.packs=on.includes(pk)?on.filter(x=>x!==pk):[...on,pk];save();
+    redoScreen(()=>toast(S.packs.includes(pk)?"Pack añadido: sus platos ya pueden salir en tu menú":"Pack quitado de tu menú"))});
   main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{recFilter=b.dataset.f;recLimit=36;render()});
   document.getElementById("sugRec")?.addEventListener("click",openSuggestRecipe);
   const rq=document.getElementById("rq");rq.oninput=()=>{recSearch=rq.value;recLimit=36;clearTimeout(rq._t);rq._t=setTimeout(()=>{render();const x=document.getElementById("rq");x.focus();x.setSelectionRange(x.value.length,x.value.length)},250)};
@@ -1490,15 +1500,6 @@ function renderPerfil(){
     `<button class="btn small" id="afinarOpen" style="margin-bottom:8px">${ico("sparkles")} Afinar mi menú</button>
     <div class="settingslist">${items.map(([id,t,d])=>`<button data-edit="${id}">${t}<small>${esc(d)}</small></button>`).join("")}</div>
     <p class="small muted" style="margin:10px 2px 0">${ico("calendar-event")} Festivos: los de Cataluña${munKey()?" y los locales de "+esc(S.home.municipio):""}, solos.</p>`);
-  // 4. Coins y aspecto
-  h+=acc("coins","coins","Coins y aspecto","Tus coins, la tienda, colores y estéticas",`<div id="coinsBox">${servidorOn()?`<p class="small muted">Cargando tus coins…</p>`:""}</div>
-    <details class="more"><summary>${ico("share")} Invitar a usar Táper (tu QR y tu enlace)</summary><div id="qrBox" style="display:grid;place-items:center;margin:10px 0;background:#fff;border-radius:12px;padding:10px"></div>
-      <div class="actions">${servidorOn()?`<button class="btn small" id="shareApp">${ico("share")} Enviar el enlace</button>`:""}<button class="btn ghost small" id="copyApp">Copiar enlace</button></div></details>
-    <div class="field"><label>Tema</label><div class="chips">${[["light","Claro"],["dark","Oscuro"],["auto","Como el móvil"]].map(([k,t])=>chip("data-theme-set",k,(S.home.theme||"auto")===k,t)).join("")}</div></div>
-    <div class="field"><label>Color</label><div class="colgrid">${Object.keys(ACCENTS).map(k=>{const own=k==="rojo"||owns("tema_"+k),on=(S.accent||"rojo")===k,t=k==="rojo"?"Rojo":SHOP["tema_"+k].t.replace("Tema ","");
-      return `<button class="colsw ${on?"on":""} ${own?"":"lock"}" ${own?`data-accent="${k}"`:`data-buyk="tema_${k}"`} aria-label="${esc(t)}${own?"":" · "+SHOP["tema_"+k].c+" coins"}"><span class="dot" style="background:${ACCENTS[k][0]}"></span><small>${esc(t)}</small>${own?"":`<em>🪙 ${SHOP["tema_"+k].c}</em>`}</button>`}).join("")}</div></div>
-    <div class="field"><label>Estética</label><div class="chips">${chip("data-skin","",!S.skin,"✨ Normal")}${Object.keys(SHOP).filter(k=>k.startsWith("skin_")).map(k=>owns(k)?chip("data-skin",k.slice(5),S.skin===k.slice(5),SHOP[k].ico+" "+SHOP[k].t):`<button class="chip lockchip" data-buyk="${k}">${SHOP[k].ico} ${esc(SHOP[k].t)} <em>🪙 ${SHOP[k].c}</em></button>`).join("")}</div>
-      <div class="hint">Las estéticas cambian el fondo, las letras y las tarjetas. Con una estética puesta, manda su color. Toca tu inicial arriba para cambiar el avatar.</div></div>`);
   // 5. Avisos
   h+=acc("avisos","bell","Avisos en el móvil",S.notif&&S.notif.on?"Activados":"Desactivados",avisosCard().replace('<div class="card"><h2>Avisos en el móvil</h2>','<div>'));
   // 6. Casa compartida y tus datos
@@ -1523,6 +1524,16 @@ function renderPerfil(){
     <label class="row small"><input type="checkbox" id="noStats" ${S.noStats?"":"checked"} style="width:auto"> Contar mis visitas de forma anónima (sin cookies ni datos personales)</label>
     <div class="actions"><button class="btn ghost small" id="newsAll">Ver todas las novedades</button></div>
     <p class="small muted">Versión ${APP_VERSION} · tu código ${esc(S.uid)}</p>`);
+  // Al final, los extras: aspecto e invitar; los coins y su tienda, cuando ya hay una compra hecha
+  {const cn=firstBuyDone(),cols=Object.keys(ACCENTS).filter(k=>cn||k==="rojo"||owns("tema_"+k)),skins=Object.keys(SHOP).filter(k=>k.startsWith("skin_")&&(cn||owns(k)));
+  h+=acc("coins","sparkles",cn?"Aspecto y coins":"Aspecto",cn?"Tema, colores, estéticas y tus coins":"Tema claro u oscuro",`<div class="field"><label>Tema</label><div class="chips">${[["light","Claro"],["dark","Oscuro"],["auto","Como el móvil"]].map(([k,t])=>chip("data-theme-set",k,(S.home.theme||"auto")===k,t)).join("")}</div></div>
+    ${cols.length>1?`<div class="field"><label>Color</label><div class="colgrid">${cols.map(k=>{const own=k==="rojo"||owns("tema_"+k),on=(S.accent||"rojo")===k,t=k==="rojo"?"Rojo":SHOP["tema_"+k].t.replace("Tema ","");
+      return `<button class="colsw ${on?"on":""} ${own?"":"lock"}" ${own?`data-accent="${k}"`:`data-buyk="tema_${k}"`} aria-label="${esc(t)}${own?"":" · "+SHOP["tema_"+k].c+" coins"}"><span class="dot" style="background:${ACCENTS[k][0]}"></span><small>${esc(t)}</small>${own?"":`<em>🪙 ${SHOP["tema_"+k].c}</em>`}</button>`}).join("")}</div></div>`:""}
+    ${skins.length?`<div class="field"><label>Estética</label><div class="chips">${chip("data-skin","",!S.skin,"✨ Normal")}${skins.map(k=>owns(k)?chip("data-skin",k.slice(5),S.skin===k.slice(5),SHOP[k].ico+" "+SHOP[k].t):`<button class="chip lockchip" data-buyk="${k}">${SHOP[k].ico} ${esc(SHOP[k].t)} <em>🪙 ${SHOP[k].c}</em></button>`).join("")}</div>
+      <div class="hint">Las estéticas cambian el fondo, las letras y las tarjetas. Con una estética puesta, manda su color. Toca tu inicial arriba para cambiar el avatar.</div></div>`:""}
+    ${cn?`<div id="coinsBox">${servidorOn()?`<p class="small muted">Cargando tus coins…</p>`:""}</div>`:""}`);
+  h+=acc("invitar","share","Invitar a usar Táper","Tu QR y tu enlace",`<div id="qrBox" style="display:grid;place-items:center;margin:10px 0;background:#fff;border-radius:12px;padding:10px"></div>
+      <div class="actions">${servidorOn()?`<button class="btn small" id="shareApp">${ico("share")} Enviar el enlace</button>`:""}<button class="btn ghost small" id="copyApp">Copiar enlace</button></div>`)}
   // Al final, en una línea: sugerencias
   h+=`<div class="pfoot">${recipeSuggestOn()?`<button class="linkbtn" id="sugGen">${ico("message-circle")} Enviar una sugerencia</button>`:""}${recipeSuggestOn()?`<button class="linkbtn" id="sugRec2">${ico("chef-hat")} Sugerir una receta</button>`:""}${surveyOn()?`<button class="linkbtn" id="svProfile">${ico("chart-bar")} Encuesta del mes</button>`:""}</div>`;
   h+=`</section>`;
@@ -1546,8 +1557,8 @@ function renderPerfil(){
   q("[data-theme-set]").forEach(b=>b.onclick=()=>{S.home.theme=b.dataset.themeSet;save();applyTheme();render()});
   document.getElementById("avBtn")?.addEventListener("click",()=>{const mine=Object.keys(SHOP).filter(k=>k.startsWith("av_")&&owns(k));
     showDialog(`<div class="mod">${closeBtn}<h2>Tu avatar</h2><div class="avgrid"><button class="avopt ${!S.avatar?"on":""}" data-av="">${esc((me().name||"T").trim().charAt(0).toUpperCase())}</button>${mine.map(k=>`<button class="avopt ${S.avatar===k?"on":""}" data-av="${k}">${SHOP[k].ico}</button>`).join("")}</div>
-      <button class="btn wide" id="avShop" style="margin-top:12px">🛍️ Más avatares en la tienda</button></div>`);
-    dlg.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{S.avatar=b.dataset.av||null;save();dlg.close();render()});dlg.querySelector("#avShop").onclick=openShop});
+      ${firstBuyDone()&&servidorOn()?`<button class="btn wide" id="avShop" style="margin-top:12px">🛍️ Más avatares en la tienda</button>`:""}</div>`);
+    dlg.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{S.avatar=b.dataset.av||null;save();dlg.close();render()});dlg.querySelector("#avShop")?.addEventListener("click",openShop)});
   q("[data-accent]").forEach(b=>b.onclick=()=>{S.accent=b.dataset.accent;save();applyAccent();render()});
   q("[data-buyk]").forEach(b=>b.onclick=()=>servidorOn()?askBuy(b.dataset.buyk):toast("Para comprar hace falta conexión"));
   q("[data-skin]").forEach(b=>b.onclick=()=>{S.skin=b.dataset.skin||null;save();applySkin();render()});
@@ -1556,7 +1567,7 @@ function renderPerfil(){
   document.getElementById("sugRec2")?.addEventListener("click",openSuggestRecipe);
   document.getElementById("sugGen")?.addEventListener("click",()=>openSuggestion());
   document.getElementById("noStats").onchange=e=>{S.noStats=!e.target.checked;save();toast(S.noStats?"No se contarán tus visitas":"Gracias: se contarán de forma anónima")};
-  const url=shareLink();fillStats();
+  const url=shareLink();if(document.getElementById("coinsBox"))fillStats();
   const qrb=main.querySelector("#qrBox");qrb&&qrb.closest("details").addEventListener("toggle",()=>{if(qrb.innerHTML)return;
     loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js").then(()=>{const qr=qrcode(0,"M");qr.addData(url);qr.make();qrb.innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true}).replace("<svg ",'<svg style="width:220px;height:220px" ')}).catch(()=>{qrb.textContent=url})});
   document.getElementById("shareApp")?.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Táper",text:"Menú semanal, tápers y lista de la compra con precios de Mercadona",url});evento("compartir").then(fillStats)}else{await navigator.clipboard?.writeText(url);toast("Enlace copiado");evento("compartir").then(fillStats)}}catch(e){}});
@@ -1568,7 +1579,11 @@ function renderPerfil(){
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   if(tab===b.dataset.tab){scrollTo({top:0,behavior:"smooth"});return}
   try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
-  const go=()=>{if(b.dataset.tab==="menu"&&tab!=="menu")daySel=null;tab=b.dataset.tab;render();scrollTo(0,0)};
+  const go=()=>{
+    // Al salir de Semana, el mes vuelve a ser el de hoy (una semana a caballo puede contar en el siguiente)
+    if(tab==="semana"&&weekSel===weekStartFor(todayISO()))month=todayISO().slice(0,7);
+    if(b.dataset.tab==="semana")goWeek();else tab=b.dataset.tab;
+    render();scrollTo(0,0)};
   if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go();
 });
 function shiftMonth(n){const [y,m]=month.split("-").map(Number);const d=new Date(y,m-1+n,1);month=iso(d).slice(0,7);listSel=null;render()}
@@ -1656,7 +1671,6 @@ function openOrderSteps(m,l){
       <button class="btn wide" id="osOk" style="margin-top:8px">✓ Añadido, siguiente</button>
       <div class="actions"><button class="btn ghost" id="osPrev" ${i===0?"disabled":""}>Anterior</button><button class="btn ghost" id="osSkip">Saltar</button></div></div>`);
     dlg.querySelector("#osOk").onclick=()=>{S.checks[checkKey(m,l.key,it.pid)]=true;S.checkedAt=S.checkedAt||{};S.checkedAt[checkKey(m,l.key,it.pid)]=todayISO();snapBought(checkKey(m,l.key,it.pid),it);save();
-      if(S.share)markShared(S.share.codigo,checkKey(m,l.key,it.pid),true);
       const nx=withLink.findIndex((x,j)=>j>i&&!done(x));i=nx<0?withLink.length:nx;draw()};
     dlg.querySelector("#osSkip").onclick=()=>{i++;draw()};
     dlg.querySelector("#osPrev").onclick=()=>{i=Math.max(0,i-1);draw()};
@@ -1708,8 +1722,8 @@ function inboxItems(){
   try{const zona=()=>{dlg.close();openWizard("zona","hoy");scrollTo(0,0)};
     if(S.onboarded&&!S.home.cpNo&&!/^\d{5}$/.test(S.home.cp||""))out.push({ico:"📍",t:"¿Pones tu código postal?",s:"Es opcional: ahora ves precios de referencia. Con él, los de tu zona, quién te reparte y tus festivos",go:zona,
       btns:[["Ponerlo",zona],["Así está bien",()=>{S.home.cpNo=true;save();render();toast("Vale. Puedes ponerlo en Perfil › Tu casa y tu menú")}]]})}catch(e){}
-  try{for(const x of ticketDue())if(!laterHidden("tk|"+x.k))out.push({ico:"📸",t:`Sube el ticket de ${x.title}`,s:"+3 coins · y afino los precios para todos",go:()=>{dlg.close();askTicket(x.m,x.key)},
-    btns:[["Subirlo",()=>{dlg.close();askTicket(x.m,x.key)}],["⏰ Mañana",()=>remindTomorrow("tk|"+x.k,"📸 Sube el ticket","Una foto y ganas 3 coins")]]})}catch(e){}
+  try{for(const x of ticketDue())if(!laterHidden("tk|"+x.k))out.push({ico:"📸",t:`Sube el ticket de ${x.title}`,s:"Sé lo que has gastado y afino los precios",go:()=>{dlg.close();askTicket(x.m,x.key)},
+    btns:[["Subirlo",()=>{dlg.close();askTicket(x.m,x.key)}],["⏰ Mañana",()=>remindTomorrow("tk|"+x.k,"📸 Sube el ticket","Una foto y afino los precios")]]})}catch(e){}
   // Reparte y congela: desde el día de la compra hasta 3 días después, si quedan bolsas sin marcar
   try{for(const m of [today.slice(0,7),nextMonthOf(today.slice(0,7))]){const sh=shopping(m);
     for(const key of Object.keys(sh.bags||{})){const pend=bagsPending(sh,key),ws=sh.weeks[key==="mes"?mesWeek(sh.weeks):Number(key)];if(!pend.length||!ws)continue;
@@ -1730,7 +1744,7 @@ function inboxItems(){
     for(const s of [st,nx]){if(S.home.start&&addDays(s,6)<S.home.start)continue;const wk=S.plans[s];
       // La semana generada al darse de alta cuenta como planificada (weekDone): no se pide justo después del alta
       if(!weekDone(s)){if(s===nx&&daysBetween(today,s)>2)continue;if(laterHidden("plan|"+s))continue;
-        const open=()=>{dlg.close();tab="menu";render();openWeekPlanner(s)};
+        const open=()=>{dlg.close();goWeek(s);render();openWeekPlanner(s)};
         out.push({id:"plan|"+s,ico:"🗓️",t:`Planifica la semana del ${shortDate(s)}`,s:"Entrenos, quién está, platos y compra",go:open,
           btns:[["Planificar",open],["⏰ Mañana",()=>remindTomorrow("plan|"+s,`🗓️ Planifica la semana del ${Number(s.slice(8))}`,"5 minutos: quién está, entrenos y platos")]]})}}}catch(e){}
   try{const st=weekStartFor(today);if(budgetSet()&&S.plans[st]&&weekCost(st)>weekFoodTarget(st,true)+0.5)out.push({ico:"💶",t:"Esta semana te pasas del presupuesto",s:`${eur(weekCost(st))} de ${eur(weekFoodTarget(st,true))}`,go:()=>{dlg.close();openSacrifice(st)}})}catch(e){}
@@ -1762,7 +1776,7 @@ function openInbox(){
 /* ---------- Instalar la app ---------- */
 let installPrompt=null;
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;if(S.onboarded&&tab==="menu")render()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;if(S.onboarded&&["hoy","semana"].includes(tab))render()});
 addEventListener("appinstalled",()=>{installPrompt=null;toast("¡Táper instalada! Ábrela desde el icono de tu pantalla");render()});
 function installCard(){
   if(isStandalone()||(S.installHidden&&S.installHidden>todayISO()))return "";

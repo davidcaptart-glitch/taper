@@ -144,8 +144,8 @@ function buildSchedule(){
       for(const l of Object.values(sh.lists)){if(!l.items.length)continue;const ws=sh.weeks[l.key==="mes"?mesWeek(sh.weeks):Number(l.key)];if(!ws)continue;
         const day=deliveryDate(ws),k=shopKey(m,l.key);
         if((S.tickets||[]).some(t=>t.m===m&&t.list===l.key)||(S.ticketSkip||{})[k]||!shopStarted(m,l))continue;
-        push(at(day,"21:00"),"📸 Sube el ticket","Una foto y ganas 3 coins","tk|"+k);
-        push(at(addDays(day,1),"10:00"),"📸 Te queda subir el ticket","Una foto, captura o PDF y ganas 3 coins","tk|"+k)}}
+        push(at(day,"21:00"),"📸 Sube el ticket","Una foto y afino los precios","tk|"+k);
+        push(at(addDays(day,1),"10:00"),"📸 Te queda subir el ticket","Una foto, captura o PDF y afino los precios","tk|"+k)}}
   }catch(e){}}
   if(T.compra){try{
     for(const r of shopReminders()){
@@ -444,6 +444,15 @@ function trackOnBoot(){
   if(S.onboarded&&!S.installSent){S.installSent=true;try{localStorage.setItem("taper-v2",JSON.stringify(S))}catch(e){};evento("instalar",{ref:S.ref||null})}
   const wk=mondayOf(todayISO());if(S.onboarded&&S.activeWeek!==wk){S.activeWeek=wk;try{localStorage.setItem("taper-v2",JSON.stringify(S))}catch(e){};evento("activo")}
 }
+/* ---------- Coins: después de la primera compra ----------
+   Primero, que la app sirva para comer y comprar; los coins y su tienda no se enseñan hasta que hay una compra hecha
+   (marcada como hecha, con ticket, apuntada o con la lista entera tachada). Solo compran cosas estéticas. */
+function firstBuyDone(){
+  if(Object.keys(S.shopDone||{}).length||(S.tickets||[]).length||(S.owned||[]).length||Object.values(S.spent||{}).some(v=>Number(v)>0))return true;
+  const ms=new Set(Object.keys(S.checks||{}).filter(k=>S.checks[k]).map(k=>k.slice(0,7)));
+  try{for(const m of ms)for(const l of Object.values(shopping(m).lists))if(l.items.length&&shopIsDone(m,l))return true}catch(e){console.error(e)}
+  return false;
+}
 /* ---------- Tienda de coins ---------- */
 const SHOP={
   skin_libreta:{t:"Libreta de la abuela",c:50,ico:"📓",g:"Estéticas",d:"Papel de cuaderno, letra a mano y notas con cinta"},skin_trattoria:{t:"Trattoria",c:50,ico:"🇮🇹",g:"Estéticas",d:"Mantel de cuadros y el menú en pizarra"},skin_mediterranea:{t:"Mediterránea",c:50,ico:"🌊",g:"Estéticas",d:"Azulejos, azul y blanco, limones y olivos"},skin_otono:{t:"Otoño acogedor",c:40,ico:"🍂",g:"Estéticas",d:"Papel kraft, tonos tierra y letra redondeada"},skin_neon:{t:"Noche neón",c:60,ico:"🌙",g:"Estéticas",d:"Fondo oscuro con luces de neón rosa y azul"},skin_pop:{t:"Pop infantil",c:40,ico:"🧒",g:"Estéticas",d:"Colores vivos, formas redondas y pegatinas"},skin_japon:{t:"Minimal japonés",c:40,ico:"🍣",g:"Estéticas",d:"Beige y negro, mucho aire y un sello rojo"},skin_navidad:{t:"Navidad",c:40,ico:"🎄",g:"Estéticas",d:"Nieve cayendo, rojo y verde"},
@@ -451,11 +460,10 @@ const SHOP={
   tema_oliva:{t:"Tema verde oliva",c:20,ico:"🫒",g:"Temas"},tema_marino:{t:"Tema azul marino",c:20,ico:"🌊",g:"Temas"},
   tema_mostaza:{t:"Tema mostaza",c:20,ico:"🌻",g:"Temas"},tema_berenjena:{t:"Tema berenjena",c:20,ico:"🍆",g:"Temas"},
   tema_naranja:{t:"Tema naranja",c:20,ico:"🍊",g:"Temas"},tema_turquesa:{t:"Tema turquesa",c:20,ico:"🐬",g:"Temas"},tema_rosa:{t:"Tema frambuesa",c:20,ico:"🍓",g:"Temas"},tema_lavanda:{t:"Tema lavanda",c:20,ico:"💜",g:"Temas"},tema_grafito:{t:"Tema grafito",c:20,ico:"🖤",g:"Temas"},
-  pack_navidad:{t:"Pack Navidad",c:30,ico:"🎄",g:"Packs de recetas",d:"Platos de fiesta que se pueden hacer en casa"},
-  pack_oficina:{t:"Pack Tápers de oficina",c:30,ico:"💼",g:"Packs de recetas",d:"Platos que viajan bien y se comen fríos o recalentados"},
-  pack_deportistas:{t:"Pack Deportistas",c:30,ico:"💪",g:"Packs de recetas",d:"Mucha proteína y energía para entrenar"},
-  pack_aprovechamiento:{t:"Pack Aprovechamiento",c:30,ico:"♻️",g:"Packs de recetas",d:"Para gastar sobras y lo que está a punto de caducar"},
-  imprimible:{t:"Menú imprimible",c:40,ico:"🖨️",g:"Extras",d:"El menú del mes y la lista de la compra en A4, para la nevera"}
+  pack_navidad:{t:"Pack Navidad",free:1,ico:"🎄",d:"Platos de fiesta que se pueden hacer en casa"},
+  pack_oficina:{t:"Pack Tápers de oficina",free:1,ico:"💼",d:"Platos que viajan bien y se comen fríos o recalentados"},
+  pack_deportistas:{t:"Pack Deportistas",free:1,ico:"💪",d:"Mucha proteína y energía para entrenar"},
+  pack_aprovechamiento:{t:"Pack Aprovechamiento",free:1,ico:"♻️",d:"Para gastar sobras y lo que está a punto de caducar"}
 };
 const owns=item=>(S.owned||[]).includes(item);
 let coinsNow=null;
@@ -465,11 +473,11 @@ async function openShop(){
   if(!servidorOn()){toast("La tienda necesita conexión");return}
   if(!S.secret){coinKey();save()}
   try{await loadStats()}catch(e){}
-  // Un pack solo se vende si ya hay recetas suyas en la app
-  const groups={};for(const [k,v] of Object.entries(SHOP)){if(k.startsWith("pack_")&&!R.some(r=>r.pack===k.slice(5)))continue;(groups[v.g]=groups[v.g]||[]).push([k,v])}
+  // Solo cosas estéticas: las recetas y el menú imprimible son de todos
+  const groups={};for(const [k,v] of Object.entries(SHOP)){if(v.free)continue;(groups[v.g]=groups[v.g]||[]).push([k,v])}
   showDialog(`<div class="mod">${closeBtn}<div class="veb">Tienda</div><h2 class="vh" style="font-size:1.9rem">Canjea tus <em>coins</em></h2>
     <div class="coinbig">🪙 <b>${coinsNow??"…"}</b> coins</div>
-    <p class="small muted">Gánalas invitando a gente, usando Táper cada semana y subiendo los tickets de la compra. Lo que canjeas es para siempre.</p>
+    <p class="small muted">Gánalas invitando a gente, usando Táper cada semana y subiendo los tickets de la compra. Son solo para el aspecto de la app: recetas, menús y compra son gratis. Lo que canjeas es para siempre.</p>
     ${Object.entries(groups).map(([g,its])=>`<h3 class="mq">${esc(g)}</h3>${its.map(([k,v])=>`<div class="shopit ${owns(k)?"own":""}"><span class="si">${v.ico}</span><span><b>${esc(v.t)}</b>${v.d?`<small>${esc(v.d)}</small>`:""}</span>
       ${owns(k)?(()=>{const inUse=k.startsWith("skin_")?S.skin===k.slice(5):k.startsWith("tema_")?S.accent===k.slice(5)&&!S.skin:k.startsWith("av_")?S.avatar===k:null;
         return inUse===null?`<span class="okt">✓ Tuyo</span>`:inUse?`<span class="okt">✓ En uso</span>`:`<button class="btn ghost small" data-use="${k}">Usar</button>`})():`<button class="btn small" data-buy="${k}" ${coinsNow!=null&&coinsNow<v.c?"disabled":""}>🪙 ${v.c}</button>`}</div>
@@ -502,7 +510,6 @@ async function buyItem(k){
     if(k.startsWith("tema_")){S.accent=k.slice(5);applyAccent()}
     if(k.startsWith("av_"))S.avatar=k;
     if(k.startsWith("skin_")){S.skin=k.slice(5);applySkin()}
-    if(k.startsWith("pack_"))refreshPlansForPacks();
     toast(`${SHOP[k].ico} ${SHOP[k].t}: ¡es tuyo!`);render();return true}
   catch(e){toast("Sin conexión: inténtalo luego");return false}
 }
@@ -533,8 +540,6 @@ function applyAccent(){if(lookPreview){previewLook(lookPreview);return}const a=A
   if(!a){["--accent","--accent-2","--accent-soft"].forEach(v=>st.removeProperty(v));return}
   st.setProperty("--accent",a[0]);st.setProperty("--accent-2",a[1]);st.setProperty("--accent-soft",a[2]);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content",a[0]);}
-// Al desbloquear un pack, sus recetas entran en las semanas que vienen
-function refreshPlansForPacks(){for(const s of Object.keys(S.plans))if(addDays(s,6)>=todayISO()&&!(S.plans[s].confirmed))genWeekFromScratch(s);save()}
 async function fillStats(){
   const box=document.getElementById("coinsBox");if(!box||!servidorOn())return;
   try{const f=await loadStats();

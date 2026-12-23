@@ -12,7 +12,9 @@ function mainIngs(r,n=3){return r.ing.filter(([p])=>P[p]&&P[p].img&&!PHOTO_SKIP.
 // Regla: una receta solo se usa si tiene foto (la real del plato o la tuya).
 // Si las fotos no se han podido cargar, no se bloquea nada.
 // Recetas de un pack: solo si se ha desbloqueado en la tienda
-const hasPack=r=>!r.pack||(S.owned||[]).includes("pack_"+r.pack);
+// Los packs de recetas son gratis: cada casa decide cuáles entran en su menú (quien los canjeó con coins los tiene puestos)
+const packsOn=()=>S.packs||(S.owned||[]).filter(k=>k.startsWith("pack_")).map(k=>k.slice(5));
+const hasPack=r=>!r.pack||packsOn().includes(r.pack);
 const hasPhoto=r=>!!(MYPHOTOS[r.id]||DISHPHOTOS[r.id]||!Object.keys(DISHPHOTOS||{}).length);
 function dishImg(r,size="s"){
   if(MYPHOTOS[r.id])return `<span class="dish ${size}"><img src="${MYPHOTOS[r.id]}" alt="${esc(r.name)}" class="mine"></span>`;

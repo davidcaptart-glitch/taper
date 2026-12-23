@@ -10,7 +10,7 @@
 
 const LOCAL_KEYS=new Set(["uid","onboarded","notif","notifSynced","notifProblem","seenVersion","share","follow","rateShown","zoneAsked",
   "installSent","installCounted","installHidden","visited","ref","activeWeek","trCode","transferChecked","transferredFrom","casa","meId","joining",
-  "avatar","skin","accent","owned","secret","noStats","testFresh","updatedAt","surveys","surveyLater","noSurvey","mySug","shopSnooze","base","trOk","recov"]);
+  "avatar","skin","accent","owned","secret","noStats","testFresh","updatedAt","surveys","surveyLater","noSurvey","mySug","shopSnooze","base","trOk","recov","markQ"]);
 const sharedPart=s=>{const o={};for(const k of Object.keys(s))if(!LOCAL_KEYS.has(k)&&s[k]!==undefined)o[k]=s[k];return o};
 const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);

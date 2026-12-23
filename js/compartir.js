@@ -64,27 +64,62 @@ function shareSnapshot(){
     for(const [key,l] of Object.entries(sh.lists).sort(([a],[b])=>(a==="mes"?-1:0)-(b==="mes"?-1:0))){if(!l.items.length)continue;
       listas.push({m,key:m+"|"+key,t:key==="mes"?"Compra de "+monthName(m).split(" ")[0].toLowerCase():"Semana del "+shortDate(sh.weeks[Number(key)]),total:Math.round((l.cost+l.fee)*100)/100,
         groups:l.groups.map(g=>({sup:g.sup,items:g.items.map(it=>({pid:it.pid,packs:it.packs}))}))})}}
-  return {nombre:me().name||"",dias,compra:{listas}};
+  // Lo que ya está cogido, con la hora del último cambio
+  const hechas={},t=(S.share||{}).t||{};
+  for(const l of listas)for(const g of l.groups)for(const it of g.items){const k=checkKey(l.m,l.key.slice(8),it.pid);if(S.checks[k]||t[k])hechas[k]=[S.checks[k]?1:0,t[k]||0]}
+  return {nombre:me().name||"",dias,compra:{listas,hechas}};
 }
 const shareCode=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";return Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>a[b%a.length]).join("")};
 const srv=()=>CFG.avisos.url.replace(/\/$/,"");
 let shTimer=null,shLast="";
-function queueShare(now){
-  if(!S.share||!servidorOn())return;
-  clearTimeout(shTimer);shTimer=setTimeout(async()=>{
-    try{const datos=shareSnapshot(),txt=JSON.stringify(datos);if(txt===shLast&&!now)return;
-      const r=await fetch(srv()+"/compartir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:S.share.codigo,clave:S.share.clave,datos})});
-      if(r.ok)shLast=txt}catch(e){}
-  },now?0:6000);
+/* Qué está cogido lo pueden cambiar los dos móviles, y manda lo último que se tocó:
+   - Quien comparte apunta cuándo cambió cada marca (S.share.t) mirando qué hay distinto al guardar; así cuenta igual lo que se
+     tacha, «Ya lo he comprado», un ticket o un «Deshacer». Viaja con la copia de la lista (compra.hechas).
+   - Lo que toca la otra persona llega al servidor con su hora (marcas). */
+const markOf=(k,marks,own)=>{const a=marks[k],b=(own||{})[k];return a&&(!b||(a.at||0)>b[1])?!!a.on:!!(b&&b[0])};
+function trackShare(){
+  const sh=S.share;if(!sh)return;
+  const now={};for(const k of Object.keys(S.checks||{}))if(S.checks[k])now[k]=1;
+  if(!sh.seen){sh.seen=now;sh.t={};return}   // enlaces de antes: se parte de lo que hay
+  for(const k of new Set([...Object.keys(now),...Object.keys(sh.seen)]))if(!!now[k]!==!!sh.seen[k])sh.t[k]=Date.now();
+  sh.seen=now;
+  const old=addDays(todayISO(),-70).slice(0,7);for(const k of Object.keys(sh.t))if(k.slice(0,7)<old)delete sh.t[k];
 }
-// Lo que ha tachado la otra persona aparece tachado aquí
+async function pushShare(force){
+  if(!S.share||!servidorOn())return false;
+  try{const datos=shareSnapshot(),txt=JSON.stringify(datos);if(txt===shLast&&!force)return true;
+    const r=await fetch(srv()+"/compartir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:S.share.codigo,clave:S.share.clave,datos})});
+    if(r.ok)shLast=txt;return r.ok}catch(e){return false}
+}
+function queueShare(){if(!S.share||!servidorOn())return;clearTimeout(shTimer);shTimer=setTimeout(()=>pushShare(),6000)}
+// Lo que ha tachado la otra persona aparece tachado aquí (si aquí no se ha cambiado después)
 async function pullShareMarks(){
   if(!S.share||!servidorOn())return;
-  try{const d=await (await fetch(srv()+"/compartido?codigo="+S.share.codigo,{cache:"no-store"})).json();if(!d||!d.marcas)return;
-    let ch=false;for(const [k,v] of Object.entries(d.marcas)){if(!!S.checks[k]!==!!v.on){ch=true;S.checkedAt=S.checkedAt||{};if(v.on){S.checks[k]=true;S.checkedAt[k]=todayISO();if(typeof snapBought==="function")snapBought(k)}else{delete S.checks[k];delete S.checkedAt[k];if(S.bought)delete S.bought[k]}}}
-    if(ch){save();if(tab==="compra")render()}}catch(e){}
+  try{const r=await fetch(srv()+"/compartido?codigo="+S.share.codigo,{cache:"no-store"});if(!r.ok)return;
+    const d=await r.json();if(!S.share||!d||!d.marcas)return;
+    if(shLast&&JSON.stringify(d.datos)!==shLast)pushShare(true);   // la otra persona ha escrito encima con una copia vieja
+    trackShare();const {t,seen}=S.share;let ch=false;
+    for(const [k,v] of Object.entries(d.marcas)){if((v.at||0)<=(t[k]||0)||!!S.checks[k]===!!v.on)continue;
+      ch=true;t[k]=v.at;S.checkedAt=S.checkedAt||{};
+      if(v.on){S.checks[k]=true;seen[k]=1;S.checkedAt[k]=todayISO();if(typeof snapBought==="function")snapBought(k)}
+      else{delete S.checks[k];delete seen[k];delete S.checkedAt[k];if(S.bought)delete S.bought[k]}}
+    if(ch){save();if(["compra","hoy","despensa"].includes(tab)&&!dlg.open)render()}}catch(e){console.error(e)}
 }
-function markShared(codigo,key,on){if(!servidorOn())return;fetch(srv()+"/compartido/marcar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo,key,on})}).catch(()=>{})}
+// Marcas para el servidor: en cola y de una en una. Sin cobertura (el sótano del súper) esperan aquí y se mandan al volver
+let markBusy=false,markSent=[];
+function markShared(codigo,key,on){
+  if(!servidorOn())return;
+  S.markQ=(S.markQ||[]).filter(x=>!(x.codigo===codigo&&x.key===key));S.markQ.push({codigo,key,on:!!on,at:Date.now()});save();flushMarks();
+}
+async function flushMarks(){
+  if(markBusy||!servidorOn())return;markBusy=true;
+  try{while((S.markQ||[]).length){const x=S.markQ[0];
+    const r=await fetch(srv()+"/compartido/marcar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:x.codigo,key:x.key,on:x.on})});
+    if(!r.ok&&r.status!==404&&r.status!==400)break;   // el servidor falla: se deja para luego (si el enlace ya no existe, se olvida)
+    if(r.ok)markSent=markSent.filter(y=>!(y.codigo===x.codigo&&y.key===x.key)).concat(x);
+    S.markQ=S.markQ.filter(y=>y!==x);save()}}catch(e){}
+  markBusy=false;
+}
 const shareUrl=()=>appLink("menu="+S.share.codigo);
 function openShareMenu(){
   if(!servidorOn()){toast("Para compartir hace falta conexión");return}
@@ -95,27 +130,46 @@ function openShareMenu(){
     ${on?`<div class="field"><input type="text" readonly value="${esc(shareUrl())}" id="shU"></div>
       <div class="actions"><button class="btn wide" id="shSend">💬 Enviar el enlace</button><button class="btn ghost wide" id="shStop">Dejar de compartir</button></div>`
     :`<div class="actions"><button class="btn wide" id="shGo">Crear el enlace</button></div>`}</div>`);
-  dlg.querySelector("#shGo")?.addEventListener("click",()=>{S.share={codigo:shareCode(),clave:shareCode()+shareCode()+shareCode()};save();queueShare(true);openShareMenu()});
+  dlg.querySelector("#shGo")?.addEventListener("click",async e=>{const b=e.target;b.disabled=true;b.textContent="Creando el enlace…";
+    // El enlace solo se enseña si ya funciona
+    S.share={codigo:shareCode(),clave:shareCode()+shareCode()+shareCode()};trackShare();
+    if(await pushShare(true)){save();openShareMenu()}
+    else{delete S.share;save();b.disabled=false;b.textContent="Crear el enlace";toast("No se ha podido crear: comprueba la conexión")}});
   dlg.querySelector("#shSend")?.addEventListener("click",()=>shareText("Nuestro menú",`👥 ${me().name?me().name+" te":"Te"} comparte el menú y la lista de la compra de Táper. Ábrelo aquí y lo verás siempre al día:\n${shareUrl()}`));
-  dlg.querySelector("#shStop")?.addEventListener("click",async()=>{const s=S.share;delete S.share;save();
-    try{await fetch(srv()+"/compartir/parar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(s)})}catch(e){}
+  dlg.querySelector("#shStop")?.addEventListener("click",async()=>{const {codigo,clave}=S.share;let ok=false;clearTimeout(shTimer);
+    try{ok=(await fetch(srv()+"/compartir/parar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo,clave})})).ok}catch(e){}
+    if(!ok){toast("Sin conexión: el enlace sigue funcionando. Inténtalo otra vez");return}
+    delete S.share;shLast="";save();
     dlg.close();render();toast("Ya no se comparte. El enlace ha dejado de funcionar")});
 }
 
 /* ---------- Ver el menú que te comparten ---------- */
-let followTab="menu",followList=null;
-async function openFollowed(codigo){
-  let d;
+let followTab="menu",followList=null,followOpen=null;   // followOpen: el menú que se está viendo ahora
+const followShown=()=>!!followOpen&&dlg.open&&!!dlg.querySelector("[data-ft]");
+const followCopy=c=>"taper-follow-"+c;
+async function openFollowed(codigo,quiet){
+  let d,off=false;
   try{const r=await fetch(srv()+"/compartido?codigo="+encodeURIComponent(codigo),{cache:"no-store"});
-    if(r.status===404){S.follow=(S.follow||[]).filter(f=>f.codigo!==codigo);save();render();showDialog(`<div class="mod">${closeBtn}<h2>Este menú ya no se comparte</h2><p class="small muted">Pide a quien te lo pasó un enlace nuevo.</p></div>`);return}
-    d=await r.json()}catch(e){toast("No hay conexión para ver el menú compartido");return}
+    if(r.status===404){try{localStorage.removeItem(followCopy(codigo))}catch(e){}
+      followOpen=null;S.follow=(S.follow||[]).filter(f=>f.codigo!==codigo);S.markQ=(S.markQ||[]).filter(x=>x.codigo!==codigo);save();render();showDialog(`<div class="mod">${closeBtn}<h2>Este menú ya no se comparte</h2><p class="small muted">Pide a quien te lo pasó un enlace nuevo.</p></div>`);return}
+    if(!r.ok)throw new Error(r.status);
+    d=await r.json();try{localStorage.setItem(followCopy(codigo),JSON.stringify(d))}catch(e){}
+  }catch(e){
+    // Sin cobertura: la última copia que se vio, y lo que se tache se manda al volver la conexión
+    if(quiet)return;try{d=JSON.parse(localStorage.getItem(followCopy(codigo)))}catch(e2){}
+    if(!d){toast("No hay conexión para ver el menú compartido");return}off=true}
+  if(quiet&&!(followShown()&&followOpen===codigo))return;
   const nom=d.nombre||(d.datos&&d.datos.nombre)||"";
-  S.follow=(S.follow||[]).filter(f=>f.codigo!==codigo);S.follow.unshift({codigo,nombre:nom});save();
-  const D=d.datos||{},marks=d.marcas||{},C=D.compra||{listas:[]};
+  S.follow=(S.follow||[]).filter(f=>f.codigo!==codigo);S.follow.unshift({codigo,nombre:nom});
+  const D=d.datos||{},marks={...(d.marcas||{})},C=D.compra||{listas:[]};
+  // Si el servidor ha perdido una marca recién enviada (dos móviles escribiendo a la vez), se vuelve a mandar
+  if(!off)for(const x of markSent)if(x.codigo===codigo&&Date.now()-x.at<6e5&&!(S.markQ||[]).some(y=>y.key===x.key)&&(!marks[x.key]||marks[x.key].at<x.at-5000)){S.markQ=(S.markQ||[]).concat(x)}
+  for(const x of S.markQ||[])if(x.codigo===codigo)marks[x.key]={on:x.on,at:x.at};
   if(!C.listas.some(l=>l.key===followList))followList=(C.listas[0]||{}).key;
-  const done=k=>!!(marks[k]&&marks[k].on);
+  save();flushMarks();
+  const done=k=>markOf(k,marks,C.hechas);
   const draw=()=>{
-    let h=`<div class="mod">${closeBtn}<h2>👥 Menú ${nom?"de "+esc(nom):"compartido"}</h2><p class="small muted">Actualizado ${esc(new Date(d.at).toLocaleString("es-ES",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</p>
+    let h=`<div class="mod">${closeBtn}<h2>👥 Menú ${nom?"de "+esc(nom):"compartido"}</h2><p class="small muted">Actualizado ${esc(new Date(d.at).toLocaleString("es-ES",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</p>${off?`<div class="infobox">Sin conexión: ves la última copia. Lo que taches se manda cuando vuelva.</div>`:""}
       <div class="segtab" role="tablist"><button role="tab" data-ft="menu" aria-selected="${followTab==="menu"}">Menú</button><button role="tab" data-ft="compra" aria-selected="${followTab==="compra"}">Compra</button></div>`;
     if(followTab==="menu"){
       if(!(D.dias||[]).length)h+=`<p class="muted">Aún no hay menú para los próximos días.</p>`;
@@ -131,18 +185,18 @@ async function openFollowed(codigo){
           for(const it of g.items.filter(it=>P[it.pid]).sort((a,b)=>P[a.pid].name.localeCompare(P[b.pid].name))){const k=checkKey(l.m,l.key.slice(8),it.pid);
             h+=`<label class="item ${done(k)?"done":""}"><input type="checkbox" data-fck="${esc(k)}" ${done(k)?"checked":""}>${prodImg(it.pid)}<span class="t">${it.packs} × ${esc(P[it.pid].name)}</span></label>`}}}
     }
-    h+=`<p class="small muted" style="margin-top:12px">${S.onboarded?"Tu propio menú sigue en la pestaña Menú.":"¿Quieres también tu propio menú? Cierra esta ventana y empieza."}</p></div>`;
-    showDialog(h,true);
+    h+=`<p class="small muted" style="margin-top:12px">${S.onboarded?"Tu propio menú sigue en la pestaña Semana.":"¿Quieres también tu propio menú? Cierra esta ventana y empieza."}</p></div>`;
+    const y=followShown()?dlg.scrollTop:0;showDialog(h,true);dlg.scrollTop=y;followOpen=codigo;
     dlg.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{followTab=b.dataset.ft;draw()});
     dlg.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{followList=b.dataset.fl;draw()});
     dlg.querySelectorAll("[data-fopen]").forEach(b=>b.onclick=()=>openRecipe(b.dataset.fopen));
-    dlg.querySelectorAll("[data-fck]").forEach(i=>i.onchange=()=>{const k=i.dataset.fck;marks[k]={on:i.checked};markShared(codigo,k,i.checked);i.closest(".item").classList.toggle("done",i.checked)});
+    dlg.querySelectorAll("[data-fck]").forEach(i=>i.onchange=()=>{const k=i.dataset.fck;marks[k]={on:i.checked,at:Date.now()};markShared(codigo,k,i.checked);i.closest(".item").classList.toggle("done",i.checked)});
     dlg.querySelector("#flSend")?.addEventListener("click",()=>{const l=C.listas.find(x=>x.key===followList)||C.listas[0];shareText(l.t,listText(l.t,l.groups.map(g=>({...g,items:g.items.filter(it=>P[it.pid])})),it=>done(checkKey(l.m,l.key.slice(8),it.pid)),l.total))});
   };
   draw();
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-// Menús que te han compartido: acceso desde el Menú
+// Menús que te han compartido: acceso desde la Semana
 function followChips(){
   const f=S.follow||[];if(!f.length)return "";
   return `<div class="chips" style="margin:6px 0">${f.map(x=>`<button class="chip" data-follow="${esc(x.codigo)}">👥 Menú ${x.nombre?"de "+esc(x.nombre):"compartido"}</button>`).join("")}</div>`;
@@ -156,8 +210,13 @@ function shareOnBoot(){
   // Quien solo sigue un menú (sin plan propio) lo ve nada más abrir
   if(!S.onboarded&&(S.follow||[]).length&&servidorOn()){openFollowed(S.follow[0].codigo);return true}
   if(S.share){pullShareMarks();queueShare()}
+  flushMarks();
   return false;
 }
 // Cada cambio guardado actualiza (al rato) el menú compartido
 const _saveSh=save;
-save=function(){_saveSh();queueShare()};
+save=function(){trackShare();_saveSh();queueShare()};
+// Al volver a la app o a tener conexión, y cada minuto con la lista delante, los dos móviles se ponen al día
+function syncShare(){if(document.visibilityState!=="visible")return;flushMarks();if(followShown())openFollowed(followOpen,true);else if(S.share)pullShareMarks()}
+document.addEventListener("visibilitychange",syncShare);addEventListener("online",syncShare);
+setInterval(()=>{if(followShown()||(S.share&&tab==="compra"))syncShare()},60000);

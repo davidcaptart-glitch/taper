@@ -494,7 +494,7 @@ function scoreRecipe(r,slot,ctx){
   if(mineR.some(x=>x.ease==="dificil"))s-=2.5;else if(mineR.some(x=>x.ease==="facil"))s+=0.6;
   s+=monthPrefScore(r,slot,ctx);
   if(slot.meal==="cena"&&slot.kids.length){const av=cAvoid(slot);if(av&&comedorClash(r,av))s-=14}
-  // Recetas de un pack que has desbloqueado: salen más, para que se note lo comprado
+  // Recetas de un pack que has añadido: salen más, para que se note
   if(r.pack&&hasPack(r))s+=2.5;
   return s;
 }
@@ -813,7 +813,7 @@ function fitBudget(start){
       if(!free(sl))continue;const cur=RX[wk.slots[sl.id].recipe];if(!cur)continue;
       // Lo que se ha pedido para este mes (más de algo, o repetir un plato) no se cambia por ahorrar
       {const mp=monthPrefs(sl.date);if(mp&&((mp.favs||[]).includes(cur.id)||(mp.more||[]).some(k=>prefMatch[k]&&prefMatch[k](cur))))continue}
-      if(cur.pack&&hasPack(cur))continue;   // lo que has desbloqueado en la tienda tampoco
+      if(cur.pack&&hasPack(cur))continue;   // las de los packs que has añadido tampoco
       const I=getInfo(sl),curS=I.by[cur.id]?I.by[cur.id].sc:scoreRecipe(cur,sl,I.ctx),cc=rationCost(cur)*sl.portions;
       for(const x of I.list){if(x.r.id===cur.id||(!sameWeekOk&&used.has(x.r.id))||kidClash(wk,slots,sl,x.r.id))continue;
         if(strict&&rep==="no"&&I.ctx.hist[x.r.id]===1)continue;   // ni el plato de la semana anterior o la siguiente

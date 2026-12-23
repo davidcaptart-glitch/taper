@@ -198,7 +198,7 @@ function askTicket(m,key){
   const as=lastAssumed&&lastAssumed.k===shopKey(m,key)?lastAssumed.pids.filter(p=>P[p]):[];lastAssumed=null;
   showDialog(`<div class="mod">${closeBtn}<div class="veb">Compra hecha</div><h2 class="vh" style="font-size:1.8rem">¿Subes el <em>ticket</em>?</h2>
     ${as.length?`<p class="small infobox">He dado por comprado lo que no habías marcado: ${esc(as.slice(0,8).map(p=>P[p].name.toLowerCase()).join(", "))}${as.length>8?` y ${as.length-8} más`:""}. Si algo no lo encontraste, desmárcalo en la lista y no contará en tu despensa. Con el ticket se corrige solo.</p>`:""}
-    <p>Así sé lo que has gastado de verdad y corrijo los precios para todos. <b>+3 coins</b> por ticket.</p>
+    <p>Así sé lo que has gastado de verdad y corrijo los precios para todos.</p>
     <div class="actions"><button class="btn wide" id="atScan">${ico("receipt")} Subir el ticket</button></div>
     <div class="actions"><button class="btn ghost" id="atLater">Luego</button><button class="btn ghost" id="atNo">No tengo ticket</button></div></div>`);
   dlg.querySelector("#atScan").onclick=()=>openTicketScan(listMode(m,key)!=="tienda",null,{m,key});
@@ -217,8 +217,7 @@ function markShopDone(m,key){
   const as=[];let l=null;try{l=shopping(m).lists[key]}catch(e){console.error(e)}
   S.shopDone=S.shopDone||{};S.shopDone[shopKey(m,key)]=todayISO();
   try{S.checkedAt=S.checkedAt||{};
-    for(const it of l?l.items:[]){const k=checkKey(m,key,it.pid);if(S.checks[k])continue;S.checks[k]=true;S.checkedAt[k]=todayISO();snapBought(k,it);as.push(it.pid);
-      if(S.share&&typeof markShared==="function")markShared(S.share.codigo,k,true)}
+    for(const it of l?l.items:[]){const k=checkKey(m,key,it.pid);if(S.checks[k])continue;S.checks[k]=true;S.checkedAt[k]=todayISO();snapBought(k,it);as.push(it.pid)}
     despensaData().snap[shopKey(m,key)]=1}catch(e){console.error(e)}
   lastAssumed={k:shopKey(m,key),pids:as};save();return as;
 }

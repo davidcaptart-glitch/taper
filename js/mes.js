@@ -2,7 +2,6 @@
 "use strict";
 
 // "cal": el calendario del mes · "semana": la semana en detalle (el Menú de siempre)
-let mesSub="cal";
 const DLET=["L","M","X","J","V","S","D"];
 // Las personas de casa además de ti (hijos, pareja, abuela…); los niños primero
 const kidsAll=()=>others().slice().sort((a,b)=>(a.kind==="nino"?0:1)-(b.kind==="nino"?0:1));
@@ -62,9 +61,6 @@ function mesWeekCard(){
     ${ch.length||gaps.length?"":`<p class="small muted" style="margin:4px 0 0">¿Cambia algo? Toca el día en el calendario y recoloco los platos.</p>`}</div>`;
 }
 function renderMes(){
-  if(mesSub==="semana"){renderMenu();
-    main.querySelector(".view")?.insertAdjacentHTML("afterbegin",`<button class="btn ghost small mback" id="mesBack">‹ Volver al mes</button>`);
-    document.getElementById("mesBack").onclick=()=>{mesSub="cal";render();scrollTo(0,0)};return}
   const m=month,cur=todayISO().slice(0,7),mp=(S.monthPrep||{})[m]||{},prepared=!!mp.done;
   let h=`<section class="view mes">`+viewHead(monthName(m),"Tu *mes*");
   if(m>=cur&&!prepared)h+=`<div class="mcta"><h2>${esc(mesCap(m))} aún no está preparado</h2><p>Ya lo tengo relleno con tu semana normal. Solo falta que mires las excepciones, el menú y el pedido grande.</p><button class="btn wide" data-mprep="${m}">Preparar ${esc(mesCap(m).toLowerCase())}</button></div>`;
@@ -78,7 +74,7 @@ function renderMes(){
   document.getElementById("mesWeek").onclick=()=>{
     // La semana de hoy si es de este mes; si no, la primera del mes
     const ws=menuWeeks(),tw=weekStartFor(todayISO());weekSel=monthOfWeek(tw)===m&&ws.includes(tw)?tw:(ws.find(s=>monthOfWeek(s)===m)||ws.find(s=>addDays(s,6).slice(0,7)===m)||null);
-    menuMonth=weekSel?monthOfWeek(weekSel):null;daySel=null;mesSub="semana";render();scrollTo(0,0)};
+    menuMonth=weekSel?monthOfWeek(weekSel):null;daySel=null;tab="semana";render();scrollTo(0,0)};
   document.getElementById("mesRec").onclick=()=>{tab="recetas";render();scrollTo(0,0)};
   document.getElementById("mesNormal").onclick=()=>openSemanaNormal();
 }

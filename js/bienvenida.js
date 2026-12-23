@@ -659,7 +659,7 @@ function finishAfinar(){
   const inv=S.afinar&&S.afinar.invite,was=menuLook();wiz={i:0,single:null};
   preparingScreen(()=>{redoFromToday();checkBudget()},()=>{
     if(inv){S.afinar.invite=false;tab="perfil";accOpen.add("compartir");render();toast("Invita desde aquí a tu familiar")}
-    else{tab="menu";render();toast("Menú rehecho con lo que me has contado");showChanges(was)}},{redo:true,title:"Rehaciendo *tu menú*",sub:"Con lo que me has contado.",msgs:["Teniendo en cuenta lo nuevo…","Buscando platos que encajen…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
+    else{goWeek();render();toast("Menú rehecho con lo que me has contado");showChanges(was)}},{redo:true,title:"Rehaciendo *tu menú*",sub:"Con lo que me has contado.",msgs:["Teniendo en cuenta lo nuevo…","Buscando platos que encajen…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
 }
 // En el Menú: después del primer menú, "¿Quieres afinarlo más?" (y luego, siempre a mano)
 function afinarCard(){

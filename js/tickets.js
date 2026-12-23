@@ -374,7 +374,7 @@ function openTicketScan(online,shared,ctx){
   const ph=`<label class="btn ${online?"ghost":""} wide">${ico("camera")} Hacer foto al ticket<input type="file" accept="image/*" capture="environment" id="tkImg" hidden></label>`;
   showDialog(`<div class="mod">${closeBtn}<h2>Sube tu ticket</h2><p class="small" style="margin-top:-4px">De cualquier supermercado${ctx&&ctx.key==="suelta"?", también de una compra que no estaba en la lista":""}.</p>
     <p class="small muted">${online?"Si compraste online, sube el PDF del ticket o la factura que te enviaron por correo (o que descargas en su app), o una captura de pantalla.":"Hazle una foto al ticket de papel, bien plano y con luz. Si es un ticket digital, sube el PDF o una captura."} Puedes subirlo cuando quieras, aunque sea días después.</p>
-    <p class="small muted">🔒 El ticket se lee en tu móvil y no se envía. Solo se mandan, para revisarlos, los precios que no cuadran con los de la app (el producto, lo que pagaste y el precio de la app), con el súper, tu código postal y municipio, el mes de la compra y una huella del ticket para no contarlo dos veces: ni la calle de la tienda, ni el día, ni tu código de usuario. Los de los últimos 10 días te dan 3 coins: para eso se manda tu código de usuario con una huella del ticket, sin nada de lo que pone.</p>
+    <p class="small muted">🔒 El ticket se lee en tu móvil y no se envía. Solo se mandan, para revisarlos, los precios que no cuadran con los de la app (el producto, lo que pagaste y el precio de la app), con el súper, tu código postal y municipio, el mes de la compra y una huella del ticket para no contarlo dos veces: ni la calle de la tienda, ni el día, ni tu código de usuario. ${firstBuyDone()?"Los de los últimos 10 días te dan 3 coins: para eso":"De los tickets de los últimos 10 días"} se manda ${firstBuyDone()?"":"también "}tu código de usuario con una huella del ticket, sin nada de lo que pone.</p>
     <div class="actions" style="flex-direction:column;align-items:stretch">${online?up+ph:ph+up}</div>
     ${online&&!isIOS()?`<p class="small muted">También puedes compartirlo directamente: en el correo o en la app del súper, toca Compartir en el PDF y elige Táper.</p>`:""}
     <div id="tkState" class="small muted"></div></div>`);
@@ -385,7 +385,8 @@ function openTicketScan(online,shared,ctx){
       if(file.type==="application/pdf"||/\.pdf$/i.test(file.name)){st.textContent="Leyendo el PDF…";text=await textFromPdf(file)}
       else{st.textContent="Leyendo la foto… la primera vez tarda un poco más";text=await textFromImage(file,p=>st.textContent=`Leyendo la foto… ${Math.round(p*100)} %`)}
       const tk=parseTicket(text);
-      if(!tk.lines.length){st.innerHTML="No he encontrado líneas de productos. Prueba con otra foto más nítida y plana, o con el PDF.";return}
+      if(!tk.lines.length){st.innerHTML=`No he encontrado líneas de productos. Prueba con otra foto más nítida y plana, o con el PDF. <button class="btn ghost small" id="tkHand">Apuntarlo a mano</button>`;
+        st.querySelector("#tkHand").onclick=()=>openTicketReview({...tk,sum:0},text,ctx);return}
       for(const l of tk.lines){
         // Bolsas de la caja y costes del pedido (preparación, envío): no son comida
         if(l.fee||/^(BOSSA|BOLSA)\b/i.test(l.desc)&&l.amount/Math.max(1,l.qty)<=0.5){l.match=null;l.food=false;l.pid=null;l.group=l.fee?"Preparación y envío":"Bolsas";continue}
@@ -408,35 +409,54 @@ const looseDest=date=>({m:date.slice(0,7),key:"suelta",weeks:weeksInMonth(date.s
 function openTicketReview(tk,text,ctx){
   let date=tk.date||todayISO(),dest=ctx&&ctx.key==="suelta"?looseDest(date):ctx&&ctx.m?{m:ctx.m,key:String(ctx.key),weeks:weeksInMonth(ctx.m)}:ticketListFor(date);
   const prods=Object.values(P).sort((a,b)=>a.name.localeCompare(b.name));
+  // Líneas que cuentan (las quitadas se quedan a la vista, para poder recuperarlas) y lo que suman
+  const live=()=>tk.lines.filter(l=>!l.out),nv=(v,d)=>{const n=Number(String(v).replace(",","."));return String(v).trim()===""||!isFinite(n)?d:n};
+  const redraw=()=>{const y=dlg.scrollTop;draw();dlg.scrollTop=y};
+  const sumHTML=()=>{const L=live(),sum=f=>L.filter(f).reduce((t,l)=>t+l.amount,0),foodT=sum(l=>l.food),nonT=sum(l=>!l.food),all=r2(foodT+nonT),diff=tk.total!=null?r2(tk.total-all):0;
+    return `<p>Comida: <b>${eur(foodT)}</b>${nonT?` · No es comida (no se cuenta): ${eur(nonT)}`:""}${tk.total!=null?` · Total del ticket: ${eur(tk.total)}`:""}</p>
+      ${Math.abs(diff)>0.05?`<div class="warnbox">Las líneas suman ${eur(all)} y el ticket dice ${eur(tk.total)}: ${diff>0?`faltan ${eur(diff)}`:`sobran ${eur(-diff)}`}. Corrige la cantidad o el importe que no cuadre, quita lo que sobre o añade lo que falte.</div>`:""}`};
   const draw=()=>{
     const inList=listPids(dest.m);
-    const food=tk.lines.filter(l=>l.food), foodT=food.reduce((t,l)=>t+l.amount,0), nonT=tk.lines.filter(l=>!l.food).reduce((t,l)=>t+l.amount,0);
-    const diff=tk.total!=null?Math.round((tk.total-tk.sum)*100)/100:0;
     showDialog(`<div class="mod">${closeBtn}<h2>${tk.edit?"Editar el ticket":"Ticket"} del ${esc(longDate(date))}</h2>
       ${tk.date?"":`<div class="warnbox">No he podido leer bien la fecha: comprueba que es la de la compra.</div>`}
-      <p>Comida: <b>${eur(foodT)}</b>${nonT?` · No es comida (no se cuenta): ${eur(nonT)}`:""}${tk.total!=null?` · Total del ticket: ${eur(tk.total)}`:""}</p>
-      ${Math.abs(diff)>0.05?`<div class="warnbox">Las líneas leídas suman ${eur(tk.sum)} y el ticket dice ${eur(tk.total)}: puede que alguna línea no se haya leído bien. Revisa y corrige.</div>`:""}
+      ${tk.edit?"":`<p class="small muted" style="margin:0 0 6px">Repásalo antes de guardar: puedes corregir cualquier cosa.</p>`}
+      <div id="tkSum" aria-live="polite">${sumHTML()}</div>
       <div class="row"><div class="field" style="flex:1"><label>Supermercado</label><select id="tkSuper">${(SUPERS||[]).map(x=>`<option value="${x.id}" ${tk.super===x.id?"selected":""}>${esc(x.nombre)}</option>`).join("")}<option value="otro" ${!tk.super?"selected":""}>Otro</option></select></div>
         <div class="field" style="flex:1.4"><label>Tienda</label><input type="text" id="tkStore" value="${esc(tk.store)}" placeholder="Dirección o barrio"></div></div>
-      <div class="field"><label for="tkDate">Fecha de la compra</label><input type="date" id="tkDate" value="${esc(date)}" max="${todayISO()}"></div>
+      <div class="row"><div class="field" style="flex:1.4"><label for="tkDate">Fecha de la compra</label><input type="date" id="tkDate" value="${esc(date)}" max="${todayISO()}"></div>
+        <div class="field" style="flex:1"><label for="tkTotal">Total (€)</label><input type="number" inputmode="decimal" step="0.01" min="0" id="tkTotal" value="${tk.total??""}" placeholder="0,00"></div></div>
       <div class="field"><label>¿De qué compra es?</label><select id="tkList"><option value="suelta" ${dest.key==="suelta"?"selected":""}>Compra suelta (fuera de la lista)</option><option value="mes" ${dest.key==="mes"?"selected":""}>Compra del mes</option>${dest.weeks.map((s,i)=>`<option value="${i}" ${dest.key===String(i)?"selected":""}>Semana del ${shortDate(s)}</option>`).join("")}</select><div class="hint">Cuenta en el gasto de ${esc(monthName(date.slice(0,7)).toLowerCase())}, el mes de la compra.</div></div>
-      <table class="wtable">${tk.lines.map((l,i)=>`<tr><td>${l.qty} × ${esc(l.desc)}${l.pack>1?` <span class="small muted">pack de ${l.pack}</span>`:""}${l.kg?` <span class="small muted">${String(l.kg).replace(".",",")} kg</span>`:""}
-        <div class="small muted">${esc(l.match?l.match.name:"Sin identificar")} · ${esc(l.group)}${l.dev?` · <b>devuelto</b> (no entra en la despensa)`:""}${l.disc?" · con descuento":""}${l.nonprod?" · no es un producto":""}${priceCheckHTML(l,tk.super)}${l.food&&!l.dev&&!(l.pid&&inList.has(l.pid))?` · <b style="color:var(--accent)">fuera de la lista</b>`:""}</div>
-        <select data-tkp="${i}" style="margin-top:4px;padding:4px 6px"><option value="">${l.food?"Comida (otro producto)":"No es comida"}</option>${prods.map(p=>`<option value="${p.id}" ${l.pid===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></td>
-        <td style="vertical-align:top">${eur(l.amount)}<br><button class="chip" data-tkf="${i}" aria-pressed="${l.food}" style="margin-top:4px;font-size:.75rem">${l.food?"🍽️ Comida":"🧴 No"}</button></td></tr>`).join("")}</table>
+      <table class="wtable">${tk.lines.map((l,i)=>l.out?`<tr class="tkout"><td><s>${esc(l.desc)}</s></td><td><button class="linkbtn" data-tkback="${i}">Recuperar</button></td></tr>`:`<tr><td>${l.kg?"":l.qty+" × "}${esc(l.desc)}${l.pack>1?` <span class="small muted">pack de ${l.pack}</span>`:""}${l.kg?` <span class="small muted">${String(l.kg).replace(".",",")} kg</span>`:""}
+        <div class="small muted">${esc(l.match?l.match.name:l.pid?P[l.pid].name:"Sin identificar")} · ${esc(l.group)}${l.dev?` · <b>devuelto</b> (no entra en la despensa)`:""}${l.disc?" · con descuento":""}${l.nonprod?" · no es un producto":""}<span data-tkpc="${i}">${priceCheckHTML(l,tk.super)}</span>${l.food&&!l.dev&&!(l.pid&&inList.has(l.pid))?` · <b style="color:var(--accent)">fuera de la lista</b>`:""}</div>
+        <select data-tkp="${i}" style="margin-top:4px;padding:4px 6px"><option value="">${l.food?"Comida (otro producto)":"No es comida"}</option>${prods.map(p=>`<option value="${p.id}" ${l.pid===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select>
+        <div class="tkfix">${l.kg?`<label>Kilos<input type="number" inputmode="decimal" step="0.001" min="0" data-tkk="${i}" value="${l.kg}"></label>`:`<label>Unidades<input type="number" inputmode="numeric" step="1" min="${l.dev?0:1}" data-tkq="${i}" value="${l.qty}"></label>`}<label>Importe (€)<input type="number" inputmode="decimal" step="0.01" data-tka="${i}" value="${l.hand&&!l.amount?"":l.amount}" placeholder="0,00"></label><button class="linkbtn" data-tkx="${i}" aria-label="Quitar ${esc(l.desc)}">Quitar</button></div></td>
+        <td style="vertical-align:top"><button class="chip" data-tkf="${i}" aria-pressed="${l.food}" style="font-size:.75rem">${l.food?"🍽️ Comida":"🧴 No"}</button></td></tr>`).join("")}</table>
+      <button class="btn ghost small" id="tkAdd" style="margin:8px 0">+ Añadir algo que falta</button>
       <div class="actions"><button class="btn" id="tkSave">${tk.edit?"Guardar los cambios":"Guardar ticket"}</button></div>
       ${text?`<details class="small muted"><summary>Texto leído</summary><pre style="white-space:pre-wrap">${esc(text.slice(0,3000))}</pre></details>`:""}</div>`);
-    dlg.querySelectorAll("[data-tkf]").forEach(b=>b.onclick=()=>{const l=tk.lines[b.dataset.tkf];l.food=!l.food;if(!l.food)l.pid=null;draw()});
-    dlg.querySelectorAll("[data-tkp]").forEach(s=>s.onchange=()=>{const l=tk.lines[s.dataset.tkp];l.pid=s.value||null;l.manual=true;if(l.match&&l.match.pid!==l.pid)l.match={...l.match,sup:null};if(l.pid){l.food=true;l.group=P[l.pid].aisle}draw()});
+    dlg.querySelectorAll("[data-tkf]").forEach(b=>b.onclick=()=>{const l=tk.lines[b.dataset.tkf];l.food=!l.food;if(!l.food)l.pid=null;redraw()});
+    // Cantidad, kilos, importe y total: se recalcula sin volver a pintar, para no perder lo que se está tocando
+    const upd=i=>{dlg.querySelector("#tkSum").innerHTML=sumHTML();const pc=i!=null&&dlg.querySelector(`[data-tkpc="${i}"]`);if(pc)pc.innerHTML=priceCheckHTML(tk.lines[i],tk.super)};
+    dlg.querySelectorAll("[data-tkq]").forEach(e=>e.onchange=()=>{const l=tk.lines[e.dataset.tkq];l.qty=Math.max(l.dev?0:1,Math.round(nv(e.value,l.qty)));e.value=l.qty;upd(e.dataset.tkq)});
+    dlg.querySelectorAll("[data-tkk]").forEach(e=>e.onchange=()=>{const l=tk.lines[e.dataset.tkk],v=nv(e.value,l.kg);if(v>0)l.kg=v;e.value=l.kg;upd(e.dataset.tkk)});
+    dlg.querySelectorAll("[data-tka]").forEach(e=>e.onchange=()=>{const l=tk.lines[e.dataset.tka];l.amount=r2(nv(e.value,l.amount));e.value=l.amount;upd(e.dataset.tka)});
+    dlg.querySelector("#tkTotal").onchange=e=>{const v=nv(e.target.value,null);tk.total=v!=null&&v>=0?r2(v):null;upd()};
+    dlg.querySelectorAll("[data-tkx]").forEach(b=>b.onclick=()=>{tk.lines[b.dataset.tkx].out=true;redraw()});
+    dlg.querySelectorAll("[data-tkback]").forEach(b=>b.onclick=()=>{delete tk.lines[b.dataset.tkback].out;redraw()});
+    dlg.querySelector("#tkAdd").onclick=()=>{tk.lines.push({qty:1,desc:"Añadido a mano",unit:null,amount:0,kg:null,food:true,pid:null,group:"Elige qué es",match:null,manual:true,hand:true});redraw();dlg.querySelector(`[data-tkp="${tk.lines.length-1}"]`)?.scrollIntoView({block:"center"})};
+    dlg.querySelectorAll("[data-tkp]").forEach(s=>s.onchange=()=>{const l=tk.lines[s.dataset.tkp];l.pid=s.value||null;l.manual=true;if(l.match&&l.match.pid!==l.pid)l.match={...l.match,sup:null};if(l.pid){l.food=true;l.group=P[l.pid].aisle;if(l.hand)l.desc=P[l.pid].name}redraw()});
     dlg.querySelector("#tkList").onchange=e=>{const k=e.target.value;dest=k==="suelta"?looseDest(date):{...dest,key:k}};
     // Otra fecha: el ticket pasa al mes (y a la compra) de esa fecha
-    dlg.querySelector("#tkDate").onchange=e=>{if(!e.target.value)return;date=e.target.value;tk.date=date;dest=dest.key==="suelta"?looseDest(date):ticketListFor(date);const y=dlg.scrollTop;draw();dlg.scrollTop=y};
+    dlg.querySelector("#tkDate").onchange=e=>{if(!e.target.value)return;date=e.target.value;tk.date=date;dest=dest.key==="suelta"?looseDest(date):ticketListFor(date);redraw()};
     // Otro súper: se vuelve a reconocer cada línea con sus productos (menos las que has cambiado a mano)
     dlg.querySelector("#tkSuper").onchange=e=>{tk.super=e.target.value==="otro"?null:e.target.value;
       for(const l of tk.lines)if(!l.manual&&!l.fee&&!l.nonprod&&l.group!=="Bolsas"){l.match=matchLine(l.desc,tk.super);l.food=l.match?l.match.food:true;l.pid=l.match?l.match.pid:null;l.group=l.match?l.match.group:"Sin identificar"}
-      const y=dlg.scrollTop;draw();dlg.scrollTop=y};
+      redraw()};
     dlg.querySelector("#tkStore").onchange=e=>{tk.store=e.target.value.trim()};
-    dlg.querySelector("#tkSave").onclick=()=>saveTicket(tk,date,dest);
+    dlg.querySelector("#tkSave").onclick=()=>{const L=live();
+      if(!L.length)return toast("No queda ningún producto: añade alguno o cierra sin guardar");
+      const i=tk.lines.findIndex(l=>!l.out&&l.hand&&!l.amount);if(i>=0){toast("Pon lo que costó lo que has añadido, o quítalo");dlg.querySelector(`[data-tka="${i}"]`)?.focus();return}
+      saveTicket({...tk,lines:L},date,dest)};
   };
   draw();
 }
@@ -449,7 +469,8 @@ const effQty=l=>Math.max(l.dev?0:1,Number(l.qty)||0)*(l.pack>1&&!(l.pid&&packIn(
 // Lo pagado por envase y el precio que tenemos de ese súper para el mismo envase (si la línea es de un producto suyo, su envase; si no, el de Táper).
 // Lo que va al peso (plátano, pepino…) se compara en €/kg con el €/kg del súper, no con el precio de una pieza
 function ticketRef(l,sid){
-  if(!l.pid||!P[l.pid]||!(l.amount>0)||!sid||l.dev)return null;const p=P[l.pid];
+  if(!l.pid||!P[l.pid]||!(l.amount>0)||!sid||l.dev||l.hand)return null;   // lo añadido a mano no dice cuánto había: no sirve para comparar precios
+  const p=P[l.pid];
   if(l.kg>0&&p.unit==="g"){
     const paid=l.unit>0&&Math.abs(l.unit*l.kg-l.amount)<0.05?l.unit:l.amount/l.kg,sp=superPrice(sid,l.pid);if(!(sp>0))return null;
     const mp=sid==="mercadona"?mprice(l.pid):null,ref=mp&&mp.precio_kilo>0&&mp.precio>0?mp.precio_kilo*sp/mp.precio:sp/(p.env/1000);
@@ -546,7 +567,7 @@ function deleteTicket(id){
 // Editar un ticket guardado: se abre la revisión con sus líneas
 function editTicket(id){
   const t=(S.tickets||[]).find(x=>x.id===id);if(!t)return;
-  const lines=t.lines.map(l=>({qty:l.qty,desc:l.desc,unit:null,amount:l.amount,kg:l.kg||null,food:l.food,pid:l.pid||null,group:l.group,manual:true,env:l.env||null,dev:l.dev||undefined,
+  const lines=t.lines.map(l=>({qty:l.qty,desc:l.desc,unit:null,amount:l.amount,kg:l.kg||null,food:l.food,pid:l.pid||null,group:l.group,manual:true,env:l.env||null,dev:l.dev||undefined,hand:l.hand||undefined,
     match:l.name||l.mid?{mid:l.mid||null,name:l.name||l.desc,group:l.g||l.group,cat:l.cat||null,food:l.food,pid:l.pid||null,sup:l.env?t.super:null}:null}));
   openTicketReview({date:t.date,total:t.total,sum:r2(lines.reduce((s,l)=>s+l.amount,0)),super:t.super==="otro"?null:t.super,store:t.store||"",fact:t.fact||null,lines,edit:t.id},"",{m:t.m,key:t.list});
 }
@@ -567,7 +588,7 @@ function saveTicket(tk,date,dest,force){
   // Lo devuelto no entra en la despensa; los packs cuentan cada unidad
   const inList=listPids(dest.m);
   const lines=tk.lines.map(l=>({qty:effQty(l),desc:l.desc,amount:l.amount,kg:l.kg||null,food:l.food,pid:l.pid||null,mid:l.match?l.match.mid:null,name:l.match?l.match.name:null,cat:l.match&&l.match.cat||null,g:l.match&&!l.match.sup?l.match.group:null,env:l.env||(l.match&&l.match.sup&&l.match.pid===l.pid?supEnv(l.match.sup,l.pid):null),group:l.pid?P[l.pid].aisle:l.group,
-    extra:!!(l.food&&!l.dev&&l.amount>0&&!(l.pid&&inList.has(l.pid))),...(l.dev?{dev:true}:{}),...(l.pack>1?{pack:l.pack}:{}),...(l.nonprod?{nonprod:true}:{})}));
+    extra:!!(l.food&&!l.dev&&l.amount>0&&!(l.pid&&inList.has(l.pid))),...(l.dev?{dev:true}:{}),...(l.pack>1?{pack:l.pack}:{}),...(l.nonprod?{nonprod:true}:{}),...(l.hand?{hand:true}:{})}));
   const t={id:old?old.id:uid("t"),at:old?old.at:todayISO(),date,m:dest.m,list:dest.key,super:tk.super||"otro",store:tk.store||"",total:tk.total,fact:tk.fact||null,food:r2(lines.filter(l=>l.food).reduce((s,l)=>s+l.amount,0)),lines};
   if(!force){const d=findDup(t,old&&old.id);if(d)return askDup(tk,date,dest,d)}
   if(old)removeTicket(old);   // al editar: se quita el de antes (y lo que marcó) y se guarda el nuevo
