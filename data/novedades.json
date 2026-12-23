@@ -1033,6 +1033,19 @@
       "cambios": [
         "Al actualizarse, Táper ya no borra lo que Plato guarda en el móvil para funcionar sin conexión."
       ]
+    },
+    {
+      "version": 125,
+      "fecha": "2026-12-23",
+      "titulo": "Más claro desde el primer día",
+      "cambios": [
+        "Sin presupuesto puesto ya no sale «te pasaste». Y el resumen separa lo que coméis de los paquetes que os sobran para otros meses.",
+        "Al cambiar el presupuesto ves primero cuánto costaría y qué platos cambian. Tú decides si lo aplicas.",
+        "¿Los niños comen en el cole? Lo dices al empezar y subes su menú desde Hoy: sus cenas no repiten lo que comieron.",
+        "Nueva copia de recuperación, si la activas: con un código tienes tus datos en otro móvil. Está en Perfil › Tus datos.",
+        "En iPhone, Táper pide permiso antes de subir la copia para pasar de Safari a la app.",
+        "El código postal es opcional, y recién empezado ya no te pide tickets ni congelar lo que aún no has comprado."
+      ]
     }
   ]
 }

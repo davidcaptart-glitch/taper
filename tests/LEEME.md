@@ -54,7 +54,8 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - días ya comprados: «Rehacer esta semana», rehacerla entera y el menú del comedor no los cambian; «Cambiar plato» pone primero lo que sale de casa y, si eliges uno al que le falta algo, eso va a la próxima compra;
 - «Cambiar plato › Con sobras»: se queda al recalcular (también las de la semana anterior), no se vuelve a comprar, se gasta al comerla, no se ofrece lo que ya tiene comida prevista ni lo pasado;
 - alguien que «está siempre» (la abuela, que come el táper en casa) está en cada comida y cuenta en las raciones;
-- los cambios de un día por comidas (`S.days[d].kids[id] = {comida, cena}`).
+- los cambios de un día por comidas (`S.days[d].kids[id] = {comida, cena}`);
+- una familia nueva (Ana y Leo, alta el 23-12-2026): gasto sin presupuesto, vista previa del presupuesto (`tryHome`), primer día sin tickets ni congelar, sin código postal, comedor del cole, código de recuperación y permiso para subir la copia en iPhone.
 
 ## Cómo funciona por dentro
 

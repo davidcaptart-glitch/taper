@@ -14,7 +14,7 @@ const solo = opt("--solo");
 
 const tareas = [
   { file: "sistema.js", nombre: "Sistema" },
-  { file: "casos.js", nombre: "Casos sueltos" },
+  ...[0, 1, 2].map(i => ({ file: "casos.js", nombre: "Casos sueltos", env: { PARTE: `${i}/3` } })),
   ...semillas.map(s => ({ file: "escenario-david.js", nombre: "Escenario David y Lukas", env: { SEMILLA: s }, semilla: s }))
 ].filter(t => !solo || t.file.startsWith(solo));
 

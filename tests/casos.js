@@ -9,7 +9,10 @@ function casa(hoy = "2026-11-01T10:00:00") {
   const app = cargarApp({ semilla: 7, hoy }); crearCasa(app); app.ev("ensureHorizon();save()");
   return app;
 }
+// run.js los reparte en varios procesos (PARTE="0/3"): cada uno hace los suyos; sin PARTE, todos
+const [PARTE, PARTES] = (process.env.PARTE || "0/1").split("/").map(Number); let nCaso = 0;
 function caso(id, nombre, f) {
+  if (nCaso++ % PARTES !== PARTE) return;
   T.def(id, nombre);
   try { f() } catch (e) { T.falla(id, nombre, "el caso ha lanzado un error: " + e.message + " | " + String(e.stack).split("\n").slice(1, 3).join(" | ")) }
 }
@@ -193,6 +196,103 @@ caso("dia-comidas", "Cambios de un día: solo a comer o solo a cenar se respeta 
         T.ok("dia-comidas", N, sl.kids.some(k => k.id === "k1") === o[meal] && (o[meal] ? sl.portions > dav + sl.tupper.length * 0 + 0.01 : true), () => `${fecha(d)} ${meal}: el hueco ${sl.kids.length ? "cuenta" : "no cuenta"} a Lukas (${sl.portions} raciones)`) }
     }
   }
+});
+
+/* ---------- Primer día y ajustes de una familia nueva (v125) ---------- */
+// Ana (31-50) y Leo (6-9), recién hecho el alta el 23 de diciembre por la mañana, comprando en tienda y sin presupuesto
+function casaNueva({ cp = "08784", cole = false, hoy = "2026-12-23T10:00:00" } = {}) {
+  const app = cargarApp({ semilla: 7, hoy });
+  app.ev(`(function(){const s=defaultState();s.onboarded=true;s.home.cp="${cp}";s.home.municipio="${cp ? "Piera" : ""}";s.home.budget.month=0;s.home.budget.week=null;
+    s.home.shop.monthMode="tienda";s.home.shop.weekMode="tienda";s.home.weekTpl=[0,1,2,3,4,5,6].map(()=>({comida:"cocinar",cena:"cocinar"}));
+    Object.assign(s.people[0],{name:"Ana",ageRange:"31-50"});
+    s.people.push({...defaultAdult(),id:"k1",name:"Leo",kind:"nino",ageRange:"6-9",age:ageOf("6-9"),factor:factorForAge(ageOf("6-9")),goals:["sano"],tupper:false,presence:{type:"siempre"},away:{comida:${cole ? "[0,1,2,3,4]" : "[]"}},mealsSet:true,smallSet:true});
+    S=mergeState(s);const t=startToday();setPlanStart(t.start,t.from);save()})()`);
+  app.ponPrecios(); app.ev("ensureHorizon();save()");
+  return app;
+}
+
+caso("sin-presupuesto", "Gasto: sin presupuesto nunca dice «te pasaste» y separa lo que se come de lo que sobra", () => {
+  const N = "Gasto: sin presupuesto nunca dice «te pasaste» y separa lo que se come de lo que sobra";
+  const { ev } = casaNueva();
+  for (const m of ["2026-12", "2027-01"]) {
+    const rv = ev(`monthReview("${m}")`), h = ev(`reviewHTML(monthReview("${m}"),false)`);
+    T.ok("sin-presupuesto", N, rv.noBudget && rv.ok, `${m}: el resumen compara con un presupuesto que no existe`);
+    T.ok("sin-presupuesto", N, !/pasaste|por encima/i.test(h), `${m}: el resumen dice que se ha pasado`);
+    T.ok("sin-presupuesto", N, Math.abs(rv.eaten + rv.stock + rv.fees - rv.forecast) < 7 || rv.stock === 0, `${m}: comido ${rv.eaten} + sobra ${rv.stock} no suma lo previsto ${rv.forecast}`);
+  }
+  ev(`S.home.budget.month=60;save()`);
+  T.ok("sin-presupuesto", N, /por encima/.test(ev(`reviewHTML(monthReview("2027-01"),false)`)), "con 60 € de tope, enero debería avisar de que va por encima");
+});
+
+caso("probar-presupuesto", "Presupuesto: enseñar qué cambia no toca nada; aplicarlo deja justo lo enseñado", () => {
+  const N = "Presupuesto: enseñar qué cambia no toca nada; aplicarlo deja justo lo enseñado";
+  const app = casaNueva(), { ev } = app, foto = () => ev(`JSON.stringify([S.home,S.plans,S.budgetInfo])`), antes = foto();
+  ev(`__t=null;(function(){const w=shopPart(S.home);w.budget.month=150;globalThis.__t=tryHome(w)})()`);
+  T.ok("probar-presupuesto", N, foto() === antes, "calcular la vista previa ha cambiado la casa o el menú");
+  const t = ev(`__t`);
+  T.ok("probar-presupuesto", N, t.changes.length > 0, "con 150 € no cambia ningún plato");
+  T.ok("probar-presupuesto", N, Math.abs(t.months[0].tope - 75) < 0.01, `en diciembre cuentan 2 de 4 semanas: tope ${t.months[0].tope}, esperado 75`);
+  ev(`__t.apply()`);
+  for (const x of t.months) T.ok("probar-presupuesto", N, Math.abs(ev(`shopping("${x.m}").total`) - x.despues) < 0.01, `${x.m}: se enseñó ${x.despues} y al aplicarlo sale ${ev(`shopping("${x.m}").total`)}`);
+  T.ok("probar-presupuesto", N, t.changes.every(c => (ev(`(S.plans[weekStartFor("${c.id.slice(0, 10)}")].slots["${c.id}"]||{}).recipe`) || null) === c.despues), "algún plato no es el que se enseñó");
+});
+
+caso("alta-limpia", "Primer día: ni tickets, ni congelar, ni descongelar lo que aún no se ha comprado", () => {
+  const N = "Primer día: ni tickets, ni congelar, ni descongelar lo que aún no se ha comprado";
+  const app = casaNueva(), { ev } = app;
+  ev(`S.notif={on:true,v2:true,types:Object.fromEntries(Object.keys(NOTIF_TYPES).map(k=>[k,true]))};save()`);
+  T.ok("alta-limpia", N, ev(`ticketDue().length`) === 0, "pide el ticket sin haber comprado");
+  T.ok("alta-limpia", N, !ev(`thawPending()`) && !ev(`inboxItems().some(x=>/congela|nevera anoche/i.test(x.t))`), "pide congelar o descongelar el día del alta");
+  T.ok("alta-limpia", N, !ev(`buildSchedule().some(a=>a.tag.startsWith("tk|")||(a.tag.startsWith("frz|")&&new Date(a.t).getDate()===23))`), "programa avisos de ticket o de congelar para hoy sin compra");
+  T.ok("alta-limpia", N, !ev(`thawTonight().length`) && !ev(`buildSchedule().some(a=>a.tag.startsWith("thaw|2026-12-24"))`), "pide descongelar para mañana algo que no se ha comprado");
+  // Al marcar la compra, sí
+  const f = ev(`freshNow()`);
+  ev(`markShopDone("${f.m}","${f.key}")`);
+  T.ok("alta-limpia", N, ev(`ticketDue().some(x=>x.key==="${f.key}")`), "con la compra hecha no pide el ticket");
+});
+
+caso("sin-cp", "Código postal: es opcional, y sin él hay menú, compra y precios de referencia", () => {
+  const N = "Código postal: es opcional, y sin él hay menú, compra y precios de referencia";
+  const { ev } = casaNueva({ cp: "" });
+  T.ok("sin-cp", N, ev(`cpValid("")&&cpValid("08784")&&!cpValid("087")`), "la validación no acepta vacío o acepta uno a medias");
+  T.ok("sin-cp", N, ev(`shopping("2027-01").total`) > 0, "sin código postal no hay compra");
+  T.ok("sin-cp", N, /referencia/.test(ev(`priceLine()`)), "no dice que los precios son de referencia");
+});
+
+caso("cole", "Comedor: quien come en el cole no cuenta a mediodía y Hoy ofrece subir su menú", () => {
+  const N = "Comedor: quien come en el cole no cuenta a mediodía y Hoy ofrece subir su menú";
+  const app = casaNueva({ cole: true }), { ev } = app;
+  T.ok("cole", N, !ev(`peopleAt("2027-01-13","comida").some(p=>p.id==="k1")`) && ev(`peopleAt("2027-01-13","cena").some(p=>p.id==="k1")`), "miércoles 13 de enero: Leo debería estar solo a cenar");
+  T.ok("cole", N, /Sube el de enero/.test(ev(`comedorHoyCard()`)), "Hoy no ofrece subir el menú del cole");
+  ev(`(function(){const k=S.people[1],m=comedorMes(k);S.comedorNo={["k1|"+m]:true};save()})()`);
+  T.ok("cole", N, ev(`comedorHoyCard()`) === "", "tras «Ahora no» sigue saliendo");
+  T.ok("cole", N, casaNueva().ev(`comedorHoyCard()`) === "", "sale para un niño que come en casa");
+});
+
+caso("recuperar", "Recuperación: el código devuelve en otro móvil la familia, las alergias y el menú", () => {
+  const N = "Recuperación: el código devuelve en otro móvil la familia, las alergias y el menú";
+  const a = casaNueva();
+  a.ev(`S.people[1].allergies=["huevo"];S.casa={id:"ABC234",k:longKey(),rev:3};S.recov=true;S.secret="s";save()`);
+  const cod = a.ev(`recCode()`), nube = a.copia(`sharedPart(S)`), planes = a.ev(`JSON.stringify(S.plans)`);
+  const b = cargarApp({ semilla: 9, hoy: "2026-12-23T12:00:00" });
+  b.ctx.__cod = cod; b.ctx.__nube = nube;
+  T.ok("recuperar", N, b.ev(`parseRecCode(__cod.toLowerCase().replace(/-/g," "))`)?.id === "ABC234", "el código escrito con espacios y en minúsculas no se entiende");
+  T.ok("recuperar", N, b.ev(`parseRecCode("ABC234-CORTO")`) === null, "acepta un código incompleto");
+  b.ev(`adoptCasa({...parseRecCode(__cod),rev:3,estado:__nube},"yo")`);
+  T.ok("recuperar", N, b.ev(`S.onboarded&&me().name==="Ana"&&S.people[1].name==="Leo"&&S.people[1].allergies.join()==="huevo"`), "no vuelven la familia o las alergias");
+  T.ok("recuperar", N, b.ev(`JSON.stringify(S.plans)`) === planes, "el menú no es el mismo");
+  T.ok("recuperar", N, !("secret" in nube) && !("casa" in nube), "la copia lleva datos que son solo del móvil");
+});
+
+caso("permisos", "Datos: sin permiso no se sube nada en iPhone, y entrar en una casa guarda copia de lo que había", () => {
+  const N = "Datos: sin permiso no se sube nada en iPhone, y entrar en una casa guarda copia de lo que había";
+  const app = casaNueva(), { ev, ctx } = app; let subidas = 0;
+  ctx.navigator.userAgent = "iPhone"; ctx.setTimeout = f => { f(); return 0 }; ctx.fetch = async u => { if (/traspaso/.test(u)) subidas++; return { status: 200, ok: true, json: async () => ({}) } };
+  ev(`CFG={avisos:{url:"http://prueba"}}`);
+  T.ok("permisos", N, ev(`needsTransfer()`), "el caso no simula Safari en iPhone");
+  ev(`queueTransfer()`); T.ok("permisos", N, subidas === 0, "sube la copia sin permiso");
+  ev(`S.trOk=true;queueTransfer()`); T.ok("permisos", N, subidas === 1, "con permiso no sube la copia");
+  T.ok("permisos", N, ev(`saveSnapshot()&&snapshot().estado.people.length`) === 2, "no guarda la copia en el móvil");
 });
 
 T.fin();

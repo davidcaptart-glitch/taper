@@ -178,11 +178,14 @@ function shopReminders(){
 const shopDueNow=()=>shopReminders().filter(r=>r.due<=todayISO()&&!(((S.shopSnooze||{})[shopKey(r.m,r.key)]||"")>todayISO()));
 // Bolsas para congelar pendientes de una lista
 const bagsPending=(sh,key)=>(sh.bags[key]||[]).filter(b=>!(S.bags||{})[b.id]);
-// Compras ya hechas (o cuyo día ya ha pasado) sin ticket subido, de los últimos días
+// ¿Se ha comprado algo de esta lista? (marcada como hecha, con su ticket o con algo tachado). Que haya llegado su día no basta:
+// recién hecho el alta no se piden tickets ni se manda congelar lo que aún está en la tienda
+const shopStarted=(m,l)=>!!l&&(shopIsDone(m,l)||l.items.some(it=>S.checks[checkKey(m,l.key,it.pid)]));
+// Compras hechas (o empezadas) sin ticket subido, de los últimos días
 function ticketDue(){
   const out=[],today=todayISO(),cur=today.slice(0,7),[y,mm]=cur.split("-").map(Number),prev=iso(new Date(y,mm-2,1)).slice(0,7);
   for(const m of [prev,cur]){let sh;try{sh=shopping(m)}catch(e){continue}
-    for(const l of Object.values(sh.lists)){if(!l.items.length)continue;
+    for(const l of Object.values(sh.lists)){if(!l.items.length||!shopStarted(m,l))continue;
       const ws=sh.weeks[l.key==="mes"?mesWeek(sh.weeks):Number(l.key)];if(!ws)continue;const day=deliveryDate(ws),k=shopKey(m,l.key);
       if((S.tickets||[]).some(t=>t.m===m&&t.list===l.key)||(S.ticketSkip||{})[k])continue;
       const done=!!(S.shopDone||{})[k];
@@ -306,5 +309,7 @@ function monthReview(m){
   const meals=Object.entries(S.meals||{}).filter(([k])=>k.startsWith(m));
   const out=meals.filter(([,v])=>v.status==="fuera").length, other=meals.filter(([,v])=>v.status==="otro").length, notCooked=meals.filter(([,v])=>v.status==="nada").length;
   const proposal=Math.ceil(Math.max(spent,budget*0.5)/5)*5;
-  return {m,budget,forecast:sh.total,real,realComplete:realEntries.length>=listsWith&&real>0,spent,ok:spent<=budget,reasons,protDays,protOk,planned,done,out,other,notCooked,proposal,fees};
+  // Sin presupuesto puesto no hay con qué compararlo: nunca «te pasaste»
+  const noBudget=!budgetSet(m)||!(budget>0);
+  return {m,budget,noBudget,eaten,stock:Math.max(0,stock),forecast:sh.total,real,realComplete:realEntries.length>=listsWith&&real>0,spent,ok:noBudget||spent<=budget,reasons,protDays,protOk,planned,done,out,other,notCooked,proposal,fees};
 }

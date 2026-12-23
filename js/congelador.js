@@ -153,10 +153,15 @@ function renderCongelador(){
 }
 
 /* ---------- ¿Descongelaste? (plan B) ---------- */
+// ¿Pudo haber algo del plan en el congelador la víspera de este día? No hasta el día siguiente a la primera compra
+// (y para ese día, solo si la compra ya se ha hecho o empezado)
+const boughtAny=()=>[S.shopDone,S.checks].some(x=>Object.values(x||{}).some(Boolean))||(S.tickets||[]).length>0;
+const thawable=d=>{const f=S.home.start&&(firstShopDay()||S.home.start);return !f||d>addDays(f,1)||(d>f&&boughtAny())};
 // El día de un plato con carne o pescado congelado, pregunta si se pasó a la nevera la noche anterior
 function thawPending(){
   if(S.home.cookMode==="lote")return null;
   const d=todayISO(),now=new Date(),mins=now.getHours()*60+now.getMinutes();
+  if(!thawable(d))return null;
   if(mins<7*60||mins>toMin(S.home.mealTimes.cena))return null;
   const wk=S.plans[weekStartFor(d)];if(!wk)return null;
   for(const sl of buildSlots(weekStartFor(d))){

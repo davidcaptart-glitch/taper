@@ -98,7 +98,7 @@ function buildSchedule(){
       if(sl.date!==d)continue;const v=wk.slots[sl.id],r=v&&RX[v.recipe];if(!r)continue;
       const mt=S.home.mealTimes[sl.meal]||(sl.meal==="cena"?"21:00":"14:00"),dayName=DAYS[dow(d)].toLowerCase();let warned=false;
       if(sl.meal==="cena"||!lastMeal)lastMeal=mt;
-      if(T.descongelar&&S.home.cookMode!=="lote"&&!(S.thawChecked||{})[sl.id]&&!v.rep&&!v.sobra&&!(S.cooked||{})[sl.id]){const th=r.ing.filter(([p])=>P[p].thaw).map(([p])=>P[p].name.toLowerCase());
+      if(T.descongelar&&thawable(d)&&S.home.cookMode!=="lote"&&!(S.thawChecked||{})[sl.id]&&!v.rep&&!v.sobra&&!(S.cooked||{})[sl.id]){const th=r.ing.filter(([p])=>P[p].thaw).map(([p])=>P[p].name.toLowerCase());
         if(th.length)push(at(addDays(d,-1),n.thaw),"❄️ Descongela para mañana",`${cap(th.join(" y "))}, a la nevera (${sl.meal} del ${dayName})`,"thaw|"+sl.id)}
       const cooked=!!(S.cooked||{})[sl.id];
       if(v.rep&&!fromBatch(sl)){
@@ -136,14 +136,14 @@ function buildSchedule(){
     for(const m of [today.slice(0,7),nextMonthOf(today.slice(0,7))]){const sh=shopping(m);
       for(const key of Object.keys(sh.bags||{})){const pend=bagsPending(sh,key);if(!pend.length)continue;
         const ws=sh.weeks[key==="mes"?mesWeek(sh.weeks):Number(key)];if(!ws)continue;const day=deliveryDate(ws);
-        for(let i=0;i<2;i++)push(at(addDays(day,i),"20:00"),`🧊 Congela ${pend.length} ${pend.length===1?"bolsa":"bolsas"}`,`Una por plato con su día: ${[...new Set(pend.map(b=>P[b.pid].name.toLowerCase()))].slice(0,3).join(", ")}`,"frz|"+m+"|"+key)}}
+        for(let i=day===today&&!shopStarted(m,sh.lists[key])?1:0;i<2;i++)push(at(addDays(day,i),"20:00"),`🧊 Congela ${pend.length} ${pend.length===1?"bolsa":"bolsas"}`,`Una por plato con su día: ${[...new Set(pend.map(b=>P[b.pid].name.toLowerCase()))].slice(0,3).join(", ")}`,"frz|"+m+"|"+key)}}
   }catch(e){}}
   if(T.ticket){try{
-    // Ticket: la noche del día de la compra y la mañana siguiente, si no se ha subido
+    // Ticket: la noche del día de la compra y la mañana siguiente, si se ha comprado y no se ha subido
     for(const m of [today.slice(0,7),nextMonthOf(today.slice(0,7))]){const sh=shopping(m);
       for(const l of Object.values(sh.lists)){if(!l.items.length)continue;const ws=sh.weeks[l.key==="mes"?mesWeek(sh.weeks):Number(l.key)];if(!ws)continue;
         const day=deliveryDate(ws),k=shopKey(m,l.key);
-        if((S.tickets||[]).some(t=>t.m===m&&t.list===l.key)||(S.ticketSkip||{})[k])continue;
+        if((S.tickets||[]).some(t=>t.m===m&&t.list===l.key)||(S.ticketSkip||{})[k]||!shopStarted(m,l))continue;
         push(at(day,"21:00"),"📸 Sube el ticket","Una foto y ganas 3 coins","tk|"+k);
         push(at(addDays(day,1),"10:00"),"📸 Te queda subir el ticket","Una foto, captura o PDF y ganas 3 coins","tk|"+k)}}
   }catch(e){}}
@@ -354,16 +354,27 @@ function bindAvisos(){
 
 /* ---------- Traspaso de datos de Safari a la app instalada (iPhone) ----------
    En iPhone, Safari y la app de la pantalla de inicio guardan los datos por separado. Mientras usas Táper
-   en Safari, se guarda una copia en el servidor; la app instalada la reconoce al abrirse por primera vez. */
+   en Safari, si das permiso (S.trOk), se guarda una copia en el servidor 30 días; la app instalada la reconoce al abrirse. */
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const needsTransfer=()=>servidorOn()&&isIOS()&&!isStandalone()&&S.onboarded;
 function transferCode(){
   if(!S.trCode){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";S.trCode=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>a[b%a.length]).join("")}
   return S.trCode;
 }
+// En Safari de iPhone: primero se pide permiso para subir la copia; con él, se enseña el código
+function trBox(){
+  if(!needsTransfer())return "";
+  if(S.trOk)return `<div class="okbox small trbox">Tu código de traspaso: <b style="letter-spacing:.15em">${esc(transferCode())}</b>. Apúntalo: la app instalada te lo pedirá. La copia se borra sola a los 30 días sin usar Táper en Safari.
+    <br><button class="btn ghost small" data-trno>Dejar de subir la copia</button></div>`;
+  return `<div class="okbox small trbox"><b>En iPhone la app instalada empieza vacía.</b> Para llevar allí tus datos hay que subir una copia al servidor de Táper: familia, alergias, menús y compra. Se guarda 30 días y solo se abre con tu código.
+    <br><button class="btn small" data-trok>Subir la copia y darme el código</button></div>`;
+}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest?e.target.closest("[data-trok],[data-trno]"):null;if(!b)return;
+  if(b.hasAttribute("data-trok"))S.trOk=true;else{delete S.trOk;clearTimeout(trTimer);toast("Ya no se sube nada. La copia que hubiera caduca sola en 30 días")}
+  save();const x=b.closest(".trbox");if(x)x.outerHTML=trBox()});
 let trTimer=null;
 function queueTransfer(){
-  if(!needsTransfer())return;
+  if(!needsTransfer()||!S.trOk)return;   // sin permiso no sale nada del móvil
   clearTimeout(trTimer);trTimer=setTimeout(async()=>{
     try{const code=transferCode();
       const r=await fetch(CFG.avisos.url.replace(/\/$/,"")+"/traspaso",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:code,uid:S.uid,nombre:me().name||"",estado:S})});
@@ -387,7 +398,7 @@ async function loadTransfer(code){
 }
 function openTransferCode(){
   showDialog(`<div class="mod">${closeBtn}<h2>Traer mis datos de Safari</h2>
-    <p class="small muted">Abre Táper en Safari, ve a Perfil › Copia y novedades y copia aquí tu código de traspaso.</p>
+    <p class="small muted">Abre Táper en Safari, ve a Perfil › Tus datos y copia aquí tu código de traspaso. Si no lo ves, toca allí «Subir la copia y darme el código».</p>
     <div class="field"><input id="trIn" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.2em;font-size:1.3rem;text-align:center"></div>
     <div class="actions"><button class="btn wide" id="trGo">Traer mis datos</button></div></div>`);
   dlg.querySelector("#trGo").onclick=async()=>{const v=dlg.querySelector("#trIn").value;try{await loadTransfer(v);dlg.close()}catch(e){toast(e.message)}};
@@ -401,7 +412,7 @@ async function checkTransferOnBoot(){
     const pre=d.codigo||d.pista;if(!pre)return;
     showDialog(`<div class="mod">${closeBtn}<h2>¿Son tus datos?</h2>
       <p>Has usado Táper en Safari${d.nombre?` como <b>${esc(d.nombre)}</b>`:""} (última vez: ${esc(new Date(d.at).toLocaleString("es-ES",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}).</p>
-      <p class="small muted">Puedo traer aquí tu familia, gustos, menús y lista. Para que nadie más pueda, escribe tu código de traspaso: lo ves en Táper en Safari, en Perfil › Copia y novedades.</p>
+      <p class="small muted">Puedo traer aquí tu familia, gustos, menús y lista. Para que nadie más pueda, escribe tu código de traspaso: lo ves en Táper en Safari, en Perfil › Tus datos.</p>
       <div class="field"><input id="trIn" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.2em;font-size:1.3rem;text-align:center"></div>
       <div class="actions"><button class="btn wide" id="trYes">Traer mis datos</button><button class="btn ghost wide" id="trNo">No, empezar de cero</button></div></div>`);
     dlg.querySelector("#trYes").onclick=async()=>{const v=dlg.querySelector("#trIn").value;if(v.trim().length<6){toast("Escribe las 6 letras del código");return}try{await loadTransfer(v);dlg.close()}catch(e){toast(e.message)}};

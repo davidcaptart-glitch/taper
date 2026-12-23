@@ -76,12 +76,11 @@ function renderWelcome(){
     <h1 class="wtitle2">Deja que <em>Táper</em><br>organice tu semana.</h1>
     <p class="wsub">Ahorra dinero, gana tiempo<br>y come más sano sin esfuerzo.</p>
     <div class="wfoot"><button class="btn cta" id="wStart">Empezar <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      ${snap?`<button class="wlink" id="wRestore">Recuperar mis datos${snap.nombre?" ("+esc(snap.nombre)+")":""}</button>`:isStandalone()&&servidorOn()?`<button class="wlink" id="wSafari">Ya usaba Táper en Safari</button>`:`<label class="wlink">Tengo una copia de seguridad<input type="file" id="wImp" accept="application/json,.json" hidden></label>`}</div>
+      ${snap?`<button class="wlink" id="wRestore">Recuperar mis datos${snap.nombre?" ("+esc(snap.nombre)+")":""}</button>`:""}<button class="wlink" id="wRec">Ya usaba Táper: traer mis datos</button></div>
   </section>`;
   document.getElementById("wStart").onclick=()=>{wiz.started=true;render();scrollTo(0,0)};
   document.getElementById("wRestore")?.addEventListener("click",()=>{if(restoreSnapshot()){tab="menu";render();toast("Datos recuperados")}});
-  document.getElementById("wSafari")?.addEventListener("click",openTransferCode);
-  document.getElementById("wImp")?.addEventListener("change",e=>{const f=e.target.files[0];if(f)importBackup(f)});
+  document.getElementById("wRec").onclick=openRecover;
 }
 
 function renderWizard(){
@@ -107,7 +106,7 @@ function renderWizard(){
     if(!S.onboarded&&!S.joining&&step.id==="super"){finishOnboarding();return}
     if(step.id==="listo"){if(S.joining)finishJoin();else finishOnboarding();return}
     wiz.i++;save();render();scrollTo(0,0)});
-  main.querySelector("[data-wz=save]")?.addEventListener("click",()=>{if(!validateStep(step.id))return;save();refreshPlans();const bk=wiz.back;wiz={i:0,single:null};tab=bk||"perfil";render();toast("Guardado")});
+  main.querySelector("[data-wz=save]")?.addEventListener("click",()=>{if(!validateStep(step.id))return;const quiet=wiz.quiet;save();if(!quiet)refreshPlans();const bk=wiz.back;wiz={i:0,single:null};tab=bk||"perfil";render();if(!quiet)toast("Guardado")});
   main.querySelector("[data-wz=cancel]")?.addEventListener("click",()=>{const bk=wiz.afinar?"menu":wiz.back;wiz={i:0,single:null};tab=bk||"perfil";render()});
 }
 // Título con una parte en cursiva de acento: "¿Dónde haces *la compra?*"
@@ -156,6 +155,44 @@ function redoScreen(after){
   const m=(S.home.start&&S.home.start>todayISO()?S.home.start:todayISO()).slice(0,7),bs=budgetSet();
   preparingScreen(()=>{redoFromToday();checkBudget()},()=>{render();after&&after()},{redo:true,coins:bs,title:"Rehaciendo *tu menú*",sub:bs?`Lo ajusto a tus ${eur(monthBudget(m))} al mes.`:"Un momento, lo dejo a tu medida.",
     msgs:[bs?`Cuadrando con tus ${eur(monthBudget(m))} al mes…`:"Ajustando a vuestros gustos…","Buscando platos más baratos que os gusten…","Aprovechando paquetes que ya compras…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
+}
+/* ---------- Cambiar el presupuesto o la compra: primero se enseña qué cambia ---------- */
+const shopPart=H=>JSON.parse(JSON.stringify({budget:H.budget,repeat:H.repeat||"no",sacrifice:H.sacrifice||{},shop:H.shop}));
+// Qué parte del presupuesto cuenta este mes si el plan empezó a mitad
+function budgetNote(v){
+  const m=(S.home.start&&S.home.start>todayISO()?S.home.start:todayISO()).slice(0,7),all=weeksInMonth(m).length,n=activeWeeks(m).length;
+  return n<all?`En ${esc(mName(m))} solo cuentan las ${n===1?"última semana":n+" últimas semanas"} de ${all}, porque empezaste a mitad: <b>${eur(v/all*n)}</b>. En ${esc(mName(nextMonthOf(m)))}, ya los ${eur(v)} enteros.`
+    :`Se reparte entre las ${all} semanas de ${esc(mName(m))}.`;
+}
+// Prueba unos ajustes de la casa sin aplicarlos: devuelve el antes y el después, y apply() para quedárselos
+function tryHome(patch){
+  const keys=["home","plans","budgetInfo","extraBuy"],pack=()=>JSON.stringify(Object.fromEntries(keys.map(k=>[k,S[k]])));
+  const put=j=>{const o=JSON.parse(j);for(const k of keys)if(o[k]===undefined)delete S[k];else S[k]=o[k]};
+  const ms=budgetMonths(),today=todayISO();
+  const look=()=>{const dish={};for(const w of Object.values(S.plans))for(const [id,x] of Object.entries(w.slots||{}))if(id.slice(0,10)>=today&&x&&RX[x.recipe])dish[id]=x.recipe;
+    return {tot:ms.map(m=>shopping(m).total),bud:ms.map(m=>budgetSet(m)?monthBudget(m):null),dish}};
+  const keep=pack(),a=look();let b,next;
+  try{Object.assign(S.home,JSON.parse(JSON.stringify(patch)));S.home.tscale={};redoFromToday();checkBudget();b=look();next=pack()}finally{put(keep);save()}
+  const ids=[...new Set(Object.keys(a.dish).concat(Object.keys(b.dish)))].filter(id=>a.dish[id]!==b.dish[id]).sort();
+  return {months:ms.map((m,i)=>({m,antes:a.tot[i],despues:b.tot[i],tope:b.bud[i]})),n:Object.keys(b.dish).length,
+    changes:ids.map(id=>({id,antes:a.dish[id]||null,despues:b.dish[id]||null})),apply(){put(next);save()}};
+}
+function previewShop(want){
+  let t=null;
+  preparingScreen(()=>{t=tryHome(want)},()=>{
+    if(!t){toast("No he podido calcularlo. No he cambiado nada");return}
+    const nm=id=>id?esc(RX[id].name):"sin plato",v=Number(want.budget.month)||0,over=t.months.filter(x=>x.tope!=null&&x.despues>x.tope+1);
+    showDialog(`<div class="mod">${closeBtn}<h2>Esto es lo que cambia</h2>
+      <p class="small muted">Aún no he tocado nada. Míralo y decide.</p>
+      <table class="wtable"><tr><th style="text-align:left">Compra del mes</th><th>Ahora</th><th>Quedaría</th>${v?"<th>Tope</th>":""}</tr>
+        ${t.months.map(x=>`<tr><td>${esc(mesCap(x.m))}</td><td>${eur(x.antes)}</td><td><b>${eur(x.despues)}</b></td>${v?`<td>${eur(x.tope)}</td>`:""}</tr>`).join("")}</table>
+      ${v?`<p class="small">${budgetNote(v)}</p>`:""}
+      ${over.length?`<div class="warnbox small">Con ese tope no llego en ${over.map(x=>esc(mName(x.m))).join(" ni en ")}: es lo más barato que encaja con vuestra casa.</div>`:""}
+      <p><b>${t.changes.length?`Cambian ${t.changes.length} de ${t.n} platos.`:"No cambia ningún plato."}</b> ${t.changes.length?`<span class="small muted">Lo ya comprado, cocinado o elegido a mano se queda.</span>`:""}</p>
+      ${t.changes.length?`<details class="more"><summary>Ver qué platos cambian</summary>${t.changes.slice(0,40).map(c=>`<div class="fixed"><span><b>${nm(c.despues)}</b><small>${esc(DSHORT[dow(c.id.slice(0,10))])} ${esc(shortDate(c.id.slice(0,10)))}, ${esc(c.id.slice(11))} · antes: ${nm(c.antes)}</small></span></div>`).join("")}${t.changes.length>40?`<p class="small muted">…y ${t.changes.length-40} más.</p>`:""}</details>`:""}
+      <div class="actions"><button class="btn wide" id="pvOk">Aplicar el cambio</button><button class="btn ghost wide" data-x>Dejarlo como estaba</button></div></div>`);
+    dlg.querySelector("#pvOk").onclick=()=>{t.apply();dlg.close();render();toast(v?"Hecho: menú ajustado a "+eur(v)+" al mes":"Hecho: menú actualizado")};
+  },{redo:true,coins:Number(want.budget.month)>0,title:"Probando *el cambio*",sub:"Calculo cómo quedaría, sin tocar tu menú todavía.",msgs:["Probando platos y precios…","Aprovechando paquetes que ya compras…","Repasando alergias y dietas…","Comparando con lo que tienes…"]});
 }
 // Cocina dibujada: cada aparato se toca para elegirlo (se ilumina en rojo con su etiqueta)
 function kitchenSVG(apps){
@@ -207,6 +244,10 @@ const dayPills=(attr,sel)=>`<div class="daypills">${["L","M","X","J","V","S","D"
 // Tras cambiar ajustes: rellena los huecos nuevos sin tocar los platos ya elegidos
 function refreshPlans(){for(const s of Object.keys(S.plans))if(s>=weekStartFor(todayISO()))ensureWeek(s);save()}
 
+// Aviso de alergias, siempre al lado de donde se marcan
+const algNote=p=>`<div class="hint">${(p.allergies||[]).length?"Quito los platos que llevan ese ingrediente, pero no sé si un producto tiene trazas. ":"Si marcas alguna, quito los platos que la llevan. "}<b>Mira siempre la etiqueta antes de comprar.</b></div>`;
+// ¿Come en el cole entre semana? (sus comidas de lunes a viernes, fuera)
+const eatsAtSchool=k=>[0,1,2,3,4].every(i=>((k.away||{}).comida||[]).includes(i));
 const chip=(attr,val,on,label)=>`<button type="button" class="chip" ${attr}="${esc(val)}" aria-pressed="${!!on}">${label}</button>`;
 const dowSelect=(id,val)=>`<select id="${id}">${DAYS.map((d,i)=>`<option value="${i}" ${i===Number(val)?"selected":""}>${d}</option>`).join("")}</select>`;
 
@@ -239,16 +280,19 @@ function stepBody(fullId){
       h+=`<div class="kidcard kopen"><div class="row"><b>${name}</b><span class="small muted">${tag}</span></div>
         <div class="field"><label>Forma de comer</label><div class="chips">${ds.map(k=>chip("data-diet",p.id+"|"+k,dt===k,DIETS[k][0]+" "+esc(DIETS[k][1]))).join("")}</div></div>
         <div class="field"><label>Alergias o intolerancias</label><div class="chips">${chip("data-alg-none",p.id,!al.length,"🍽️ Ninguna")}${as.map(k=>chip("data-alg",p.id+"|"+k,al.includes(k),ALLERGEN_ICO[k]+" "+esc(ALLERGENS[k].split(" (")[0]))).join("")}</div></div>
+        ${algNote(p)}
         ${more?"":`<button type="button" class="btn ghost small" data-more="${p.id}">Más formas de comer y alergias</button>`}
+        ${p.kind==="nino"?`<div class="field"><label>¿Come en el comedor del cole?</label><div class="chips">${chip("data-cole",p.id+"|1",p.coleSet&&eatsAtSchool(p),"Sí, entre semana")}${chip("data-cole",p.id+"|0",p.coleSet&&!eatsAtSchool(p),"No, come en casa")}</div>
+          ${p.coleSet&&eatsAtSchool(p)?`<div class="hint">Entre semana le cuento solo la cena. Cuando tengas el menú del cole, súbelo desde Hoy: sus cenas no repetirán lo que comió.</div>`:""}</div>`:""}
         <div class="field"><label>¿Hace deporte?</label><div class="chips">${chip("data-trainp",p.id+"|1",p.trains,"Sí")}${chip("data-trainp",p.id+"|0",!p.trains,"No")}</div>${p.trains?`<div class="hint">Los días y horas, cuando afines el menú.</div>`:""}</div>
         <button type="button" class="btn wide" data-cok="${p.id}">✓ Listo${nxt?", ahora "+esc(personName(nxt)):""}</button></div>`}
     const n=R.filter(r=>!r.small&&!r.pack&&S.people.every(p=>canEat(p,r))).length;
-    return h+`<div class="okbox small">${n<10?"⚠️ ":"✓ "}<b>${n}</b> ${n===1?"plato encaja":"platos encajan"} con vuestra casa.</div><div class="hint">Es orientativo: revisa siempre la etiqueta.</div>`;
+    return h+`<div class="okbox small">${n<10?"⚠️ ":"✓ "}<b>${n}</b> ${n===1?"plato encaja":"platos encajan"} con vuestra casa.</div>`;
   }
   if(id==="super"){const ch=H.supers&&H.supers.length?H.supers:[H.super||"mercadona"],ok=x=>superHasPrices(x.id);
     const tile=x=>{const on=ch.includes(x.id);return `<button type="button" class="suptile" data-super="${x.id}" aria-pressed="${on}" ${ok(x)?"":"disabled"} style="--brand:${x.color||"var(--ink)"}"><span class="tick">✓</span>${x.logo?`<img class="slogo" src="${esc(x.logo)}" alt="${esc(x.nombre)}">`:`<b class="wm">${esc(x.nombre)}</b>`}<small>${ok(x)?(x.id==="mercadona"?"Precios de tu zona":"Precios semanales"):"Próximamente"}</small></button>`};
-    return `<div class="field"><label for="wzCp">Tu código postal</label><input id="wzCp" type="text" inputmode="numeric" maxlength="5" value="${esc(H.cp)}" placeholder="Por ejemplo, 08784" autocomplete="postal-code">
-      <div class="hint">${H.municipio&&H.cp===H.cpLooked?`📍 ${esc(H.municipio)} · tus precios y tus festivos`:"Con él sé tus precios, qué súper te lo lleva a casa y tus festivos."}</div></div>
+    return `<div class="field"><label for="wzCp">Tu código postal <span class="muted">(opcional)</span></label><input id="wzCp" type="text" inputmode="numeric" maxlength="5" value="${esc(H.cp)}" placeholder="Por ejemplo, 08784" autocomplete="postal-code">
+      <div class="hint">${H.municipio&&H.cp===H.cpLooked?`📍 ${esc(H.municipio)} · tus precios y tus festivos`:"Con él uso los precios de tu zona y tus festivos. Si lo dejas vacío, verás precios de referencia de la zona de Barcelona."}</div></div>
     ${(H.cpPlaces||[]).length>1&&H.cp===H.cpLooked?`<div class="field"><label>¿Cuál es tu pueblo?</label><div class="chips">${H.cpPlaces.map(p=>chip("data-place",p,H.municipio===p,esc(p))).join("")}</div></div>`:""}
     ${(()=>{const pk=H.startPick||"hoy",t=startToday(),mon=(()=>{let d=addDays(todayISO(),1);while(dow(d)!==0)d=addDays(d,1);return d})();
       const txt=pk==="hoy"?(t.start>todayISO()?"Ya es tarde: empiezas mañana.":t.from==="cena"?"Empiezas hoy con la cena: necesitarás sus ingredientes esta misma tarde. Si no te da tiempo a comprar, elige «Mañana».":"Empiezas hoy con la comida: necesitarás sus ingredientes ya. Si no te da tiempo a comprar, elige «Mañana»."):pk==="manana"?"Empiezas mañana.":pk==="lunes"?"Empiezas el lunes "+Number(mon.slice(8))+".":H.startOther?"Empiezas el "+longDate(H.startOther).replace(/^\w+, /,"")+".":"Elige el día.";
@@ -281,8 +325,8 @@ function stepBody(fullId){
     ${ch.length>1?`<div class="field"><label>Tu supermercado principal</label><div class="chips">${ch.map(s=>chip("data-mainsup",s,H.super===s,esc(superById(s).nombre))).join("")}</div></div>
     <div class="field"><label>¿Cómo hago la lista?</label><div class="chips">${chip("data-strat","barato",H.shop.strategy==="barato","Cada cosa donde sea más barata")}${chip("data-strat","principal",H.shop.strategy!=="barato","Todo en el principal")}</div>
       <div class="hint">Puedes cambiarlo cuando quieras desde la lista de la compra.</div></div>`:""}
-    <div class="field"><label for="wzCp">Tu código postal</label><input id="wzCp" type="text" inputmode="numeric" maxlength="5" value="${esc(H.cp)}" placeholder="Por ejemplo, 08784" autocomplete="postal-code">
-      <div class="hint">Lo uso para los precios de tu zona, saber qué supermercados te llevan la compra a casa y tus festivos.</div></div>
+    <div class="field"><label for="wzCp">Tu código postal <span class="muted">(opcional)</span></label><input id="wzCp" type="text" inputmode="numeric" maxlength="5" value="${esc(H.cp)}" placeholder="Por ejemplo, 08784" autocomplete="postal-code">
+      <div class="hint">Lo uso para los precios de tu zona, saber qué supermercados te llevan la compra a casa y tus festivos. Sin él, los precios son de referencia (zona de Barcelona).</div></div>
     ${(H.cpPlaces||[]).length>1?`<div class="field"><label>¿Cuál es tu municipio?</label><div class="chips">${H.cpPlaces.map(p=>chip("data-place",p,H.municipio===p,esc(p))).join("")}</div></div>`:""}
     <div class="field"><label for="wzMun">Municipio (para los festivos locales)</label><input id="wzMun" type="text" list="wzMunList" value="${esc(H.municipio)}" placeholder="Por ejemplo, Piera"><datalist id="wzMunList">${Object.keys((FEST||{}).locales||{}).map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
     <div class="hint">Si tu municipio no sale en la lista, añade sus festivos locales en Perfil > Festivos.</div></div>
@@ -295,7 +339,7 @@ function stepBody(fullId){
         <div class="okbox small" style="margin-top:8px"><b>${DIETS[dt][0]} ${esc(DIETS[dt][1])}:</b> ${esc(DIET_INFO[dt]||"")}${dt==="halal"?" Los supermercados no indican el sello halal en su web.":""}
           ${(()=>{const n=R.filter(r=>!r.small&&!r.pack&&canEat(p,r)).length;return dt==="omni"?"":`<br>${n<10?"⚠️ ":""}Hay <b>${n}</b> ${n===1?"plato principal que encaja":"platos principales que encajan"}${n<10?": tus menús se repetirán bastante hasta que añada más.":"."}`})()}</div></div>
         <div class="field"><label>Alergias o intolerancias</label><div class="chips">${chip("data-alg-none",p.id,!al.length,"🍽️ Ninguna")}${Object.entries(ALLERGENS).map(([k,t])=>chip("data-alg",p.id+"|"+k,al.includes(k),ALLERGEN_ICO[k]+" "+esc(t))).join("")}</div>
-          <div class="hint">Es orientativo: revisa siempre la etiqueta.</div></div></div>`}
+          ${algNote(p)}</div></div>`}
     return h+`<p class="small muted">Si en casa coméis el mismo plato, buscaré platos que encajen con todos.</p>`;
   }
   if(id==="familia"){
@@ -374,13 +418,18 @@ function stepBody(fullId){
       <div class="field"><label for="wzMPA">Si en esa semana ya cambia el mes, avísame antes, el día de la semana anterior</label>${dowSelect("wzMPA",H.monthPrepAlt??4)}</div>
       <div class="okbox small" id="mpPrev">${monthPrepPreview(H)}</div></div>`;
   if(id==="compra"){const sh=H.shop,b=H.budget;
+    if(!wiz.shop0)wiz.shop0=JSON.stringify(shopPart(H));   // como estaba al entrar: para enseñar qué cambia y poder dejarlo igual
+    const top=wiz.tope==null?budgetSet():wiz.tope;
     // Sin presupuesto aún: el deslizador empieza (y se ve) en lo que calculo que cuesta el menú
     const bm=Math.min(900,Math.max(40,Number(b.month)||Math.round((estimateMonthBudget()||150)/5)*5));
     const modeChips=(k,v)=>Object.entries(SHOP_MODES).map(([m,t])=>chip("data-mode",k+":"+m,v===m,ico(SHOP_ICO[m])+" "+t)).join("");
     const tf=Object.entries(SHOP_MODES).map(([m,t])=>{const x=tarifa(m);return `${t}: ${x.envio?eur(x.envio)+" de envío":"sin envío"}${x.minimo?", pedido mínimo "+eur(x.minimo):""}`}).join(" · ");
-    return `<div class="budget"><div class="bnum"><span id="bVal">${bm}</span><sup>€</sup></div><div class="bsub">al mes · unos <b id="bWeek">${eur(bm/weeksInMonth(todayISO().slice(0,7)).length)}</b> a la semana</div>
+    return `<div class="chips" style="margin:0 0 12px">${chip("data-tope","0",!top,"Sin tope de gasto")}${chip("data-tope","1",top,"Poner un tope")}</div>
+    ${top?"":`<div class="okbox small">Busco platos a buen precio, sin límite. Tal como está, el menú sale por unos <b>${eur(estimateMonthBudget())}</b> en un mes entero.</div>`}
+    <div class="budget" ${top?"":"hidden"}><div class="bnum"><span id="bVal">${bm}</span><sup>€</sup></div><div class="bsub">al mes · unos <b id="bWeek">${eur(bm/weeksInMonth(todayISO().slice(0,7)).length)}</b> a la semana</div>
       <input type="range" id="wzBM" min="40" max="900" step="5" value="${bm}" style="--p:${(bm-40)/8.6}%" aria-label="Presupuesto al mes">
       <div class="brange"><span>40 €</span><span>900 €</span></div>
+      <p class="small" id="bNote" style="margin:0 0 12px">${budgetNote(bm)}</p>
       <div class="bcount"><span class="ico">👥</span><span><b>Cocinas para</b><small>${S.people.length===1?"Solo tú":S.people.map(personName).join(", ")}</small></span><span class="bn">${S.people.length}</span></div></div>
     <details class="more"><summary>Más ajustes del presupuesto</summary>
     <div class="field"><label for="wzBW">Presupuesto a la semana (€)</label><input id="wzBW" type="number" min="0" step="1" value="${b.week??""}" placeholder="Automático: el del mes entre las semanas"><div class="hint">Manda el del mes: cada semana es el del mes entre sus semanas. Si prefieres pensar por semanas, ponlo aquí y el del mes pasa a ser esto × las semanas del mes.</div></div>
@@ -398,7 +447,7 @@ function stepBody(fullId){
   if(id.startsWith("gustos:"))return tastesEditor(a);
   if(id==="listo"&&S.joining)return `<p class="lead">Listo. Ajusto el menú de la casa para que también tenga en cuenta lo tuyo. Después de cada comida te preguntaré qué tal, y así aprendo lo que te gusta.</p>`;
   if(id==="listo")return `<p class="lead">Con esto preparo tu primer menú. Cada vez que valores un plato aprenderé más de lo que os gusta.</p>
-    <div class="okbox">Todo se guarda solo en este móvil. Haz una copia de seguridad de vez en cuando desde Perfil.</div>`;
+    <div class="okbox">Tus datos están solo en este móvil. En Perfil › Tus datos puedes guardar una copia por si lo pierdes.</div>`;
   return "";
 }
 
@@ -434,7 +483,8 @@ USUARIO: ${S.uid}`);fd.append(c.campos.contacto,[me().name,S.uid].filter(Boolean
   q("#wzTr")&&(q("#wzTr").onclick=openTransferCode);
   q("#wzRestore")&&(q("#wzRestore").onclick=()=>{if(restoreSnapshot()){wiz={i:0,single:null};tab="menu";render();toast("Datos recuperados")}});
   ["#wzMPD","#wzMPA"].forEach(sel=>q(sel)&&(q(sel).onchange=()=>{H.monthPrepDay=Number(q("#wzMPD").value);H.monthPrepAlt=Number(q("#wzMPA").value);save();q("#mpPrev").textContent=monthPrepPreview(H)}));
-  q("#wzBM")&&(q("#wzBM").oninput=e=>{const v=Number(e.target.value);e.target.style.setProperty("--p",(v-40)/8.6+"%");q("#bVal").textContent=v;q("#bWeek").textContent=eur(v/weeksInMonth(todayISO().slice(0,7)).length)});
+  qa("[data-tope]").forEach(b=>b.onclick=()=>{wiz.tope=b.dataset.tope==="1";rerender()});
+  q("#wzBM")&&(q("#wzBM").oninput=e=>{const v=Number(e.target.value);q("#bNote").innerHTML=budgetNote(v);e.target.style.setProperty("--p",(v-40)/8.6+"%");q("#bVal").textContent=v;q("#bWeek").textContent=eur(v/weeksInMonth(todayISO().slice(0,7)).length)});
   // Código postal: al escribir los 5 números, busco el municipio (y, si hay varios, los ofrezco)
   q("#wzCp")&&(q("#wzCp").oninput=async e=>{const cp=e.target.value.trim();if(!/^\d{5}$/.test(cp)||cp===H.cpLooked)return;
     try{await lookupCp(cp);rerender();setTimeout(()=>{const i=document.getElementById("wzCp");if(i){i.focus();i.setSelectionRange(5,5)}},0)}
@@ -526,6 +576,8 @@ USUARIO: ${S.uid}`);fd.append(c.campos.contacto,[me().name,S.uid].filter(Boolean
   q("#wzStartO")&&(q("#wzStartO").onchange=e=>{H.startOther=e.target.value;rerender()});
   qa("[data-copen]").forEach(b=>b.onclick=()=>{wiz.comerOpen=b.dataset.copen;render()});
   qa("[data-cok]").forEach(b=>b.onclick=()=>{wiz.comerDone={...(wiz.comerDone||{}),[b.dataset.cok]:true};const nx=S.people.find(p=>!wiz.comerDone[p.id]);wiz.comerOpen=nx?nx.id:"-";save();render();scrollTo(0,0)});
+  qa("[data-cole]").forEach(b=>b.onclick=()=>{const [pid,v]=b.dataset.cole.split("|"),p=S.people.find(x=>x.id===pid);
+    p.away={...(p.away||{}),comida:v==="1"?[0,1,2,3,4]:[]};p.coleSet=true;p.mealsSet=true;if(S.onboarded)replanFrom(todayISO());rerender()});
   qa("[data-trainp]").forEach(b=>b.onclick=()=>{const [pid,v]=b.dataset.trainp.split("|"),p=S.people.find(x=>x.id===pid);p.trains=v==="1";rerender()});
   bindFixedEditor(rerender);
 }
@@ -550,6 +602,12 @@ function bindFixedEditor(after){
     after();toast("Plato fijo añadido")};
   document.querySelectorAll("[data-delf]").forEach(b=>b.onclick=()=>{S.fixed=S.fixed.filter(f=>f.id!==b.dataset.delf);after()});
 }
+// El código postal es opcional: vacío vale; a medias, no
+function cpValid(cp){
+  if(!cp||/^\d{5}$/.test(cp))return true;
+  toast("El código postal tiene 5 números. También puedes dejarlo vacío");document.getElementById("wzCp")?.focus();return false;
+}
+function setCp(cp){const H=S.home;H.cp=cp;if(!cp){H.cpLooked=null;H.cpPlaces=[]}}
 function validateStep(fullId){
   const H=S.home,a=stepPerson(fullId),id=stepKind(fullId),v=s=>{const e=main.querySelector(s);return e?e.value:null};
   if(id==="hola"||id==="unirse"){a.name=(v("#wzName")||"").trim()}
@@ -566,9 +624,9 @@ function validateStep(fullId){
     const nx=S.people.find(p=>!(wiz.comerDone||{})[p.id]);
     if(nx){wiz.comerOpen=nx.id;save();render();scrollTo(0,0);toast("Ahora, "+personName(nx)+": revisa lo suyo");return false}}
   if(id==="super"&&H.startPick==="otro"&&!(H.startOther&&H.startOther>=todayISO())){toast("Elige el día en que empiezas");return false}
-  if(id==="super"){const cp=(v("#wzCp")||"").trim();if(!/^\d{5}$/.test(cp)){toast(cp?"El código postal tiene 5 números":"Pon tu código postal: lo necesito para tus precios");document.getElementById("wzCp")?.focus();return false}H.cp=cp}
+  if(id==="super"){const cp=(v("#wzCp")||"").trim();if(!cpValid(cp))return false;if(!cp&&H.cp)H.municipio="";setCp(cp)}
   if(id==="aparatos"&&!H.apps.length){toast("Elige al menos uno");return false}
-  if(id==="zona"){const cp=(v("#wzCp")||"").trim();if(!/^\d{5}$/.test(cp)){toast(cp?"El código postal tiene 5 números":"Pon tu código postal: lo necesito para tus precios");document.getElementById("wzCp")?.focus();return false}H.cp=cp;H.municipio=(v("#wzMun")||"").trim()}
+  if(id==="zona"){const cp=(v("#wzCp")||"").trim();if(!cpValid(cp))return false;setCp(cp);H.municipio=(v("#wzMun")||"").trim()}
   if(id==="familia"){main.querySelectorAll(".kidcard [data-kf=name]").forEach(i=>{const k=S.people.find(p=>p.id===i.closest(".kidcard").dataset.kid);k.name=i.value.trim()});
     if(others().some(k=>!k.name)){toast("Escribe el nombre de cada persona");return false}
     const sin=others().find(k=>(k.presence||{}).type!=="manual"&&(!k.mealsSet||(((k.away||{}).comida||[]).length===7&&((k.away||{}).cena||[]).length===7)));
@@ -580,11 +638,16 @@ function validateStep(fullId){
     // Los menús de semanas que ya no cuentan (antes del inicio) se borran
     if(H.start)for(const s of Object.keys(S.plans))if(addDays(s,6)<H.start)delete S.plans[s];
     H.planFreq=v("#wzFreq");H.planDay=Number(v("#wzPDay"));H.planTime=v("#wzPTime")||"17:00"}
-  if(id==="compra"){const before=JSON.stringify([H.budget,H.repeat,H.sacrifice,H.shop]);
-    H.shop.delivery=Number(v("#wzDel"));
-    H.budget.month=Number(v("#wzBM"))||0;H.budgetConfirmed=true;H.budget.week=v("#wzBW")===""?null:Number(v("#wzBW"));if(Number(H.budget.week)>0){H.budget.month=Math.round(H.budget.week*weeksInMonth(todayISO().slice(0,7)).length);H.budget.week=null}   // un solo presupuesto: el semanal pasa a mensualH.budget.basics=Number(v("#wzBB"))||0;
-    if(before!==JSON.stringify([H.budget,H.repeat,H.sacrifice,H.shop]))H.tscale={};
-    if(before!==JSON.stringify([H.budget,H.repeat,H.sacrifice,H.shop])&&!wiz.afinar)setTimeout(()=>redoScreen(()=>{const b=(S.budgetInfo||{})[month];toast(!b||b.ok?"Menú rehecho con tu presupuesto":"No llego del todo: te explico por qué en el Menú")}),0)}
+  if(id==="compra"){const top=wiz.tope==null?budgetSet():wiz.tope,wk=Number(v("#wzBW"))||0;
+    H.shop.delivery=Number(v("#wzDel"));H.budgetConfirmed=true;
+    // Un solo presupuesto: el semanal pasa a mensual
+    H.budget.month=!top&&!wk?0:wk>0?Math.round(wk*weeksInMonth(todayISO().slice(0,7)).length):Number(v("#wzBM"))||0;H.budget.week=null;
+    H.budget.basics=Number(v("#wzBB"))||0;
+    const want=JSON.stringify(shopPart(H)),was=wiz.shop0||want;
+    if(want!==was){H.tscale={};
+      // Fuera del alta no se rehace nada sin enseñar antes qué cambia
+      if(!wiz.afinar){Object.assign(H,JSON.parse(was));wiz.quiet=true;setTimeout(()=>previewShop(JSON.parse(want)),0)}}
+    if(wiz.afinar)delete wiz.shop0}
   return true;
 }
 

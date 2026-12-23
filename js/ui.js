@@ -12,6 +12,7 @@ function priceLine(){
   if(PR&&PR.fecha){const ups=Object.keys(P).filter(rise).length;
     h=`Precios del <b>${esc(longDate(PR.fecha).replace(/^\w+, /,""))}</b>${prOffline?" (última copia guardada)":""}${ups?` · <span class="up">▲ ${ups} ${ups===1?"producto ha subido":"productos han subido"}</span>`:""}`}
   else h="Precios estimados: aún no se han descargado los de Mercadona";
+  if(!S.home.cp)h+=` · precios de referencia (zona de Barcelona): con tu código postal uso los de la tuya`;
   if(zoneMissing)h+=` · <span class="up">precios de otra zona (tu código postal aún no está)</span>`;
   return h;
 }
@@ -330,7 +331,7 @@ function openMonthPrep(nx){
       b=`<h2 class="vh mph">Así es <em>${esc(nm)}</em></h2><p class="small muted">Relleno con tu semana normal, los festivos y lo que ya me dijiste. Toca un día solo si es distinto.</p>
         ${mesStats(nx)}${mesCal(nx,"data-mpday")}${comedorPrepCard(nx)}
         <details class="more mpmore"><summary>Más opciones del mes</summary>
-          ${rv&&rv.budget?`<p class="small muted" style="margin:6px 0 4px">${esc(mesCap(cur))}: previsto ${eur(rv.spent)} de ${eur(rv.budget)}${rv.ok?" · dentro del presupuesto":" · te pasaste "+eur(rv.spent-rv.budget)}.</p>`:""}
+          ${rv&&!rv.noBudget?`<p class="small muted" style="margin:6px 0 4px">${esc(mesCap(cur))}: previsto ${eur(rv.spent)} de ${eur(rv.budget)}${rv.ok?" · dentro del presupuesto":" · "+eur(rv.spent-rv.budget)+" más"}.</p>`:""}
           <h3 class="mq">¿Qué tal ${esc(mName(cur))}?</h3><div class="moods">${[["bien","😀","Bien"],["regular","😐","Regular"],["mal","😞","Mal"]].map(([k,e,t])=>`<button class="mood" data-mood="${k}" aria-pressed="${st.mood===k}"><span>${e}</span>${t}</button>`).join("")}</div>
           <h3 class="mq">En ${esc(nm)} quiero <b>más</b>…</h3><div class="chips">${Object.entries(PREF_OPTS).map(([k,t])=>chip("data-more",k,st.more.includes(k),t)).join("")}</div>
           <h3 class="mq">…y <b>menos</b></h3><div class="chips">${Object.entries(PREF_OPTS).map(([k,t])=>chip("data-less",k,st.less.includes(k),t)).join("")}</div>
@@ -625,10 +626,12 @@ function renderMenu(){
 
 /* ---------- Resumen del mes ---------- */
 function reviewHTML(rv,compact){
-  const mn=monthName(rv.m);
+  const mn=monthName(rv.m),past=rv.m<todayISO().slice(0,7);
   let h=`<h3>Resumen de ${esc(mn)}</h3>
-    <p>${rv.ok?`✅ Dentro del presupuesto: ${eur(rv.spent)} de ${eur(rv.budget)}.`:`⚠️ Te pasaste: ${eur(rv.spent)} de ${eur(rv.budget)} (${eur(rv.spent-rv.budget)} más).`}
+    <p>${rv.noBudget?`${past?"El mes salió":"El mes sale"} por unos <b>${eur(rv.spent)}</b>. No tienes presupuesto puesto.`:rv.ok?`✅ Dentro del presupuesto: ${eur(rv.spent)} de ${eur(rv.budget)}.`:`⚠️ ${past?"Te pasaste":"Vas por encima"}: ${eur(rv.spent)} de ${eur(rv.budget)} (${eur(rv.spent-rv.budget)} más).`}
     <span class="small muted">${rv.realComplete?"Con lo que apuntaste que pagaste.":rv.real?"Faltan tickets por apuntar: uso lo previsto.":"Con lo previsto (no apuntaste lo pagado)."}</span></p>`;
+  // Lo que se come y lo que queda en el armario no es lo mismo: el paquete de arroz se paga entero este mes y dura varios
+  if(rv.stock>5&&rv.eaten>0)h+=`<p class="small"><b>${eur(rv.eaten)}</b> es lo que se come este mes y unos <b>${eur(rv.stock)}</b> son paquetes enteros que te sobran para los siguientes (arroz, aceite, congelados…).</p>`;
   if(!rv.ok&&rv.reasons.length)h+=`<p class="small"><b>Por qué:</b></p><ul class="small">${rv.reasons.map(r=>`<li>${esc(r.txt)}</li>`).join("")}</ul>`;
   h+=`<p class="small">${rv.protDays?`💪 Proteína: llegaste ${rv.protOk} de ${rv.protDays} días. `:""}${rv.planned?`🏃 Entrenos: ${rv.done} de ${rv.planned}. `:""}${rv.out+rv.other+rv.notCooked?`🍽️ ${rv.out} comidas fuera, ${rv.other} cambiadas por otra cosa y ${rv.notCooked} sin cocinar.`:""}</p>`;
   if(!rv.ok){
@@ -1355,6 +1358,7 @@ function knowHTML(p){
   return `<div class="know">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">${DIETS[dietOf(p)][0]} ${esc(DIETS[dietOf(p)][1])}</h3><button class="btn ghost small" data-edit="dieta">Cambiar dieta</button></div>
     <h3>⚠️ Alergias e intolerancias</h3>${al.length?`<div class="chips">${al.map(a=>`<span class="pill carga">${esc(ALLERGENS[a])}</span>`).join("")}</div>`:`<p class="small muted">Ninguna indicada.</p>`}
+    ${algNote(p)}
     <h3>🚫 No ${puede} comer</h3>${ichips(by(-9))}
     <h3>👎 Ingredientes que no ${le} gustan</h3>${ichips(by(-1))}
     <h3>❤️ Ingredientes que ${le} gustan</h3>${ichips(by(1))}
@@ -1386,7 +1390,7 @@ function openPerson(pid){
       ${hist.length?`<table class="wtable">${hist.map(x=>`<tr><td>${DSHORT[dow(x.date)]} ${shortDate(x.date)} · ${x.meal}</td><td style="text-align:left;padding-left:8px">${esc(x.name)}${x.note?` <span class="small muted">${esc(x.note)}</span>`:""}</td><td>${x.v!=null?RV[x.v]:""}</td></tr>`).join("")}</table>`:`<p class="small muted">Aún no hay comidas pasadas.</p>`}</details>`;
     if(personTab==="cuando"){
       if(y)body=`<p class="small">Tú estás siempre en casa para el menú. Lo que cambia de cada día (comes fuera, no cocinas…) se marca en el Menú tocando «Cambiar este día».</p>${smallSummary(p)}<button class="btn ghost small" data-edit="familia">Cambiar desayunos, almuerzos y meriendas</button>`;
-      else body=presenceEditor(p)+`${smallSummary(p)}<button class="btn ghost small" data-edit="familia" style="margin-top:4px">Desayunos, almuerzos y meriendas</button>${kidCalendar(p)}${changesHTML(p)}`}
+      else body=(comedorKids().includes(p)?comedorCard(p):"")+presenceEditor(p)+`${smallSummary(p)}<button class="btn ghost small" data-edit="familia" style="margin-top:4px">Desayunos, almuerzos y meriendas</button>${kidCalendar(p)}${changesHTML(p)}`}
     if(personTab==="deporte"){
       const ad=p.kind==="adulto";
       body=`${ad?`<h3>Objetivos</h3><p class="small">${esc(p.goals.map(g=>GOALS[g][0]).join(", ")||"Sin indicar")}</p><button class="btn ghost small" data-edit="objetivos:${p.id}">Cambiar objetivos</button>`:""}
@@ -1398,7 +1402,7 @@ function openPerson(pid){
       <div class="segtab" role="tablist" style="margin-top:12px">${[["comida","Comida"],["cuando",y?"Comidas del día":"Cuándo está"],["deporte","Deporte y objetivos"]].map(([k,t])=>`<button role="tab" data-ptab="${k}" aria-selected="${personTab===k}">${t}</button>`).join("")}</div>
       <div class="pbody">${body}</div></div>`,true);
     dlg.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{personTab=b.dataset.ptab;draw()});
-    bindPersonStuff(dlg,draw);
+    bindPersonStuff(dlg,draw);bindComedorCards(dlg,draw);
     if(personTab==="cuando"&&!y){const sy=dlg.scrollTop;bindPresence(dlg,p,()=>{draw();dlg.scrollTop=sy})}
   };
   draw();
@@ -1417,7 +1421,7 @@ function presenceEditor(k){
   if(pr.type!=="manual")h+=`<div class="field"><label>Cuando está contigo, ¿qué comidas hace en casa?</label>
     <table class="mealgrid"><tr><th></th>${DSHORT.map(d=>`<th>${d}</th>`).join("")}</tr>
     ${["comida","cena"].map(m=>`<tr><td>${m==="comida"?"Comida":"Cena"}</td>${DSHORT.map((_,i)=>{const home=!(aw[m]||[]).includes(i);return `<td><button type="button" class="mg" data-paway="${m}|${i}" aria-pressed="${home}" aria-label="${m} ${DAYS[i]}: ${home?"en casa":"fuera"}">${home?"✓":""}</button></td>`}).join("")}</tr>`).join("")}</table>
-    <div class="chips" style="margin-top:8px">${chip("data-pawq","cole",(aw.comida||[]).join()==="0,1,2,3,4"&&!(aw.cena||[]).length,"Entre semana solo cena")}${chip("data-pawq","todo",!(aw.comida||[]).length&&!(aw.cena||[]).length,"Todas en casa")}</div>
+    <div class="chips" style="margin-top:8px">${chip("data-pawq","cole",(aw.comida||[]).join()==="0,1,2,3,4"&&!(aw.cena||[]).length,k.kind==="nino"?"Come en el cole entre semana":"Entre semana solo cena")}${chip("data-pawq","todo",!(aw.comida||[]).length&&!(aw.cena||[]).length,"Todas en casa")}</div>
     <label class="row small" style="margin-top:6px"><input type="checkbox" data-pf="awayhol" ${k.awayHolidays?"":"checked"} style="width:auto"> Los festivos come en casa</label></div>`;
   return h;
 }
@@ -1488,20 +1492,22 @@ function renderPerfil(){
       <div class="hint">Las estéticas cambian el fondo, las letras y las tarjetas. Con una estética puesta, manda su color. Toca tu inicial arriba para cambiar el avatar.</div></div>`);
   // 5. Avisos
   h+=acc("avisos","bell","Avisos en el móvil",S.notif&&S.notif.on?"Activados":"Desactivados",avisosCard().replace('<div class="card"><h2>Avisos en el móvil</h2>','<div>'));
-  // 6. Tus datos
-  h+=acc("datos","lock","Tus datos",`Copia de seguridad y privacidad · versión ${APP_VERSION}`,`<p class="small muted">Todo se guarda solo en este móvil. Descarga una copia de vez en cuando y antes de cambiar de móvil.</p>
-    ${needsTransfer()?`<div class="okbox"><b>¿Vas a instalar Táper?</b> Tus datos pasarán a la app con este código de traspaso (te lo pedirá al abrirla): <b style="letter-spacing:.15em">${esc(transferCode())}</b></div>`:""}
-    ${isStandalone()&&servidorOn()?`<button class="btn ghost small" id="trBring" style="margin-bottom:8px">Traer mis datos de Safari</button>`:""}
-    <div class="actions"><button class="btn" id="exp">Exportar copia</button><button class="btn ghost" id="imp">Importar copia</button></div><input type="file" id="impFile" accept="application/json,.json" hidden>
+  // 6. Casa compartida y tus datos
+  {const cc=casaCard();if(cc)h+=acc("compartir","users","Casa compartida",casaShared()?"Mismo menú y misma compra en varios móviles":"Invita a otro adulto de casa",cc.replace(/<div class="card"><h2>.*?<\/h2>/,"<div>"))}
+  h+=acc("datos","lock","Tus datos",`Copia de seguridad y privacidad · versión ${APP_VERSION}`,`<p class="small"><b>${S.casa?"Tus datos están en este móvil y en el servidor de Táper":"Tus datos están solo en este móvil"}.</b> ${S.casa?(S.recov?"Activaste la copia de recuperación"+(casaShared()?" y compartes la casa.":"."):"Es porque compartes la casa."):"Si borras los datos del navegador o pierdes el móvil, se pierden, salvo que tengas una copia."}</p>
+    ${recovCard()}${trBox()}
+    <button class="btn ghost small" id="trBring" style="margin-bottom:8px">Traer mis datos de otro móvil</button>
+    <div class="actions"><button class="btn ghost" id="exp">Exportar copia</button><button class="btn ghost" id="imp">Importar copia</button></div><input type="file" id="impFile" accept="application/json,.json" hidden>
     <details class="more"><summary>Empezar de cero</summary><p class="small muted">Guardo tus datos en este móvil, la app vuelve a la primera pantalla y, cuando quieras, los recuperas tal cual.</p>
       <div class="actions"><button class="btn small" id="fresh">Empezar de cero (guardando mis datos)</button>${snapshot()?`<button class="btn ghost small" id="restoreSnap">Recuperar mis datos del ${esc(new Date(snapshot().at).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</button>`:""}</div></details>
-    ${S.casa?`<p class="small" style="margin-top:12px">${ico("home")} Estás en una casa compartida: menú, familia y compra se comparten con quien invitaste.</p><button class="btn ghost small" id="casaLeave">Salir de la casa compartida</button>`:""}
     <h3 style="margin-top:14px">Privacidad</h3>
-    <p class="small">Tu familia, gustos, menús y compra se quedan en tu móvil: no hay cuenta ni contraseña. Solo sale lo necesario para lo que uses (avisos, precios de tu zona, tickets, compartir) a un servidor propio de Táper, y no se vende ni se comparte.</p>
+    <p class="small">Tu familia, gustos, menús y compra se quedan en tu móvil salvo que actives la copia de recuperación, compartas la casa o pases tus datos de Safari a la app. No hay cuenta ni contraseña. Solo sale lo necesario para lo que uses (avisos, precios de tu zona, tickets, compartir) a un servidor propio de Táper, y no se vende ni se comparte.</p>
     <details class="more"><summary>Ver el detalle</summary><ul class="small" style="margin:6px 0 6px 18px;padding:0">
       <li><b>Avisos:</b> el texto de tus próximos avisos, para mandártelos a su hora.</li>
       <li><b>Código postal:</b> para saber qué precios de supermercado te tocan.</li>
       <li><b>Tickets:</b> los productos y precios del ticket, sin tu nombre, para corregir precios. La foto no se guarda.</li>
+      <li><b>Copia de recuperación (si la activas):</b> familia, alergias, gustos, menús y compra. Se borra sola tras un año sin usarse.</li>
+      <li><b>De Safari a la app en iPhone (si das permiso):</b> una copia de todo durante 30 días, que se abre con tu código.</li>
       <li><b>Casa compartida o menú compartido:</b> una copia del menú, la familia y la compra mientras compartas, para que lo vea la otra persona.</li>
       <li><b>Invitaciones y coins:</b> un código anónimo (${esc(S.uid||"")}) con tus coins y a quién invitaste.</li>
       <li><b>Visitas:</b> un recuento anónimo, sin cookies, que puedes quitar aquí abajo.</li></ul></details>
@@ -1524,7 +1530,8 @@ function renderPerfil(){
       <div class="actions"><button class="btn wide" id="freshOk">Guardar y empezar de cero</button></div></div>`);
     dlg.querySelector("#freshOk").onclick=()=>{if(startFresh()){dlg.close();wiz={i:0,single:null};tab="wizard";render();scrollTo(0,0);toast("Tus datos están guardados. Empieza cuando quieras")}}});
   document.getElementById("restoreSnap")?.addEventListener("click",()=>{if(confirm("¿Recuperar tus datos guardados? Lo que tienes ahora se sustituye.")&&restoreSnapshot()){tab="perfil";render();toast("Datos recuperados")}});
-  document.getElementById("exp").onclick=exportBackup;document.getElementById("trBring")?.addEventListener("click",openTransferCode);
+  bindRecov(main,render);
+  document.getElementById("exp").onclick=exportBackup;document.getElementById("trBring")?.addEventListener("click",openRecover);
   const f=document.getElementById("impFile");document.getElementById("imp").onclick=()=>f.click();f.onchange=()=>{if(f.files[0])importBackup(f.files[0]);f.value=""};
   document.getElementById("newsAll").onclick=()=>openNews(true);
   q("[data-theme-set]").forEach(b=>b.onclick=()=>{S.home.theme=b.dataset.themeSet;save();applyTheme();render()});
@@ -1680,8 +1687,8 @@ function inboxItems(){
     // Activados, pero el último aviso no llegó (el servicio push lo rechazó) o no hay forma de hablar con el servidor
     else if(avisosOn()&&S.notif&&S.notif.on&&S.notifProblem&&S.notifProblem!=="permiso")out.push({ico:"⚠️",t:"Los avisos no te están llegando",s:S.notifProblem==="servidor"?"No consigo hablar con el servidor de avisos. Toca para reintentarlo":"El último aviso no se pudo entregar. Toca para reactivarlos",
       go:()=>{dlg.close();subscribeHere().then(()=>{S.notifProblem=null;save();render();toast("Avisos reactivados")}).catch(e=>toast("No se ha podido: "+e.message))}});
-    else if(!avisosOn()&&isIOS()&&!isStandalone())out.push({ico:"📲",t:"Instala Táper para recibir avisos",s:"En iPhone solo llegan con la app en la pantalla de inicio",go:()=>{dlg.close();let c="";try{c=transferCode();save()}catch(e){}
-      showDialog(`<div class="mod">${closeBtn}<h2>Instala Táper</h2><ol class="steps"><li>Toca <b>Compartir</b> (el cuadrado con la flecha ↑)</li><li>Toca <b>Añadir a pantalla de inicio</b></li><li>Abre Táper desde su icono nuevo</li><li>Para traer tus datos te pedirá tu código de traspaso${c?`: <b>${esc(c)}</b> (apúntalo)`:""}</li></ol></div>`)}});
+    else if(!avisosOn()&&isIOS()&&!isStandalone())out.push({ico:"📲",t:"Instala Táper para recibir avisos",s:"En iPhone solo llegan con la app en la pantalla de inicio",go:()=>{dlg.close();
+      showDialog(`<div class="mod">${closeBtn}<h2>Instala Táper</h2><ol class="steps"><li>Toca <b>Compartir</b> (el cuadrado con la flecha ↑)</li><li>Toca <b>Añadir a pantalla de inicio</b></li><li>Abre Táper desde su icono nuevo</li></ol>${trBox()}</div>`)}});
     else if(!avisosOn()&&!isIOS())out.push({ico:"🔕",t:"Este navegador no recibe avisos",s:"Abre Táper con Chrome e instálala para recibirlos",go:()=>{dlg.close();tab="perfil";render()}});
   }catch(e){}
   // Lo que falta saber de la familia (desayunos y meriendas de cada uno, comidas en casa): un solo aviso
@@ -1689,13 +1696,15 @@ function inboxItems(){
     const nm=ps=>{const n=ps.map(p=>isMe(p)?"ti":personName(p));return n.length>1?n.slice(0,-1).join(", ")+" y "+n.slice(-1):n[0]||""};
     if(sm.length||ml.length)out.push({ico:"🥐",t:sm.length?(sm.length===1&&isMe(sm[0])?"¿Desayunas, almuerzas y meriendas?":"¿Qué se desayuna y merienda en casa?"):`¿Qué comidas hace${ml.length>1?"n":""} ${nm(ml)} en casa?`,
       s:sm.length?`Lo de ${nm(sm)}: te propongo opciones sanas${ml.length?" (y qué comidas hace"+(ml.length>1?"n ":" ")+nm(ml)+" en casa)":""}`:"Comida y cena de cada día: así no cocino de más",go:()=>{dlg.close();openWizard("familia");scrollTo(0,0)}})}catch(e){}
-  try{if(S.onboarded&&!/^\d{5}$/.test(S.home.cp||""))out.push({ico:"📍",t:"Pon tu código postal",s:"Para tus precios, los supermercados que te reparten y tus festivos",go:()=>{dlg.close();openWizard("zona");scrollTo(0,0)}})}catch(e){}
+  try{const zona=()=>{dlg.close();openWizard("zona","hoy");scrollTo(0,0)};
+    if(S.onboarded&&!S.home.cpNo&&!/^\d{5}$/.test(S.home.cp||""))out.push({ico:"📍",t:"¿Pones tu código postal?",s:"Es opcional: ahora ves precios de referencia. Con él, los de tu zona, quién te reparte y tus festivos",go:zona,
+      btns:[["Ponerlo",zona],["Así está bien",()=>{S.home.cpNo=true;save();render();toast("Vale. Puedes ponerlo en Perfil › Tu casa y tu menú")}]]})}catch(e){}
   try{for(const x of ticketDue())if(!laterHidden("tk|"+x.k))out.push({ico:"📸",t:`Sube el ticket de ${x.title}`,s:"+3 coins · y afino los precios para todos",go:()=>{dlg.close();askTicket(x.m,x.key)},
     btns:[["Subirlo",()=>{dlg.close();askTicket(x.m,x.key)}],["⏰ Mañana",()=>remindTomorrow("tk|"+x.k,"📸 Sube el ticket","Una foto y ganas 3 coins")]]})}catch(e){}
   // Reparte y congela: desde el día de la compra hasta 3 días después, si quedan bolsas sin marcar
   try{for(const m of [today.slice(0,7),nextMonthOf(today.slice(0,7))]){const sh=shopping(m);
     for(const key of Object.keys(sh.bags||{})){const pend=bagsPending(sh,key),ws=sh.weeks[key==="mes"?mesWeek(sh.weeks):Number(key)];if(!pend.length||!ws)continue;
-      const day=deliveryDate(ws),tag="frz|"+m+"|"+key;if(day>today||addDays(day,3)<today||laterHidden(tag))continue;
+      const day=deliveryDate(ws),tag="frz|"+m+"|"+key;if(day>today||addDays(day,3)<today||laterHidden(tag)||(day===today&&!shopStarted(m,sh.lists[key])))continue;
       const t=`Reparte y congela: ${pend.length} ${pend.length===1?"bolsa":"bolsas"}`,s=`Una bolsa por plato con su día (${[...new Set(pend.map(b=>P[b.pid].name.toLowerCase()))].slice(0,3).join(", ")}…)`;
       out.push({ico:"🧊",t,s,go:()=>{dlg.close();month=m;tab="compra";listSel=key;render();scrollTo(0,0)},
         btns:[["✓ Ya está",()=>{S.bags=S.bags||{};for(const b of pend)S.bags[b.id]=todayISO();save();render();toast("Bolsas apuntadas como congeladas")}],["⏰ Mañana",()=>remindTomorrow(tag,"🧊 "+t,s)]]})}}}catch(e){}
@@ -1753,7 +1762,7 @@ function installCard(){
   if(installPrompt)how=`<button class="btn" id="doInstall">📲 Instalar Táper</button>`;
   else if(inApp)how=`<p class="small">Estás en un navegador integrado. Toca <b>⋮</b> y elige <b>«Abrir en Chrome»</b>; allí aparecerá el botón para instalarla.</p>`;
   else if(samsung)how=`<p class="small">Toca el menú <b>≡</b> › <b>Añadir página a</b> › <b>Pantalla de inicio</b>.</p>`;
-  else if(ios)how=`<p class="small">Toca <b>Compartir</b> (el cuadrado con la flecha) › <b>Añadir a pantalla de inicio</b>. Tus datos pasarán a la app${S.onboarded?` con tu código de traspaso: <b>${esc(transferCode())}</b> (apúntalo, te lo pedirá)`:""}.</p>`;
+  else if(ios)how=`<p class="small">Toca <b>Compartir</b> (el cuadrado con la flecha) › <b>Añadir a pantalla de inicio</b>.</p>${trBox()}`;
   else how=`<p class="small">En Chrome, toca <b>⋮</b> › <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b> › <b>Instalar</b>).</p>`;
   return `<div class="rate"><h3>📲 Instala Táper en tu móvil</h3><p class="small muted">Tendrás su icono en la pantalla de inicio, funcionará sin conexión y te llegarán los avisos.</p>${how}
     <button class="btn ghost small" id="hideInstall" style="margin-top:6px">Ahora no</button></div>`;

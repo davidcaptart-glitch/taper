@@ -348,6 +348,25 @@ function comedorDinnerNote(sl,r){
   return same.length?`<div class="small cmwarn">Ojo: también es ${esc(tiposTxt(same))}, como lo que comió en el cole</div>`:`<div class="small" style="color:var(--kid)">Sin ${esc(tiposTxt(av))}: es lo que comió en el cole</div>`;
 }
 // En Preparar el mes: si un niño come en el cole y aún no está su menú, se pide
+// El mes del que toca pedir el menú del cole: este, si le quedan días de cole; si no, el siguiente (en julio y agosto, ninguno)
+function comedorMes(k){
+  // En Navidad no hay cole (del 22 de diciembre al 7 de enero, aproximadamente): en esos días se pide ya el de enero
+  const navidad=d=>d.slice(5)>="12-22"||d.slice(5)<="01-07";
+  const cur=todayISO().slice(0,7),m=cSchoolDays(k,cur).filter(d=>d>=todayISO()&&!navidad(d)).length>=5?cur:nextMonthOf(cur);
+  return ["07","08"].includes(m.slice(5))?null:m;
+}
+const comedorKids=()=>others().filter(p=>p.kind==="nino"&&((p.away||{}).comida||[]).some(i=>i<5));
+function comedorCard(k,hide){
+  const m=comedorMes(k);if(!m)return "";const n=cDaysIn(k.id,m),nm=esc(personName(k));
+  return `<div class="card cmcard"><h3>🏫 Menú del cole de ${nm}</h3><p class="small muted" style="margin:4px 0 8px">${n?`${n} ${n===1?"día puesto":"días puestos"} de ${esc(mName(m))}: sus cenas no lo repiten.`:`Sube el de ${esc(mName(m))} (foto, PDF o a mano) y sus cenas no repetirán lo que comió.`}</p>
+    <div class="row" style="gap:8px"><button class="btn small ${n?"ghost":""}" data-cmgo="${esc(k.id)}">${n?"Ver o cambiar":"Subir el menú"}</button>${hide?`<button class="btn ghost small" data-cmno="${esc(k.id)}|${m}">Ahora no</button>`:""}</div></div>`;
+}
+// En Hoy: solo mientras falte el menú de ese mes y no se haya dicho «Ahora no»
+const comedorHoyCard=()=>comedorKids().filter(k=>{const m=comedorMes(k);return m&&!cDaysIn(k.id,m)&&!(S.comedorNo||{})[k.id+"|"+m]}).map(k=>comedorCard(k,true)).join("");
+function bindComedorCards(root,redraw){
+  root.querySelectorAll("[data-cmgo]").forEach(b=>b.onclick=()=>openComedor(b.dataset.cmgo,comedorMes(S.people.find(p=>p.id===b.dataset.cmgo)),root===dlg?redraw:null));
+  root.querySelectorAll("[data-cmno]").forEach(b=>b.onclick=()=>{S.comedorNo={...(S.comedorNo||{}),[b.dataset.cmno]:true};save();redraw();toast("Vale. Está en Perfil › Personas, en su ficha")});
+}
 function comedorPrepCard(m){
   return others().filter(p=>p.kind==="nino"&&((p.away||{}).comida||[]).some(i=>i<5)).map(k=>{const n=cDaysIn(k.id,m),nm=esc(personName(k));
     return n?`<div class="mscard msw cmprep"><span><b>🏫 Menú del comedor de ${nm}</b><small>${n} ${n===1?"día":"días"} de ${esc(mName(m))}: sus cenas no lo repiten</small></span><button class="btn ghost small" data-mpcm="${k.id}">Ver</button></div>`

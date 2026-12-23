@@ -78,7 +78,7 @@ function bindCookNow(root){
 /* ---------- Lo que hay que hacer hoy ---------- */
 // Lo que hay que pasar esta noche del congelador a la nevera para mañana (la misma cuenta que el menú)
 function thawTonight(){
-  const d=addDays(todayISO(),1),wk=S.plans[weekStartFor(d)],out=[];if(!wk)return out;
+  const d=addDays(todayISO(),1),wk=S.plans[weekStartFor(d)],out=[];if(!wk||!thawable(d))return out;
   for(const meal of ["comida","cena"]){const st=mealState(d,meal);if(st!=="cocinar"&&st!=="solotaper")continue;
     const sl=slotFor(d,meal),v=sl&&wk.slots[sl.id],r=v&&RX[v.recipe];if(!r||v.rep)continue;
     if(fromBatch(sl)){const k=keepPlan(r,sl);if(k.freeze)out.push({sid:sl.id,meal,what:"el táper de "+r.name.toLowerCase(),r})}
@@ -129,9 +129,9 @@ function renderHoy(){
   let h=`<section class="view hoy">`+viewHead(hoyLabel(),"Hoy *en casa*")+safetyCard()+(cta?cta.h:"");
   const tc=todayCard();
   h+=tc||`<div class="card"><h3>Hoy no hay nada que cocinar</h3><p class="small muted" style="margin:4px 0 0">Mira el mes para ver lo que viene.</p></div>`;
-  h+=tk.h+hoyBudget()+useUpCard()+installCard()+surveyCard()+`</section>`;
+  h+=tk.h+comedorHoyCard()+hoyBudget()+useUpCard()+installCard()+surveyCard()+`</section>`;
   main.innerHTML=h;
-  bindHoyCTA(main);bindCookNow(main);bindInstall();bindSurvey();
+  bindHoyCTA(main);bindCookNow(main);bindComedorCards(main,render);bindInstall();bindSurvey();
   document.getElementById("safetyOk")?.addEventListener("click",()=>{safetyNotes=[];render()});
   document.getElementById("homeOk")?.addEventListener("click",()=>{homeNotes=[];render()});
   document.getElementById("useUp")?.addEventListener("click",openUseUp);

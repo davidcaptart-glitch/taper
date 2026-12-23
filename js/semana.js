@@ -68,12 +68,13 @@ function openSemanaNormal(){
       <div class="mscard">${swRow("Solo, repetir la cena dos noches",`Cocinas una vez y otra noche calientas, sin que caiga el día que comes su táper y sin pasar de lo que aguanta en la nevera.${kidsN?` Con ${esc(kidsN)}, las cenas de la semana nunca se repiten.`:""}`,repOn,"data-snrep")}
         ${kids.map(k=>{const w=kidWeek(k),siempre=(k.presence||{}).type==="siempre";
           const sw=swRow(`${esc(personName(k))} está siempre`,siempre?"Come y cena en casa todos los días":"Toca sus días arriba: a qué comidas está cada día",siempre,`data-snsiempre="${k.id}"`);
-          if(siempre)return sw;if(!w.ok)return sw+ `<div class="msw"><span><b>${esc(personName(k))}: semanas alternas</b><small>${esc(turnText(k))}</small></span></div>`;
+          const cm=k.kind==="nino"?`<div class="msw"><button class="linkbtn" data-sncm="${k.id}">🏫 Menú del comedor de ${esc(personName(k))} · ${cDaysIn(k.id,todayISO().slice(0,7))||cDaysIn(k.id,nextMonthOf(todayISO().slice(0,7)))?"ver":"subir"} ›</button></div>`:"";
+          if(siempre)return sw+cm;if(!w.ok)return sw+cm+`<div class="msw"><span><b>${esc(personName(k))}: semanas alternas</b><small>${esc(turnText(k))}</small></span></div>`;
           let s=sw+swRow(`Fines de semana alternos con ${esc(personName(k))}`,w.alt?"":"Viernes (cena), sábado y domingo, uno sí y otro no",w.alt,`data-snalt="${k.id}"`);
           if(w.alt){const f=nextFri(),pr=k.presence||{},t=turnInfo({...pr,type:"findes"}),on=((daysBetween(t.anchor,f)%14)+14)%14===0;
             s+=`<div class="msw col"><small style="color:var(--muted)">¿Cuál le toca?</small><div class="chips">${[[f,on],[addDays(f,7),!on]].map(([d,o])=>chip("data-snnext",k.id+"|"+d,o,`${d===f?"Este":"El siguiente"}: ${shortDate(d)} – ${shortDate(addDays(d,2))}`)).join("")}</div></div>`}
           return s+`<div class="msw"><button class="linkbtn" data-snmore="${k.id}">${k.kind==="nino"?"Más opciones de custodia de":"Más opciones de"} ${esc(personName(k))} ›</button></div>`
-            +(k.kind==="nino"?`<div class="msw"><button class="linkbtn" data-sncm="${k.id}">🏫 Menú del comedor de ${esc(personName(k))} · ${cDaysIn(k.id,todayISO().slice(0,7))||cDaysIn(k.id,nextMonthOf(todayISO().slice(0,7)))?"ver":"subir"} ›</button></div>`:"")}).join("")}</div>
+            +cm}).join("")}</div>
       <div class="mscard" style="padding:12px 14px"><b>¿Cómo compras?</b><div class="chips" style="margin-top:8px">${chip("data-snbuy","mes",(H.buyMode||"mes")==="mes","Pedido al mes + fresco cada semana")}${chip("data-snbuy","semana",H.buyMode==="semana","Todo cada semana")}</div></div>
       <button class="mscard msw" id="snBudget" style="width:100%;border:0;text-align:left;padding:12px 14px;color:inherit"><span><b>Presupuesto al mes</b><small>Tocar para cambiarlo</small></span><b>${budgetSet()?eur(Number(H.budget.month)||Number(H.budget.week)*4.33||0):"Sin presupuesto"}</b></button>
       <p class="small muted" style="margin:12px 2px 0">Lo de cada persona (alergias, gustos, hora y tipo de entreno), los aparatos y los avisos, en tu perfil.</p>

@@ -2,7 +2,7 @@
 "use strict";
 
 // Versión de la app: súbela (y el ?v= de index.html y VERSION de sw.js) en cada mejora, y añade sus novedades a data/novedades.json
-const APP_VERSION = 123;
+const APP_VERSION=125;
 
 /* ---------- Utilidades ---------- */
 const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];   // índice 0 = lunes
@@ -178,15 +178,16 @@ const personName=p=>p.name||(p.kind==="adulto"?"Tú":"Hijo/a");
    La copia se queda en este móvil y se puede recuperar tantas veces como se quiera. */
 const SNAP_KEY="taper-guardado";
 function snapshot(){try{return JSON.parse(localStorage.getItem(SNAP_KEY)||"null")}catch(e){return null}}
+// Guarda en este móvil una copia de todo (la usan «Empezar de cero», entrar en una casa y recuperar con código)
+function saveSnapshot(){try{localStorage.setItem(SNAP_KEY,JSON.stringify({at:new Date().toISOString(),nombre:me().name||"",estado:S}));return true}catch(e){return false}}
 function startFresh(){
-  try{localStorage.setItem(SNAP_KEY,JSON.stringify({at:new Date().toISOString(),nombre:me().name||"",estado:S}))}
-  catch(e){toast("No he podido guardar la copia: no empiezo de cero");return false}
+  if(!saveSnapshot()){toast("No he podido guardar la copia: no empiezo de cero");return false}
   const keep={uid:S.uid,notif:S.notif,installSent:S.installSent,activeWeek:S.activeWeek,visited:S.visited,ref:S.ref,trCode:S.trCode,seenVersion:S.seenVersion};
   S=mergeState({v:2,...keep});S.testFresh=true;save();return true;
 }
 function restoreSnapshot(){
   const s=snapshot();if(!s||!s.estado){toast("No hay ninguna copia guardada");return false}
-  S=mergeState(s.estado);save();return true;
+  setBase(null);S=mergeState(s.estado);save();return true;
 }
 
 /* ---------- Copia de seguridad ---------- */
@@ -204,9 +205,9 @@ function importBackup(file){
     if(!o||o.app!=="taper"||!o.estado){toast("El archivo no es una copia de Táper");return}
     const when=o.exportado?new Date(o.exportado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}):"fecha desconocida";
     if(!confirm("¿Sustituir todos tus datos por la copia del "+when+"? Lo que tienes ahora se perderá."))return;
-    S=o.version===2||o.estado.v===2?mergeState(o.estado):migrateV1(o.estado);save();
+    setBase(null);S=o.version===2||o.estado.v===2?mergeState(o.estado):migrateV1(o.estado);save();
     if(o.precios&&!PR){PR=o.precios;try{localStorage.setItem("taper-precios",JSON.stringify(PR))}catch(e){}}
-    render();toast("Copia restaurada");
+    if(dlg.open)dlg.close();if(S.onboarded&&tab==="wizard"){wiz={i:0,single:null};tab="hoy"}render();toast("Copia restaurada");
   };
   rd.readAsText(file);
 }
