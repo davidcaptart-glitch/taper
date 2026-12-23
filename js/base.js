@@ -2,7 +2,7 @@
 "use strict";
 
 // Versión de la app: súbela (y el ?v= de index.html y VERSION de sw.js) en cada mejora, y añade sus novedades a data/novedades.json
-const APP_VERSION=128;
+const APP_VERSION=129;
 
 /* ---------- Utilidades ---------- */
 const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];   // índice 0 = lunes
@@ -170,7 +170,7 @@ function load(){
   return defaultState();
 }
 function save(){
-  S.updatedAt=Date.now();
+  {const n=Date.now(),u=S.updatedAt||0;S.updatedAt=n<=u&&u-n<1000?u+1:n}   // nunca el mismo dos veces: las cuentas guardadas en memoria dependen de él
   try{localStorage.setItem("taper-v2",JSON.stringify(S))}catch(e){toast("No se ha podido guardar en el móvil")}
 }
 const me=()=>(S.meId&&S.people.find(p=>p.id===S.meId))||S.people.find(p=>p.kind==="adulto");

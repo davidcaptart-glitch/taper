@@ -125,13 +125,14 @@ function hoyBudget(){
     <p class="small">${real?`<b>Llevas ${eur(real)} de ${eur(b)}</b>`:`<b>Previsto: ${eur(prev)} de ${eur(b)}</b>`} <span class="muted">· ${over?`te pasas ${eur(cur-b)}`:`te quedan ${eur(b-cur)} para ${left} ${left===1?"día":"días"}`}${real?` · previsto ${eur(prev)}`:""}</span></p></button>`;
 }
 function renderHoy(){
+  if(pausaMuda())return renderHoyPausa();
   const cta=hoyCTA(),tk=hoyTasks(cta&&cta.id);
-  let h=`<section class="view hoy">`+viewHead(hoyLabel(),"Hoy *en casa*")+safetyCard()+ordenCard()+(cta?cta.h:"");
+  let h=`<section class="view hoy">`+viewHead(hoyLabel(),"Hoy *en casa*",pausaViva()?"":`<button class="btn ghost small" data-pausa="nueva">⏸ Pausar</button>`)+pausaCard()+safetyCard()+ordenCard()+(cta?cta.h:"");
   const tc=todayCard();
   h+=tc||`<div class="card"><h3>Hoy no hay nada que cocinar</h3><p class="small muted" style="margin:4px 0 0">Mira el mes para ver lo que viene.</p></div>`;
   h+=tk.h+comedorHoyCard()+hoyBudget()+useUpCard()+installCard()+surveyCard()+`</section>`;
   main.innerHTML=h;
-  bindOrdenCard();bindHoyCTA(main);bindCookNow(main);bindComedorCards(main,render);bindInstall();bindSurvey();
+  bindPausa(main);bindOrdenCard();bindHoyCTA(main);bindCookNow(main);bindComedorCards(main,render);bindInstall();bindSurvey();
   document.getElementById("safetyOk")?.addEventListener("click",()=>{safetyNotes=[];render()});
   document.getElementById("homeOk")?.addEventListener("click",()=>{homeNotes=[];render()});
   document.getElementById("useUp")?.addEventListener("click",openUseUp);

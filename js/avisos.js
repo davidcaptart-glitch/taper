@@ -43,9 +43,9 @@ const plural=(uno,varios)=>((S.people||[]).length>1?varios:uno);
 // Semana ya planificada: confirmada, o la que se generó al darse de alta (no tiene sentido pedir planificarla al momento)
 const weekDone=s=>!!(S.plans[s]&&(S.plans[s].confirmed||(S.obWeeks||[]).includes(s)));
 // Cuánto vale cada aviso (min) antes de quedarse viejo: pasado eso el móvil ya no lo enseña
-const AV_VALE={eat:60,pack:45,cook:60,sess:240,day:240,thaw:720,thawt:720,rate:180,sport:720,shop:720,tk:720,plan:720,mprep:1440,frz:720,freezer:1440,fin:1440};
+const AV_VALE={eat:60,pack:45,cook:60,sess:240,day:240,thaw:720,thawt:720,rate:180,sport:720,shop:720,tk:720,plan:720,mprep:1440,frz:720,freezer:1440,fin:1440,pausa:720};
 // Prioridad para quedarse con 5 al día (menos = más importante)
-const AV_PRIO={fin:0,thaw:1,thawt:1,cook:2,sess:2,shop:3,plan:4,mprep:4,tk:5,frz:5,sport:6,eat:7,pack:7,day:8,rate:9,freezer:9};
+const AV_PRIO={fin:0,pausa:0,thaw:1,thawt:1,cook:2,sess:2,shop:3,plan:4,mprep:4,tk:5,frz:5,sport:6,eat:7,pack:7,day:8,rate:9,freezer:9};
 // Lo que tiene que ser a su hora (comer, cocinar, entreno) no se mueve: si cae en horas de silencio, no se avisa
 const AV_FIJO=new Set(["eat","pack","cook","sess","sport"]);
 const AV_SILENCIO=[22*60,8*60],AV_MAX_DIA=5;
@@ -163,6 +163,7 @@ function buildSchedule(){
   }
   // El servidor solo tiene 8 días de avisos: si no abres Táper en una semana, te lo dice antes de que se acaben
   if(out.length)push(at(addDays(today,7),"12:00"),"📲 Abre Táper","Abre Táper para seguir recibiendo avisos","fin|"+today);
+  avisosPausa(out,push,at);
   return tidySchedule(out,now);
 }
 
@@ -448,7 +449,7 @@ function trackOnBoot(){
    Primero, que la app sirva para comer y comprar; los coins y su tienda no se enseñan hasta que hay una compra hecha
    (marcada como hecha, con ticket, apuntada o con la lista entera tachada). Solo compran cosas estéticas. */
 function firstBuyDone(){
-  if(Object.keys(S.shopDone||{}).length||(S.tickets||[]).length||(S.owned||[]).length||Object.values(S.spent||{}).some(v=>Number(v)>0))return true;
+  if(Object.keys(S.shopDone||{}).length||(S.tickets||[]).length||(S.owned||[]).length||Object.values(S.bought||{}).some(b=>b&&b.done)||Object.values(S.spent||{}).some(v=>Number(v)>0))return true;
   const ms=new Set(Object.keys(S.checks||{}).filter(k=>S.checks[k]).map(k=>k.slice(0,7)));
   try{for(const m of ms)for(const l of Object.values(shopping(m).lists))if(l.items.length&&shopIsDone(m,l))return true}catch(e){console.error(e)}
   return false;

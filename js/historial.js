@@ -25,7 +25,7 @@ function lineKind(l){
   return "Otros (no comida)";
 }
 const superNm=t=>t.super&&t.super!=="otro"?superById(t.super).nombre.split(" /")[0]:(t.store||"").split(" · ")[0]||"Otro súper";
-const listNm=t=>t.list==="suelta"?"Compra suelta":t.list==="mes"?"Compra del mes":"Compra de la semana";
+const listNm=t=>(t.list0||t.list)==="suelta"?"Compra suelta":(t.list0||t.list)==="mes"?"Compra del mes":"Compra de la semana";
 
 /* ---------- Informe de un mes ---------- */
 function monthSpend(m){

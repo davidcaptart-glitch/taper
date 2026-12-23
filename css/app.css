@@ -1146,8 +1146,12 @@ details.aisle{margin-top:10px}
 .hcta{border-radius:24px;padding:18px;margin:0 0 14px;color:#fff;display:grid;gap:10px;
   background:radial-gradient(120% 140% at 100% 0%,#ff7a6f,var(--accent) 45%,#7d1712);box-shadow:0 18px 36px -20px color-mix(in srgb,var(--accent) 80%,transparent)}
 .hcta h2{font-size:1.45rem;letter-spacing:-.03em;margin:0}.hcta h2 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.hcta#pausaCard h2 em{word-spacing:.16em;letter-spacing:-.01em}
 .hcta p{margin:0;font-size:.88rem;opacity:.92}
 .hcta .btn{background:#fff;color:var(--fill);box-shadow:none}
+.hcta .btn.hc2{background:rgba(255,255,255,.16);color:#fff}
+.mod .msec+.chips,.mod .msec+p{margin-top:8px}
+.pausaln{display:flex;align-items:center;justify-content:space-between;gap:12px}.pausaln .btn{flex:none}
 .anim .hcta{animation:enter .45s var(--ease) both}
 .tcbtns .btn:first-child{color:#14171C}
 .tcbtns .btn.tcdone{background:#DDF1E3;color:#1f6b3a}

@@ -1091,6 +1091,16 @@
         "Las fotos no se borran al actualizar la app y, si alguna no carga, se ve un dibujo en su sitio.",
         "Al elegir supermercados se ve claro cuáles tienes marcados."
       ]
+    },
+    {
+      "version": 129,
+      "fecha": "2026-12-23",
+      "titulo": "Pausa Táper cuando quieras",
+      "cambios": [
+        "En Hoy y en Perfil hay un botón de pausa: una semana, un mes, los días que quieras o hasta que vuelvas.",
+        "En pausa no hay menú, ni compra, ni avisos. Antes de irte te dice qué se puede estropear.",
+        "Al volver repasas qué queda en casa: lo que ya no está vuelve a la lista de la compra y se rehace el menú."
+      ]
     }
   ]
 }

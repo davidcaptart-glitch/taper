@@ -2,8 +2,12 @@
 "use strict";
 
 // Día de la compra de una semana; la semana en que empiezas, como pronto el día que empiezas
-function deliveryDate(start){let r=start;for(const d of weekDates(start))if(dow(d)===S.home.shop.delivery){r=d;break}
+function compraNormal(start){let r=start;for(const d of weekDates(start))if(dow(d)===S.home.shop.delivery){r=d;break}
   const st=S.home.start;return st&&r<st&&st<=addDays(start,6)?st:r}
+// Si esa semana vuelves de una pausa, la compra es el día que vuelves (js/pausa.js)
+function deliveryDate(start){const r=compraNormal(start);return pausas().length?vueltaEn(start,r)||r:r}
+// ¿Lo fresco de ese día sale de la compra de la semana anterior? (se cocina antes de que llegue la de esta)
+const deAntes=(start,d)=>{const r=compraNormal(start);if(!(d<r))return false;const v=pausas().length?vueltaEn(start,r):null;return !(v&&d>=v)};
 // Formas de comprar y sus tarifas (las pone el supermercado, no el usuario)
 const SHOP_MODES={online:"Online",domicilio:"Tienda y envío",tienda:"En tienda"};
 const SHOP_ICO={online:"shopping-cart",domicilio:"truck",tienda:"building-store"};
@@ -26,8 +30,9 @@ const weekBudget=m=>Math.round(monthBudgetFull(m)/Math.max(1,weeksInMonth(m).len
 if(Number(S.home.budget.month)>0&&Number(S.home.budget.week)>0){const b=S.home.budget;b.week=null;try{localStorage.setItem("taper-v2",JSON.stringify(S))}catch(e){}}
 // Semanas del mes que cuentan (las de antes de empezar el plan no)
 // La compra del mes va con la primera semana del plan (no con semanas de antes de empezar)
-const mesWeek=weeks=>Math.max(0,weeks.findIndex(s=>!S.home.start||addDays(s,6)>=S.home.start));
-const activeWeeks=m=>weeksInMonth(m).filter(s=>!S.home.start||addDays(s,6)>=S.home.start);
+const mesWeek=weeks=>{const c=weeks.length&&pausas().length?corteDe(monthOfWeek(weeks[0])+"|mes"):null,i=c?weeks.findIndex(s=>c.d>=s&&c.d<=addDays(s,6)):-1;if(i>=0)return i;   // al volver de una pausa, la semana en que vuelves
+  return Math.max(0,weeks.findIndex(s=>(!S.home.start||addDays(s,6)>=S.home.start)&&!semanaParada(s)))};
+const activeWeeks=m=>weeksInMonth(m).filter(s=>(!S.home.start||addDays(s,6)>=S.home.start)&&!semanaParada(s));
 const monthBudget=m=>{const b=monthBudgetFull(m),all=weeksInMonth(m).length,n=activeWeeks(m).length;return n<all?Math.round(weekBudget(m)*n*100)/100:b};
 
 // Recorre los platos del mes: qué ingredientes hacen falta, en qué lista y cuándo
@@ -35,7 +40,6 @@ function monthUses(m,exceptId){
   const weeks=weeksInMonth(m), out=[];
   weeks.forEach((start,wi)=>{
     const wk=S.plans[start];if(!wk)return;
-    const deliv=deliveryDate(start);
     for(const sl of buildSlots(start)){
       if(sl.id===exceptId)continue;
       const v=wk.slots[sl.id], r=v&&RX[v.recipe];
@@ -45,16 +49,16 @@ function monthUses(m,exceptId){
       if(v.sobra)continue;
       const cook=cookDayFor(v.rep?v.rep.slice(0,10):sl.date);   // si repite el plato de otro día, se compra para aquel día
       // Lo fresco para lo que se cocina antes de que llegue el pedido sale del pedido de la semana anterior
-      const freshWi=wi>0&&cook<deliv?wi-1:wi;
+      const freshWi=wi>0&&deAntes(start,cook)?wi-1:wi;
       for(const [pid,q] of slotIng(r,sl))out.push({pid,q,wi,freshWi,date:cook,slot:sl,r});
     }
     // Desayunos, almuerzos y meriendas
     for(const [d,dd] of Object.entries(wk.small||{})){if(d<start||d>addDays(start,6))continue;
       for(const [m,v] of Object.entries(dd)){const r=RX[v.recipe];if(!r)continue;
-        const fw=wi>0&&d<deliv?wi-1:wi, n=smallPortions(d,m);
+        const fw=wi>0&&deAntes(start,d)?wi-1:wi, n=smallPortions(d,m);
         for(const [pid,q] of r.ing)out.push({pid,q:q*n,wi,freshWi:fw,date:d,slot:{date:d,meal:m},r})}}
     // Postre: una pieza de fruta o un yogur por persona (js/postre.js)
-    if(typeof postreUses==="function")out.push(...postreUses(start,wi,deliv));
+    if(typeof postreUses==="function")out.push(...postreUses(start,wi));
   });
   return out;
 }
@@ -63,12 +67,14 @@ function shopping(m,raw){
   const weeks=weeksInMonth(m), uses=monthUses(m), today=todayISO(), fu={};
   const lists={mes:{}};weeks.forEach((_,i)=>lists[i]={});
   const first={}, freezeGuide={}, bags={}, extras=weeks.map(()=>0);
-  const assign=S.assign[m]||{};
+  const assign=S.assign[m]||{},cortes={},corte=k=>k in cortes?cortes[k]:cortes[k]=pausas().length?corteDe(m+"|"+k):null;
   for(const u of uses){
     if(u.extra!=null){extras[u.wi]+=u.extra;continue}
     const keep=P[u.pid].keep;
     let key=keep==="fresco"?String(u.freshWi):"mes";
-    if(key==="mes"){if(!first[u.pid]||u.date<first[u.pid])first[u.pid]=u.date;if(assign[u.pid]!=null)key=String(assign[u.pid])}
+    if(key==="mes"&&assign[u.pid]!=null)key=String(assign[u.pid]);
+    const ct=corte(key);if(ct&&u.date<ct.d)continue;   // compra que se vuelve a hacer tras una pausa: solo lo de después
+    if(keep!=="fresco"&&(!first[u.pid]||u.date<first[u.pid]))first[u.pid]=u.date;
     lists[key][u.pid]=(lists[key][u.pid]||0)+u.q;
     if(u.date>=today){const f=fu[key]=fu[key]||{};if(!f[u.pid]||u.date<f[u.pid])f[u.pid]=u.date}   // primer plato que lo usa desde hoy
     if(keep==="congelar"){(freezeGuide[u.pid]=freezeGuide[u.pid]||[]).push({q:u.q,label:DSHORT[dow(u.slot.date)]+" "+shortDate(u.slot.date),name:u.r.name});
@@ -77,10 +83,10 @@ function shopping(m,raw){
       if(b[id])b[id].q+=u.q;else b[id]={id,pid:u.pid,q:u.q,date:u.slot.date,rid:u.r.id}}
   }
   // Lo que compras siempre aunque no esté en el menú (lo dijiste al subir un ticket): cada mes o cada semana, desde el mes siguiente
-  const recur=weeks.map(()=>0),recurOff=[],act=weeks.map((s,i)=>i).filter(i=>(!S.home.start||addDays(weeks[i],6)>=S.home.start)&&S.plans[weeks[i]]);
+  const recur=weeks.map(()=>0),recurOff=[],act=weeks.map((s,i)=>i).filter(i=>(!S.home.start||addDays(weeks[i],6)>=S.home.start)&&S.plans[weeks[i]]&&!semanaParada(weeks[i]));
   for(const r of recurringFor(m)){
-    const idx=r.freq==="semana"?act:[mesWeek(weeks)];
-    if(r.pid&&P[r.pid])for(const i of idx){const key=r.freq==="semana"?String(i):"mes";lists[key][r.pid]=(lists[key][r.pid]||0)+r.q}
+    const idx=r.freq==="semana"?act:act.length?[mesWeek(weeks)]:[];
+    if(r.pid&&P[r.pid])for(const i of idx){const key=r.freq==="semana"?String(i):"mes";if((corte(key)||{}).antes)continue;lists[key][r.pid]=(lists[key][r.pid]||0)+r.q}
     else{for(const i of idx)recur[i]+=r.amount;recurOff.push(r)}}
   // Lo que te faltaba en la despensa y añadiste a una lista
   // (ya es lo que falta descontando lo que hay en casa: no se vuelve a restar)
@@ -110,9 +116,12 @@ function shopping(m,raw){
   }
   const listsTotal=Object.values(out.lists).reduce((t,l)=>t+l.cost+l.fee,0);
   out.extrasTotal=extras.reduce((a,b)=>a+b,0);out.recurTotal=recur.reduce((a,b)=>a+b,0);
-  out.total=listsTotal+out.extrasTotal+out.recurTotal+(Number(S.home.budget.basics)||0);
+  // Lo ya comprado de las listas que se vuelven a hacer tras una pausa
+  const antes=i=>{const x=corte(String(i));return x?x.antes:0},antesMes=(corte("mes")||{}).antes||0;out.antesTotal=antesMes+weeks.reduce((t,_,i)=>t+antes(i),0);
+  const basics=weeks.length&&weeks.every(semanaParada)?0:Number(S.home.budget.basics)||0;
+  out.total=listsTotal+out.extrasTotal+out.recurTotal+out.antesTotal+basics;
   // Gasto previsto por semana (la compra del mes se cuenta en la primera)
-  out.perWeek=weeks.map((s,i)=>{const l=out.lists[i];return (l?l.cost+l.fee:0)+extras[i]+recur[i]+(i===mesWeek(weeks)?out.lists.mes.cost+out.lists.mes.fee+(Number(S.home.budget.basics)||0):0)});
+  const mw=mesWeek(weeks);out.perWeek=weeks.map((s,i)=>{const l=out.lists[i];return (l?l.cost+l.fee:0)+extras[i]+recur[i]+antes(i)+(i===mw?out.lists.mes.cost+out.lists.mes.fee+antesMes+basics:0)});
   return out;
 }
 const checkKey=(m,key,pid)=>m+"|"+key+"|"+pid;
@@ -127,7 +136,7 @@ let netBusy=false;
 function netStock(m,weeks,lists,fu,xb){
   const res={have:{},gone:{}},D=S.despensa||{};if(netBusy||typeof despensaState!=="function")return res;
   // Sin nada apuntado (cuenta nueva) no hay despensa que mirar
-  if(!Object.keys(S.checks||{}).length&&!Object.keys(S.shopDone||{}).length&&!(S.tickets||[]).length&&!(S.freezer||[]).length&&!(S.bolsas||[]).length&&!(D.adj||[]).length&&!Object.keys(D.set||{}).length)return res;
+  if(!Object.keys(S.checks||{}).length&&!Object.keys(S.shopDone||{}).length&&!(S.tickets||[]).length&&!(S.freezer||[]).length&&!(S.bolsas||[]).length&&!(D.adj||[]).length&&!Object.keys(D.set||{}).length&&!Object.keys(S.bought||{}).length)return res;
   const open=Object.keys(lists).filter(k=>listCurrent(m,k,weeks)&&Object.keys(lists[k]).length);if(!open.length)return res;
   netBusy=true;
   try{const st=despensaState().stock;if(!Object.keys(st).length)return res;
@@ -156,7 +165,7 @@ function shopIsDone(m,l){
   return l.items.length>0&&l.items.every(it=>S.checks[checkKey(m,l.key,it.pid)]);
 }
 function shopReminders(){
-  const out=[],today=todayISO();
+  const out=[],today=todayISO();if(pausaMuda())return out;
   for(const m of [today.slice(0,7),nextMonthOf(today.slice(0,7))]){
     let sh;try{sh=shopping(m)}catch(e){continue}
     for(const l of Object.values(sh.lists)){

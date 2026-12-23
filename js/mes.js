@@ -17,13 +17,13 @@ function mesDay(d){
   const taper=com==="taper",sinTaper=taper&&S.home.cookMode!=="lote"&&((pst!=="cocinar"&&pst!=="solotaper")||!!(S.home.start&&prev<S.home.start));
   const wk=S.plans[weekStartFor(d)],cv=wk&&wk.slots[d+"|cena"],rep=cv&&cv.rep&&RX[cv.recipe]&&cen==="cocinar"?cv.rep.slice(0,10):null;
   const sess=sessionsOn(d).concat(ks.flatMap(k=>kidSessions(k,d).map(s=>({...s,who:k.id}))));
-  return {d,o,ks,km,com,cen,taper,sinTaper,rep,sess,hol:isHoliday(d),vac:!!o.away,fuera:com==="fuera"&&cen==="fuera"};
+  return {d,o,ks,km,com,cen,taper,sinTaper,rep,sess,hol:isHoliday(d),vac:!!o.away||enPausa(d),pausa:enPausa(d),fuera:com==="fuera"&&cen==="fuera"};
 }
 // A qué comidas está un niño ese día según su semana normal (sin los cambios del día)
 function kidRuleMeals(k,d){const c=presentByRule(k,d,"comida"),n=presentByRule(k,d,"cena");return c&&n?"ambas":c?"comida":n?"cena":"no"}
 function mesTags(x){
   return x.ks.filter(k=>!alwaysHome(k)||x.km[k.id]!=="ambas").map(k=>`<i class="mtg k">${esc(personName(k))}${x.km[k.id]==="cena"?" 🌙":x.km[k.id]==="comida"?" ☀":""}</i>`).join("")+(x.sess.length?`<i class="mtg e">Entreno</i>`:"")
-    +(x.vac?`<i class="mtg v">Vacaciones</i>`:x.fuera?`<i class="mtg f">Fuera</i>`:x.cen==="fuera"?`<i class="mtg f">Cena fuera</i>`:"")
+    +(x.pausa?`<i class="mtg v">Pausa</i>`:x.vac?`<i class="mtg v">Vacaciones</i>`:x.fuera?`<i class="mtg f">Fuera</i>`:x.cen==="fuera"?`<i class="mtg f">Cena fuera</i>`:"")
     +(x.vac?"":x.sinTaper?`<i class="mtg f">Sin táper</i>`:x.taper?`<i class="mtg t">Táper</i>`:"")
     +(x.rep?`<i class="mtg t">Repite</i>`:"")+(x.hol?`<i class="mtg v">Festivo</i>`:"");
 }
@@ -63,7 +63,7 @@ function mesWeekCard(){
 function renderMes(){
   const m=month,cur=todayISO().slice(0,7),mp=(S.monthPrep||{})[m]||{},prepared=!!mp.done;
   let h=`<section class="view mes">`+viewHead(monthName(m),"Tu *mes*");
-  if(m>=cur&&!prepared)h+=`<div class="mcta"><h2>${esc(mesCap(m))} aún no está preparado</h2><p>Ya lo tengo relleno con tu semana normal. Solo falta que mires las excepciones, el menú y el pedido grande.</p><button class="btn wide" data-mprep="${m}">Preparar ${esc(mesCap(m).toLowerCase())}</button></div>`;
+  if(m>=cur&&!prepared&&!pausaMuda())h+=`<div class="mcta"><h2>${esc(mesCap(m))} aún no está preparado</h2><p>Ya lo tengo relleno con tu semana normal. Solo falta que mires las excepciones, el menú y el pedido grande.</p><button class="btn wide" data-mprep="${m}">Preparar ${esc(mesCap(m).toLowerCase())}</button></div>`;
   else if(m===cur)h+=mesWeekCard();
   h+=mesStats(m)+mesCal(m,"data-mday");
   h+=`<p class="small muted" style="margin:8px 2px 0">Toca un día para ver qué se come y cambiar lo que sea distinto: vacaciones, un finde extra, una cena fuera.</p>
@@ -83,6 +83,7 @@ function renderMes(){
    Quién está, comida y cena, vacaciones y entreno; y qué se come, con «Ver receta» y «Cambiar». back: volver a otra pantalla */
 const swRow=(label,sub,on,attr)=>`<div class="msw"><span><b>${label}</b>${sub?`<small>${sub}</small>`:""}</span><button class="mtog" role="switch" aria-checked="${!!on}" ${attr} aria-label="${esc(label.replace(/<[^>]+>/g,""))}"></button></div>`;
 function openMesDay(d,back){
+  if(enPausa(d)&&d>=todayISO())return openPausa();
   const st=weekStartFor(d),redo=()=>{save();ensureWeek(st);if(S.plans[addDays(st,7)])ensureWeek(addDays(st,7));save();render()};
   const reopen=()=>dlg.addEventListener("close",()=>setTimeout(()=>openMesDay(d,back),0),{once:true});
   const draw=()=>{

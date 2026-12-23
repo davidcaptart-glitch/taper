@@ -88,6 +88,7 @@ const kidsAt=(d,meal)=>peopleAt(d,meal).filter(p=>p.kind==="nino");
 const adultsAt=(d,meal)=>peopleAt(d,meal).filter(p=>p.kind==="adulto");
 const others=()=>S.people.filter(p=>p.id!=="yo");
 function mealState(d,meal){
+  if(comidaParada(d,meal))return "fuera";   // Táper en pausa (js/pausa.js)
   const o=S.days[d]||{};
   if(o[meal])return o[meal];
   let st=S.home.weekTpl[dow(d)][meal];
@@ -194,7 +195,7 @@ function buildSlots(start){
       const st=mealState(d,meal);
       // Lo ya pasado no cambia: si después cambia la semana tipo, ese día se cocinó igual (salvo que se dijera a mano que no)
       if(st!=="cocinar"&&st!=="solotaper"){const v=d<today&&wk&&wk.slots[d+"|"+meal];
-        if(v&&v.p!=null&&RX[v.recipe]&&!(S.days[d]||{})[meal])slots.push({id:d+"|"+meal,date:d,meal,eaters:[],kids:[],tupper:[],fixed:null,need:{carbs:false,prot:false,noHeavy:false,why:[]},guests:0,portions:v.p,past:true});
+        if(v&&v.p!=null&&RX[v.recipe]&&!(S.days[d]||{})[meal]&&!comidaParada(d,meal))slots.push({id:d+"|"+meal,date:d,meal,eaters:[],kids:[],tupper:[],fixed:null,need:{carbs:false,prot:false,noHeavy:false,why:[]},guests:0,portions:v.p,past:true});
         continue}
       const ks=st==="solotaper"?[]:kidsAt(d,meal);
       const as=st==="solotaper"?[]:adultsAt(d,meal);
@@ -248,7 +249,7 @@ function boughtUntil(){
 const slotBought=id=>id.slice(0,10)>=todayISO()&&id.slice(0,10)<=boughtUntil();
 // Los días de antes de la primera compra del plan: lo fresco de esos días no lo trae ninguna lista (se come lo que haya en casa)
 let fsMemo={k:null,v:null};
-const firstShopDay=()=>{const k=S.home.start+"|"+((S.home.shop||{}).delivery);if(fsMemo.k!==k)fsMemo={k,v:S.home.start?deliveryDate(weekStartFor(S.home.start)):null};return fsMemo.v};
+const firstShopDay=()=>{const k=S.home.start+"|"+((S.home.shop||{}).delivery)+(pausas().length?"|"+S.updatedAt+"|"+todayISO():"");if(fsMemo.k!==k)fsMemo={k,v:S.home.start?deliveryDate(weekStartFor(S.home.start)):null};return fsMemo.v};
 const preShop=d=>!!S.home.start&&d>=S.home.start&&d<(firstShopDay()||d);
 // ¿Lo de este hueco ya no lo trae ninguna compra por hacer? (ya está comprado o es antes de la primera compra)
 // Esos huecos no se rehacen; si hay que cambiarlos, el plato sale de lo que hay en casa (pickFromHome)
@@ -689,7 +690,7 @@ function presentSmall(p,d,m){
 }
 function smallEaters(d,m){
   // Días fuera de casa (vacaciones, «días fuera» al preparar el mes): ni desayunos ni meriendas para nadie, tampoco los niños
-  const o=S.days[d]||{};if(o.away||(o.comida==="fuera"&&o.cena==="fuera"))return [];
+  const o=S.days[d]||{};if(enPausa(d,m)||o.away||(o.comida==="fuera"&&o.cena==="fuera"))return [];
   return S.people.filter(p=>smallState(p,m,d)!=="no"&&presentSmall(p,d,m)&&!(m!=="merienda"&&o.comida==="fuera"&&p.id==="yo"));
 }
 function smallCandidates(eaters,m){

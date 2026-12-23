@@ -84,9 +84,9 @@ function despensaEvents(){
   const B=syncBought(),inTk={};for(const t of tk)if(t.list&&t.list!=="suelta")for(const l of t.lines||[])if(l.food&&l.pid)inTk[t.m+"|"+t.list+"|"+l.pid]=true;
   // Lo del pedido del mes guardado en bolsas (bolsa con ped:"mes|lista") cuenta solo como bolsas: ni la compra (b.bolsas) ni el ticket de esa lista
   // (ni uno suelto con el mismo producto ±2 días) suman otra vez
-  const pedBag=(S.bolsas||[]).filter(b=>b&&b.ped&&bolsaPid(b)),inBag=(t,pid)=>pedBag.some(b=>b.pid===pid&&(t.list&&t.list!=="suelta"?b.ped===t.m+"|"+t.list:Math.abs(daysBetween(b.at,t.date))<=2));
+  const pedBag=(S.bolsas||[]).filter(b=>b&&b.ped&&bolsaPid(b)),inBag=(t,pid)=>pedBag.some(b=>b.pid===pid&&((t.list0||t.list)&&(t.list0||t.list)!=="suelta"?b.ped===t.m+"|"+(t.list0||t.list):Math.abs(daysBetween(b.at,t.date))<=2));
   const buys=Object.entries(B).filter(([k,b])=>P[b.pid]&&b.q>0&&!inTk[k]&&!b.bolsas),dup=new Set();
-  for(const t of tk)if(!t.list||t.list==="suelta")for(const l of t.lines||[])if(l.food&&l.pid){const x=buys.find(([k,b])=>!dup.has(k)&&b.pid===l.pid&&Math.abs(daysBetween(b.at,t.date))<=2);if(x)dup.add(x[0])}
+  for(const t of tk)if(!t.list0&&(!t.list||t.list==="suelta"))for(const l of t.lines||[])if(l.food&&l.pid){const x=buys.find(([k,b])=>!dup.has(k)&&b.pid===l.pid&&Math.abs(daysBetween(b.at,t.date))<=2);if(x)dup.add(x[0])}
   for(const [k,b] of buys)if(!dup.has(k)&&b.at>=st(b.pid)&&b.at<=today)ev.push({pid:b.pid,d:b.at,t:atMs(b.ts,b.at,1),q:b.q,src:"compra",id:"c:"+k});
   for(const t of tk)if(t.date>=first&&t.date<=today)(t.lines||[]).forEach((l,i)=>{if(!l.food||!l.pid||!P[l.pid]||l.dev||!(l.amount>0)||t.date<st(l.pid))return;const q=lineQty(l);
     if(pedBag.length&&inBag(t,l.pid)){if(q>0)ev.push({pid:l.pid,d:t.date,t:dayMs(t.date)+2,q:0,src:"ticket",id:"t:"+t.id+"|"+i,uc:l.amount/q});return}   // el precio sí vale

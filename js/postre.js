@@ -41,15 +41,15 @@ function postreQty(d,meal,pid){
 // Para la compra (monthUses): lo de una semana
 // (se guarda mientras no cambie nada: la compra lo pide cientos de veces y depende de quién come, no de los platos)
 let postreMemo={k:null,v:{}};
-function postreUses(start,wi,deliv){
-  const k=S.updatedAt+"|"+todayISO();if(postreMemo.k!==k)postreMemo={k,v:{}};const mk=start+"|"+wi+"|"+deliv;
-  if(!postreMemo.v[mk])postreMemo.v[mk]=postreUses_(start,wi,deliv);return postreMemo.v[mk].map(u=>({...u}));
+function postreUses(start,wi){
+  const k=S.updatedAt+"|"+todayISO();if(postreMemo.k!==k)postreMemo={k,v:{}};const mk=start+"|"+wi;
+  if(!postreMemo.v[mk])postreMemo.v[mk]=postreUses_(start,wi);return postreMemo.v[mk].map(u=>({...u}));
 }
-function postreUses_(start,wi,deliv){
+function postreUses_(start,wi){
   const out=[];if(postreModo("comida")==="no"&&postreModo("cena")==="no"&&!Object.keys(S.days).some(d=>d>=start&&d<=addDays(start,6)&&(S.days[d]||{}).postre))return out;
   for(const d of weekDates(start))for(const meal of ["comida","cena"]){const p=postreFor(d,meal);if(!p)continue;
     // r: una «receta» mínima con nombre, porque la despensa y la compra enseñan para qué plato es cada cosa
-    const q=postreQty(d,meal,p.pid);if(q>0)out.push({pid:p.pid,q,wi,freshWi:wi>0&&d<deliv?wi-1:wi,date:d,slot:{id:d+"|"+meal+"|postre",date:d,meal},r:{id:"postre",name:"Postre ("+p.nombre.replace(/ \(.*\)$/,"").toLowerCase()+")",ing:[]},postre:true})}
+    const q=postreQty(d,meal,p.pid);if(q>0)out.push({pid:p.pid,q,wi,freshWi:wi>0&&deAntes(start,d)?wi-1:wi,date:d,slot:{id:d+"|"+meal+"|postre",date:d,meal},r:{id:"postre",name:"Postre ("+p.nombre.replace(/ \(.*\)$/,"").toLowerCase()+")",ing:[]},postre:true})}
   return out;
 }
 // Una línea para enseñar en el día: «🍎 Postre: mandarina»

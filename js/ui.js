@@ -51,6 +51,7 @@ function render(){
   if(tab==="despensa")renderCasa();
   if(tab==="tickets")renderTickets();
   if(tab==="perfil")renderPerfil();
+  if(["semana","menu","compra","despensa"].includes(tab))pausaBanner();
 }
 
 /* ---------- Menú ---------- */
@@ -73,7 +74,7 @@ function mealLine(d,meal,wk){
     // Libre: se puede comer algo de la despensa (las pizzas del viernes…)
     if(dv&&dv.despensa)return `<div style="margin-top:6px"><div class="small muted">${label}</div><div class="dishrow"><span class="dish s dpdish" aria-hidden="true">🧺</span><button class="name" data-dpslot="${d}|${meal}">${esc(dv.despensa.map(it=>despItemName(it.k)+(it.n!==1?" ×"+String(it.n).replace(".",","):"")).join(", "))}</button></div><div class="meta">De tu despensa · no hay que comprar nada</div></div>`;
     return `<div class="meta"><b>${label}:</b> ${MEALSTATE[st].toLowerCase()} <button class="btn ghost small" data-dpslot="${d}|${meal}" style="margin-left:6px">🧺 Algo de la despensa</button></div>`}
-  if(st==="fuera")return `<div class="meta"><b>${label}:</b> ${MEALSTATE[st].toLowerCase()}</div>`;
+  if(st==="fuera")return `<div class="meta"><b>${label}:</b> ${comidaParada(d,meal)?"⏸ en pausa":MEALSTATE[st].toLowerCase()}</div>`;
   const sl=slotFor(d,meal);if(!sl)return "";
   const v=wk&&wk.slots[sl.id], r=v&&RX[v.recipe];
   const who=[...(st==="solotaper"?[]:["tú"]),...sl.kids.map(k=>personName(k))];
@@ -146,7 +147,7 @@ const mealClock=m=>m==="comida"||m==="cena"?S.home.mealTimes[m]||(m==="comida"?"
 function pendingMeals(){
   const now=new Date(), today=todayISO(), mins=now.getHours()*60+now.getMinutes(), out=[];
   const after=m=>{const [hh,mm]=String(mealClock(m)||"14:00").split(":").map(Number);return hh*60+(mm||0)+(m==="comida"||m==="cena"?90:45)};
-  S.meals=S.meals||{};
+  S.meals=S.meals||{};if(pausaMuda())return out;
   for(let i=4;i>=0;i--){
     const d=addDays(today,-i);
     for(const meal of ["desayuno","almuerzo","comida","merienda","cena"]){
@@ -268,7 +269,7 @@ function moveToNext(rid,from){
 const nextMonthOf=m=>{const [y,mm]=m.split("-").map(Number);return mm===12?`${y+1}-01`:`${y}-${String(mm+1).padStart(2,"0")}`};
 const mName=m=>monthName(m).split(" ")[0].toLowerCase();
 function monthPrepDue(){
-  if(!S.onboarded)return null;const t=todayISO(),cur=t.slice(0,7);
+  if(!S.onboarded||pausaMuda())return null;const t=todayISO(),cur=t.slice(0,7);
   if(t<monthPrepDate(cur))return null;   // a partir del día elegido y hasta fin de mes
   const nx=nextMonthOf(cur);return ((S.monthPrep||{})[nx]||{}).done?null:nx;
 }
@@ -695,6 +696,7 @@ const closeBtn=`<button class="close" aria-label="Cerrar" data-x>✕</button>`;
 
 // Cambiar un día concreto: quién está y qué se hace en cada comida
 function openDay(d){
+  if(enPausa(d)&&d>=todayISO())return openPausa();
   const o=S.days[d]=S.days[d]||{};
   const draw=()=>{
     const ks=others();
@@ -1485,6 +1487,7 @@ function renderPerfil(){
     ${rated||fav?`<p class="small muted" style="margin:2px 0 0">${rated} ${rated===1?"plato valorado":"platos valorados"} · ${fav} ${fav===1?"favorito":"favoritos"}</p>`:""}</div></div>`;
   // Lo primero: tu semana normal (quién está, entrenos, tápers y si se repiten cenas)
   h+=`<button class="pnormal" id="pNormal"><span class="ico">🗓️</span><span style="flex:1;min-width:0"><b>Tu semana normal</b><small>${esc(semanaResumen())}</small></span>${ico("chevron-right")||"›"}</button>`;
+  h+=`<button class="pnormal" id="pPausa"><span class="ico">⏸</span><span style="flex:1;min-width:0"><b>${pausaViva()?"Táper en pausa":"Pausar Táper"}</b><small>${pausaViva()?"Volver o cambiar las fechas":"Una semana, un mes o los días que quieras"}</small></span>${ico("chevron-right")||"›"}</button>`;
   // 1. Personas: una tarjeta por persona; al tocarla, su ficha
   h+=acc("personas","users-group","Personas",S.people.map(p=>isMe(p)?"tú":personName(p)).join(", "),
     `<div class="plist">${S.people.map(p=>`<button class="prow" data-person="${esc(p.id)}"><span class="pav">${esc((p.name||"?").trim().charAt(0).toUpperCase())}</span><span class="pt"><b>${esc(isMe(p)?(p.name||"Tú")+" (tú)":personName(p))}</b><small>${esc(personLine(p))}</small>${!isMe(p)&&p.kind==="adulto"&&servidorOn()?`<em class="pinv ${p.joined?"ok":""}">${p.joined?"✓ Rellena lo suyo en su móvil":ico("mail-forward")+" Invítale a rellenar sus preferencias"}</em>`:""}</span>${ico("chevron-right")||"›"}</button>`).join("")}</div>
@@ -1544,6 +1547,7 @@ function renderPerfil(){
   q("details.acc").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)accOpen.add(d.dataset.acc);else accOpen.delete(d.dataset.acc)}));
   q("[data-person]").forEach(b=>b.onclick=()=>{personTab="comida";openPerson(b.dataset.person)});
   document.getElementById("pNormal").onclick=()=>openSemanaNormal();
+  document.getElementById("pPausa").onclick=()=>{if(pausaViva()){tab="hoy";render();scrollTo(0,0)}else openPausa()};
   bindPersonStuff(main,render);
   bindAfinar(main);bindOrdenPerfil();
   document.getElementById("fresh")?.addEventListener("click",()=>{

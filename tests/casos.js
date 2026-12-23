@@ -409,4 +409,99 @@ caso("lista-compartida", "Lista compartida: manda el último cambio, sea de quie
   T.ok("lista-compartida", N, h()[k][0] === 0 && m(true, t - 1000) === false, "destachar en casa no llega a la otra persona");
 });
 
+/* ---------- Pausa (v129) ---------- */
+// Casa con las compras de esta semana y del mes hechas de verdad (lo que hay en casa sale de ahí)
+const casaComprada = () => {
+  const app = casaNueva(), { ev } = app;
+  ev(`(function(){for(const m of ["2026-12"]){const sh=shopping(m);for(const k of Object.keys(sh.lists))if(sh.lists[k].items.length)markShopDone(m,k)}})()`);
+  return app;
+};
+const sinCocina = (ev, a, b) => ev(`(function(){let n=0;for(let d="${a}";d<="${b}";d=addDays(d,1)){const s=weekStartFor(d);n+=buildSlots(s).filter(x=>x.date===d).length;for(const m of ["desayuno","almuerzo","merienda"])n+=smallEaters(d,m).length}return n})()`);
+const usosEntre = (ev, a, b) => ev(`["2026-12","2027-01","2027-02"].flatMap(m=>monthUses(m)).filter(u=>u.pid&&u.date>="${a}"&&u.date<="${b}").length`);
+
+caso("pausa-22", "Pausa de 22 días: ni menú, ni compra, ni avisos, y vuelve sola el día elegido", () => {
+  const N = "Pausa de 22 días: ni menú, ni compra, ni avisos, y vuelve sola el día elegido", { ev, reloj } = casaComprada();
+  ev(`ponPausa("2026-12-26",addDays("2026-12-26",22))`);
+  T.ok("pausa-22", N, ev(`pausaEstado()`) === "futura" && !ev(`pausaMuda()`), "antes de empezar ya está parado");
+  T.ok("pausa-22", N, sinCocina(ev, "2026-12-26", "2027-01-16") === 0 && usosEntre(ev, "2026-12-26", "2027-01-16") === 0, "quedan comidas o ingredientes en los días parados");
+  T.ok("pausa-22", N, sinCocina(ev, "2026-12-24", "2026-12-25") > 0 && sinCocina(ev, "2027-01-17", "2027-01-20") > 0, "se ha quitado menú de fuera de la pausa");
+  const ini = new Date("2026-12-26T00:00").getTime();
+  const av = ev(`buildSchedule()`), dentro = av.filter(a => a.t >= ini);
+  T.ok("pausa-22", N, av.some(a => a.t < ini) && dentro.length && dentro.every(a => a.tag.startsWith("pausa|")), "avisos en la pausa: " + dentro.map(a => a.tag).join());
+  T.ok("pausa-22", N, new Date(dentro[0].t).toISOString().slice(0, 10) === "2027-01-17", "el aviso de volver sale el " + new Date(dentro[0].t).toISOString());
+  reloj("2027-01-05T10:00");
+  T.ok("pausa-22", N, ev(`pausaEstado()`) === "activa" && ev(`shopReminders().length`) === 0 && ev(`pendingMeals().length`) === 0 && ev(`monthPrepDue()`) === null, "en plena pausa sigue pidiendo cosas");
+  ev(`tab="hoy";renderHoy()`);
+  T.ok("pausa-22", N, /en pausa/.test(ev(`main.innerHTML`)) && !/Haz la compra/.test(ev(`main.innerHTML`)), "Hoy no enseña la pausa");
+  T.ok("pausa-22", N, ev(`buildSchedule().every(a=>a.tag.startsWith("pausa|"))`), "hay avisos normales en la pausa");
+  reloj("2027-01-17T09:00");
+  T.ok("pausa-22", N, ev(`pausaEstado()`) === "vuelta", "el día 17 no pide revisar la casa");
+});
+
+caso("pausa-vuelta", "Volver con la casa estropeada: lo que ya no está se vuelve a comprar y lo que sigue, no", () => {
+  const N = "Volver con la casa estropeada: lo que ya no está se vuelve a comprar y lo que sigue, no", { ev, reloj } = casaComprada();
+  ev(`(function(){const sh=shopping("2027-01");markShopDone("2027-01","mes")})()`);
+  const total0 = ev(`shopping("2027-01").total`), comprado = ev(`shopping("2027-01").lists.mes.cost`);
+  ev(`ponPausa("2026-12-26","2027-01-17")`);
+  reloj("2027-01-17T09:00");
+  ev(`__c=casaVuelta()`);
+  const fresco = ev(`__c.filter(x=>x.pid&&P[x.pid].keep==="fresco"&&VIDA[x.pid]<15)`), seco = ev(`__c.filter(x=>x.pid&&P[x.pid].keep==="despensa")`);
+  T.ok("pausa-vuelta", N, fresco.length > 0 && fresco.every(x => !x.queda), "propone que sigue bueno: " + fresco.filter(x => x.queda).map(x => x.t).join());
+  T.ok("pausa-vuelta", N, seco.length > 0 && seco.every(x => x.queda), "da por perdido lo de la despensa");
+  const pid = ev(`(()=>{const u=new Set(monthUses("2027-01").filter(u=>u.date>="2027-01-17").map(u=>u.pid));return __c.filter(x=>x.pid&&x.queda&&P[x.pid].keep==="despensa"&&u.has(x.pid)).map(x=>x.pid)[0]})()`);
+  ev(`cierraPausa("2027-01-17",new Set(__c.map(x=>x.k)))`);
+  T.ok("pausa-vuelta", N, ev(`Object.keys(despensaState().stock).length`) === 0, "tras «No queda nada» aún cuenta: " + ev(`Object.keys(despensaState().stock).join()`));
+  T.ok("pausa-vuelta", N, ev(`pausaEstado()`) === null && ev(`dishOfMeal("2027-01-17","cena").recipe!=null`), "no hay cena el día que vuelves");
+  const falta = ev(`(()=>{const need={};for(const m of ["2027-01"])for(const u of monthUses(m))if(u.pid&&u.date>="2027-01-17"&&u.date<="2027-01-31")need[u.pid]=1;const l=new Set(Object.values(shopping("2027-01").lists).flatMap(l=>l.items.map(i=>i.pid)));return Object.keys(need).filter(p=>!l.has(p))})()`);
+  T.ok("pausa-vuelta", N, falta.length === 0, "lo pide el menú y no está en la compra: " + falta.join());
+  T.ok("pausa-vuelta", N, ev(`shopDueNow().some(r=>r.key==="mes")`) && ev(`freshNow().day`) === "2027-01-17", "la compra no toca el día que vuelves: " + ev(`freshNow().day`));
+  T.ok("pausa-vuelta", N, Math.abs(ev(`shopping("2027-01").antesTotal`) - comprado) < 1.5, `lo pagado antes de la pausa: ${ev(`shopping("2027-01").antesTotal`)} (era ${comprado}, mes ${total0})`);
+  // Si se compra otra vez, vuelve a haber de todo y no se pide dos veces
+  ev(`markShopDone("2027-01","mes")`);
+  T.ok("pausa-vuelta", N, !!pid && ev(`(despensaState().stock["${pid}"]||0)`) > 0 && !ev(`shopDueNow().some(r=>r.key==="mes")`), "la compra nueva no entra en casa");
+});
+
+caso("pausa-sigue-todo", "Volver y sigue todo: se queda el menú y no se compra otra vez", () => {
+  const N = "Volver y sigue todo: se queda el menú y no se compra otra vez", { ev, reloj } = casaComprada();
+  ev(`ponPausa("2026-12-24","2026-12-26")`);
+  const antes = ev(`JSON.stringify(Object.fromEntries(Object.entries(Object.assign({},...Object.values(S.plans).map(w=>w.slots))).filter(([k])=>k>="2026-12-26"&&k<"2026-12-28").map(([k,v])=>[k,v.recipe])))`);
+  reloj("2026-12-26T09:00");
+  const st = ev(`JSON.stringify(despensaState().stock)`);
+  ev(`cierraPausa("2026-12-26",new Set())`);
+  T.ok("pausa-sigue-todo", N, ev(`JSON.stringify(despensaState().stock)`) === st, "cambia lo que hay en casa sin tirar nada");
+  T.ok("pausa-sigue-todo", N, ev(`JSON.stringify(Object.fromEntries(Object.entries(Object.assign({},...Object.values(S.plans).map(w=>w.slots))).filter(([k])=>k>="2026-12-26"&&k<"2026-12-28").map(([k,v])=>[k,v.recipe])))`) === antes, "cambian los platos");
+  T.ok("pausa-sigue-todo", N, ev(`shopIsDone("2026-12",shopping("2026-12").lists.mes)`), "la compra del mes hecha se vuelve a pedir");
+});
+
+caso("pausa-abierta", "Pausa sin fecha y volver antes: para hasta que tú digas y los platos elegidos a mano vuelven", () => {
+  const N = "Pausa sin fecha y volver antes: para hasta que tú digas y los platos elegidos a mano vuelven", { ev, reloj } = casaNueva();
+  ev(`__id="2027-01-03|cena";S.plans[weekStartFor("2027-01-03")].slots[__id].locked=true;__r=S.plans[weekStartFor("2027-01-03")].slots[__id].recipe;save();ponPausa("2026-12-24",null)`);
+  T.ok("pausa-abierta", N, sinCocina(ev, "2026-12-24", "2027-02-28") === 0, "sin fecha de vuelta sigue habiendo menú");
+  const av = ev(`buildSchedule().filter(a=>a.tag.startsWith("pausa|"))`);
+  T.ok("pausa-abierta", N, av.length === 1 && av[0].t - Date.parse("2026-12-23") < 30 * 864e5, "el recordatorio no cabe en los 30 días del servidor");
+  reloj("2026-12-30T17:00");
+  ev(`cierraPausa(null,new Set())`);
+  T.ok("pausa-abierta", N, ev(`mealState("2026-12-30","comida")`) === "fuera" && ev(`mealState("2026-12-30","cena")`) === "cocinar", "al volver por la tarde, ese día es solo la cena");
+  T.ok("pausa-abierta", N, ev(`S.plans[weekStartFor("2027-01-03")].slots[__id].recipe===__r`), "se pierde el plato elegido a mano");
+  T.ok("pausa-abierta", N, sinCocina(ev, "2026-12-24", "2026-12-29") === 0, "los días de pausa cuentan como cocinados");
+  // Quitar una pausa que no ha empezado lo deja igual
+  const foto = () => ev(`JSON.stringify(Object.values(S.plans).flatMap(w=>Object.entries(w.slots).map(([k,v])=>k+v.recipe).concat(Object.entries(w.small||{}).flatMap(([d,x])=>Object.entries(x).map(([m,v])=>d+m+v.recipe)))).sort())`), f0 = foto();
+  ev(`ponPausa("2027-01-02","2027-01-30");quitaPausa()`);
+  T.ok("pausa-abierta", N, foto() === f0 && sinCocina(ev, "2027-01-02", "2027-01-05") > 0 && ev(`pausaEstado()`) === null, "quitar la pausa no lo deja como estaba");
+});
+
+caso("pausa-olvido", "Volver tarde y un mes entero parado: los días sin abrir la app no cuentan como cocinados", () => {
+  const N = "Volver tarde y un mes entero parado: los días sin abrir la app no cuentan como cocinados", { ev, reloj } = casaComprada();
+  T.ok("pausa-olvido", N, ev(`masMeses("2027-01-31",1)`) === "2027-02-28" && ev(`masMeses("2026-12-28",1)`) === "2027-01-28", "un mes desde el 31 de enero no es el 28 de febrero");
+  ev(`S.home.budget.month=300;save();ponPausa("2026-12-28","2027-02-01")`);
+  T.ok("pausa-olvido", N, ev(`shopping("2027-01").total`) < 0.01 && ev(`monthBudget("2027-01")`) === 0, `enero parado cuesta ${ev(`shopping("2027-01").total`)}`);
+  reloj("2027-02-10T10:00");
+  const st = ev(`JSON.stringify(despensaState().stock)`);
+  T.ok("pausa-olvido", N, ev(`pausaEstado()`) === "vuelta" && sinCocina(ev, "2027-02-01", "2027-02-09") === 0, "los nueve días de más cuentan como cocinados");
+  ev(`__c=casaVuelta();cierraPausa("2027-02-11",new Set(__c.filter(x=>!x.queda).map(x=>x.k)))`);
+  T.ok("pausa-olvido", N, ev(`pausaEstado()`) === null && sinCocina(ev, "2027-02-10", "2027-02-10") === 0 && sinCocina(ev, "2027-02-11", "2027-02-12") > 0, "no empieza el día elegido");
+  T.ok("pausa-olvido", N, ev(`freshNow().day`) === "2027-02-11" && ev(`shopReminders().length`) > 0, "la compra no es el día que vuelves");
+  T.ok("pausa-olvido", N, st !== "{}" && ev(`Object.keys(despensaState().stock).length`) > 0, "se pierde lo que sí queda en casa");
+});
+
 T.fin();

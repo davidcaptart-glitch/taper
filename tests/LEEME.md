@@ -58,6 +58,7 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - una familia nueva (Ana y Leo, alta el 23-12-2026): gasto sin presupuesto, vista previa del presupuesto (`tryHome`), primer día sin tickets ni congelar, sin código postal, comedor del cole, código de recuperación y permiso para subir la copia en iPhone;
 - la compra que se entiende (v126): cantidades (`buyTxt`), comparativa de súperes (`compareSupers`, `useSuper`, precios de más de 14 días fuera), envío o tienda (`shopPlans`) y por qué sale cada plato (`whyDish`, `menuDiff`).
 - fase 3 (v127): la pestaña Semana y los avisos que la abren (`goWeek`), los coins ocultos hasta la primera compra y solo para lo estético (`firstBuyDone`, `packsOn`), y la lista compartida, donde manda el último cambio (`trackShare`, `markOf`).
+- la pausa (v129, `js/pausa.js`): 22 días, un mes, sin fecha, quitarla y volver antes o tarde; ni menú, ni compra, ni avisos mientras dura; al volver (`casaVuelta`, `cierraPausa`), lo que ya no está en casa se vuelve a comprar, lo que sigue no, y lo pagado antes no se pierde.
 
 **`plato.js`**: la orden que manda Plato (`js/buzon.js`): qué se rechaza, que el menú llega a la proteína mínima y se acerca a las calorías, que lo excluido no sale, que al renegociar el coste nunca sube, que lo elegido a mano se respeta, que «Deshacer» y «Dejar de seguir a Plato» lo dejan como estaba y que a Plato no va nada de la familia.
 
