@@ -14,7 +14,7 @@ Opciones:
 
 - `node tests/run.js -v`: toda la salida de cada prueba y todos los fallos.
 - `node tests/run.js --semillas 1,2,3,4,5`: el mes simulado con otras semillas del azar (por defecto 1, 2 y 3, en paralelo). La misma semilla da siempre el mismo menú.
-- `node tests/run.js --solo escenario` (o `sistema`, `casos`): solo una prueba.
+- `node tests/run.js --solo escenario` (o `sistema`, `casos`, `plato`): solo una prueba.
 - `VER=1 SEMILLA=1 TZ=Europe/Madrid node tests/escenario-david.js`: el menú del mes tal como quedó y lo que faltó al cocinar, para mirarlo a ojo.
 
 Hace falta Node 18 o más. No hay que instalar nada.
@@ -58,6 +58,8 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - una familia nueva (Ana y Leo, alta el 23-12-2026): gasto sin presupuesto, vista previa del presupuesto (`tryHome`), primer día sin tickets ni congelar, sin código postal, comedor del cole, código de recuperación y permiso para subir la copia en iPhone;
 - la compra que se entiende (v126): cantidades (`buyTxt`), comparativa de súperes (`compareSupers`, `useSuper`, precios de más de 14 días fuera), envío o tienda (`shopPlans`) y por qué sale cada plato (`whyDish`, `menuDiff`).
 - fase 3 (v127): la pestaña Semana y los avisos que la abren (`goWeek`), los coins ocultos hasta la primera compra y solo para lo estético (`firstBuyDone`, `packsOn`), y la lista compartida, donde manda el último cambio (`trackShare`, `markOf`).
+
+**`plato.js`**: la orden que manda Plato (`js/buzon.js`): qué se rechaza, que el menú llega a la proteína mínima y se acerca a las calorías, que lo excluido no sale, que al renegociar el coste nunca sube, que lo elegido a mano se respeta, que «Deshacer» y «Dejar de seguir a Plato» lo dejan como estaba y que a Plato no va nada de la familia.
 
 ## Cómo funciona por dentro
 

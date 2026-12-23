@@ -21,6 +21,7 @@ const SHELL = [
   "js/compartir.js?v=128",
   "js/casa.js?v=128",
   "js/bienvenida.js?v=128",
+  "js/buzon.js?v=128",
   "js/hoy.js?v=128", "js/mes.js?v=128", "js/semana.js?v=128", "js/encasa.js?v=128", "js/pedido.js?v=128", "js/comedor.js?v=128", "js/postre.js?v=128", "js/porque.js?v=128", "js/caduca.js?v=128", "js/ui.js?v=128",
   "manifest.webmanifest",
   "data/festivos.json",

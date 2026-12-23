@@ -126,12 +126,12 @@ function hoyBudget(){
 }
 function renderHoy(){
   const cta=hoyCTA(),tk=hoyTasks(cta&&cta.id);
-  let h=`<section class="view hoy">`+viewHead(hoyLabel(),"Hoy *en casa*")+safetyCard()+(cta?cta.h:"");
+  let h=`<section class="view hoy">`+viewHead(hoyLabel(),"Hoy *en casa*")+safetyCard()+ordenCard()+(cta?cta.h:"");
   const tc=todayCard();
   h+=tc||`<div class="card"><h3>Hoy no hay nada que cocinar</h3><p class="small muted" style="margin:4px 0 0">Mira el mes para ver lo que viene.</p></div>`;
   h+=tk.h+comedorHoyCard()+hoyBudget()+useUpCard()+installCard()+surveyCard()+`</section>`;
   main.innerHTML=h;
-  bindHoyCTA(main);bindCookNow(main);bindComedorCards(main,render);bindInstall();bindSurvey();
+  bindOrdenCard();bindHoyCTA(main);bindCookNow(main);bindComedorCards(main,render);bindInstall();bindSurvey();
   document.getElementById("safetyOk")?.addEventListener("click",()=>{safetyNotes=[];render()});
   document.getElementById("homeOk")?.addEventListener("click",()=>{homeNotes=[];render()});
   document.getElementById("useUp")?.addEventListener("click",openUseUp);

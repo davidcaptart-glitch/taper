@@ -3,7 +3,7 @@
    Ejecuta cada prueba en su propio proceso (en paralelo y con la hora de Madrid), junta los resultados y dice cuántas
    comprobaciones pasan y cuáles fallan. Sale con código 1 si algo falla.
    Opciones: --semillas 1,2,3 (o SEMILLAS=…) para el azar del escenario · -v para ver toda la salida de cada prueba
-             --solo escenario|sistema|casos para ejecutar solo una */
+             --solo escenario|sistema|casos|plato para ejecutar solo una */
 "use strict";
 const { spawn } = require("child_process"), path = require("path");
 const args = process.argv.slice(2);
@@ -15,6 +15,7 @@ const solo = opt("--solo");
 const tareas = [
   { file: "sistema.js", nombre: "Sistema" },
   ...[0, 1, 2].map(i => ({ file: "casos.js", nombre: "Casos sueltos", env: { PARTE: `${i}/3` } })),
+  ...["0", "1"].map(p => ({ file: "plato.js", nombre: "Orden de Plato", env: { PARTE: p } })),
   ...semillas.map(s => ({ file: "escenario-david.js", nombre: "Escenario David y Lukas", env: { SEMILLA: s }, semilla: s }))
 ].filter(t => !solo || t.file.startsWith(solo));
 

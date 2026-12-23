@@ -1035,6 +1035,16 @@
       ]
     },
     {
+      "version": 124,
+      "fecha": "2026-12-23",
+      "titulo": "Tu menú, a la medida de Plato",
+      "cambios": [
+        "Si usas Plato, tu app de nutrición, Táper puede hacerte el menú para las calorías y la proteína que necesitas cada día.",
+        "Tú decides: te enseña qué pide y no cambia nada hasta que lo aceptas. Lo comprado, lo cocinado y lo elegido a mano se queda.",
+        "Plato recibe tus platos con su coste, para decirte si cumplen. Todo se queda en tu móvil. Está en Perfil › Plato."
+      ]
+    },
+    {
       "version": 125,
       "fecha": "2026-12-23",
       "titulo": "Más claro desde el primer día",

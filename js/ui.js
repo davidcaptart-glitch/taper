@@ -1502,7 +1502,9 @@ function renderPerfil(){
     <p class="small muted" style="margin:10px 2px 0">${ico("calendar-event")} Festivos: los de Cataluña${munKey()?" y los locales de "+esc(S.home.municipio):""}, solos.</p>`);
   // 5. Avisos
   h+=acc("avisos","bell","Avisos en el móvil",S.notif&&S.notif.on?"Activados":"Desactivados",avisosCard().replace('<div class="card"><h2>Avisos en el móvil</h2>','<div>'));
-  // 6. Casa compartida y tus datos
+  // 6. Plato (js/buzon.js)
+  h+=acc("plato","run","Plato",ordenActiva()?"Tu menú sigue lo que pide":"Tu app de nutrición",ordenPerfil());
+  // 7. Casa compartida y tus datos
   {const cc=casaCard();if(cc)h+=acc("compartir","users","Casa compartida",casaShared()?"Mismo menú y misma compra en varios móviles":"Invita a otro adulto de casa",cc.replace(/<div class="card"><h2>.*?<\/h2>/,"<div>"))}
   h+=acc("datos","lock","Tus datos",`Copia de seguridad y privacidad · versión ${APP_VERSION}`,`<p class="small"><b>${S.casa?"Tus datos están en este móvil y en el servidor de Táper":"Tus datos están solo en este móvil"}.</b> ${S.casa?(S.recov?"Activaste la copia de recuperación"+(casaShared()?" y compartes la casa.":"."):"Es porque compartes la casa."):"Si borras los datos del navegador o pierdes el móvil, se pierden, salvo que tengas una copia."}</p>
     ${recovCard()}${trBox()}
@@ -1543,7 +1545,7 @@ function renderPerfil(){
   q("[data-person]").forEach(b=>b.onclick=()=>{personTab="comida";openPerson(b.dataset.person)});
   document.getElementById("pNormal").onclick=()=>openSemanaNormal();
   bindPersonStuff(main,render);
-  bindAfinar(main);
+  bindAfinar(main);bindOrdenPerfil();
   document.getElementById("fresh")?.addEventListener("click",()=>{
     showDialog(`<div class="mod">${closeBtn}<h2>¿Empezar de cero?</h2><p>Guardo una copia de todo en este móvil (familia, gustos, menús, compra…) y la app vuelve a la primera pantalla, como si la abrieras por primera vez.</p>
       <p class="small muted">Para volver a tus datos: botón «Recuperar mis datos» en la primera pantalla o aquí, en Perfil › Tus datos. Si ya había otra copia guardada, se sustituye por esta.</p>
@@ -2001,7 +2003,7 @@ async function boot(){
     // Mes nuevo con presupuesto: solo se calcula si llega (se enseña en el Menú); el menú no se rehace solo, solo si lo pides
     if(budgetSet()&&!(S.budgetInfo&&S.budgetInfo[budgetMonths()[0]])){try{checkBudget()}catch(e){console.error(e)}}}
   await entryReady();
-  render();hideEntry();
+  render();hideEntry();miraBuzon();publicaMenu();
   // Tras actualizar: explica qué ha mejorado (no a quien acaba de empezar); y avisa si su receta sugerida ya está
   const approved=checkApprovedSuggestions();
   if(approved)showApproved(approved);

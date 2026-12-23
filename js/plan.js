@@ -412,7 +412,9 @@ let candMemo=null;
 const withCandMemo=f=>{const own=!candMemo;if(own)candMemo={};try{return f()}finally{if(own)candMemo=null}};
 // Menú del comedor: si el niño ya comió legumbre (pasta, pescado…) en el cole, su cena no lo repite (si quedan platos; si no, puntúa muy poco)
 const cAvoid=slot=>typeof comedorAvoid==="function"?comedorAvoid(slot):null;
-function candidates(slot,opts={}){
+// Con una orden de Plato aceptada (js/buzon.js), de ahí se quita lo que no llega a su proteína mínima o lleva algo excluido
+function candidates(slot,opts={}){const l=candidates_(slot,opts);return opts.cap?l:ordenFiltra(slot,l)}
+function candidates_(slot,opts){
   let key=null;const av=cAvoid(slot);
   if(candMemo&&!opts.only){const ids=a=>a.map(p=>p.id).join(",");
     key=[ids(slot.eaters),ids(slot.kids),ids(slot.tupper),slot.need&&slot.need.noHeavy?1:0,opts.cap?1:0,S.home.cookMode==="lote"?slot.date+"|"+cookDayFor(slot.date):"",av?av.join(","):""].join("|");
@@ -496,6 +498,7 @@ function scoreRecipe(r,slot,ctx){
   if(slot.meal==="cena"&&slot.kids.length){const av=cAvoid(slot);if(av&&comedorClash(r,av))s-=14}
   // Recetas de un pack que has añadido: salen más, para que se note
   if(r.pack&&hasPack(r))s+=2.5;
+  s+=ordenPuntos(r,slot);   // lo que pide Plato para esa comida
   return s;
 }
 function makeCtx(start,exceptId){
