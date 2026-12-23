@@ -1025,6 +1025,14 @@
         "Cocina de siempre y económica: puchero de gallina, menestra, trinxat, lomo guisado con patatas, arroz de pollo y huerta y rollitos de col.",
         "La mayoría van bien en táper para llevar."
       ]
+    },
+    {
+      "version": 123,
+      "fecha": "2026-12-23",
+      "titulo": "Táper convive con tus otras apps",
+      "cambios": [
+        "Al actualizarse, Táper ya no borra lo que Plato guarda en el móvil para funcionar sin conexión."
+      ]
     }
   ]
 }

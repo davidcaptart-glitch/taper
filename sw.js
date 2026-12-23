@@ -1,27 +1,27 @@
 // Service worker de Táper: guarda la app para usarla sin conexión.
 // Al cambiar cualquier archivo de la app, sube VERSION aquí y el ?v= de index.html para que los móviles descarguen la nueva.
-const VERSION = "taper-v122";
+const VERSION = "taper-v123";
 const SHELL = [
   "./",
   "index.html",
-  "css/app.css?v=122", "css/esteticas.css?v=122",
-  "js/base.js?v=122",
-  "js/iconos.js?v=122",
-  "js/datos.js?v=122",
-  "js/fotos.js?v=122",
-  "js/gustos.js?v=122",
-  "js/plan.js?v=122",
-  "js/compra.js?v=122",
-  "js/tickets.js?v=122",
-  "js/congelador.js?v=122",
-  "js/despensa.js?v=122",
-  "js/preparacion.js?v=122",
-  "js/historial.js?v=122",
-  "js/avisos.js?v=122",
-  "js/compartir.js?v=122",
-  "js/casa.js?v=122",
-  "js/bienvenida.js?v=122",
-  "js/hoy.js?v=122", "js/mes.js?v=122", "js/semana.js?v=122", "js/encasa.js?v=122", "js/pedido.js?v=122", "js/comedor.js?v=122", "js/postre.js?v=122", "js/caduca.js?v=122", "js/ui.js?v=122",
+  "css/app.css?v=123", "css/esteticas.css?v=123",
+  "js/base.js?v=123",
+  "js/iconos.js?v=123",
+  "js/datos.js?v=123",
+  "js/fotos.js?v=123",
+  "js/gustos.js?v=123",
+  "js/plan.js?v=123",
+  "js/compra.js?v=123",
+  "js/tickets.js?v=123",
+  "js/congelador.js?v=123",
+  "js/despensa.js?v=123",
+  "js/preparacion.js?v=123",
+  "js/historial.js?v=123",
+  "js/avisos.js?v=123",
+  "js/compartir.js?v=123",
+  "js/casa.js?v=123",
+  "js/bienvenida.js?v=123",
+  "js/hoy.js?v=123", "js/mes.js?v=123", "js/semana.js?v=123", "js/encasa.js?v=123", "js/pedido.js?v=123", "js/comedor.js?v=123", "js/postre.js?v=123", "js/caduca.js?v=123", "js/ui.js?v=123",
   "manifest.webmanifest",
   "data/festivos.json",
   "data/supermercados.json",
@@ -42,10 +42,13 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
+// Otras apps (Plato…) comparten dominio y, con él, las cachés: aquí solo se borran las versiones viejas de Táper
+// ("taper-v" y un número). "taper-meta" y las de las demás apps no se tocan.
+const ES_VERSION = /^taper-v\d+$/;
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== "taper-meta").map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => ES_VERSION.test(k) && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
