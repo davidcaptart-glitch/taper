@@ -1488,7 +1488,9 @@ function renderPerfil(){
       <div class="hint">Las estéticas cambian el fondo, las letras y las tarjetas. Con una estética puesta, manda su color. Toca tu inicial arriba para cambiar el avatar.</div></div>`);
   // 5. Avisos
   h+=acc("avisos","bell","Avisos en el móvil",S.notif&&S.notif.on?"Activados":"Desactivados",avisosCard().replace('<div class="card"><h2>Avisos en el móvil</h2>','<div>'));
-  // 6. Tus datos
+  // 6. Plato (js/buzon.js)
+  h+=acc("plato","run","Plato",ordenActiva()?"Tu menú sigue lo que pide":"Tu app de nutrición",ordenPerfil());
+  // 7. Tus datos
   h+=acc("datos","lock","Tus datos",`Copia de seguridad y privacidad · versión ${APP_VERSION}`,`<p class="small muted">Todo se guarda solo en este móvil. Descarga una copia de vez en cuando y antes de cambiar de móvil.</p>
     ${needsTransfer()?`<div class="okbox"><b>¿Vas a instalar Táper?</b> Tus datos pasarán a la app con este código de traspaso (te lo pedirá al abrirla): <b style="letter-spacing:.15em">${esc(transferCode())}</b></div>`:""}
     ${isStandalone()&&servidorOn()?`<button class="btn ghost small" id="trBring" style="margin-bottom:8px">Traer mis datos de Safari</button>`:""}
@@ -1517,7 +1519,7 @@ function renderPerfil(){
   q("[data-person]").forEach(b=>b.onclick=()=>{personTab="comida";openPerson(b.dataset.person)});
   document.getElementById("pNormal").onclick=()=>openSemanaNormal();
   bindPersonStuff(main,render);
-  bindAfinar(main);
+  bindAfinar(main);bindOrdenPerfil();
   document.getElementById("fresh")?.addEventListener("click",()=>{
     showDialog(`<div class="mod">${closeBtn}<h2>¿Empezar de cero?</h2><p>Guardo una copia de todo en este móvil (familia, gustos, menús, compra…) y la app vuelve a la primera pantalla, como si la abrieras por primera vez.</p>
       <p class="small muted">Para volver a tus datos: botón «Recuperar mis datos» en la primera pantalla o aquí, en Perfil › Tus datos. Si ya había otra copia guardada, se sustituye por esta.</p>
@@ -1969,7 +1971,7 @@ async function boot(){
     // Mes nuevo con presupuesto: solo se calcula si llega (se enseña en el Menú); el menú no se rehace solo, solo si lo pides
     if(budgetSet()&&!(S.budgetInfo&&S.budgetInfo[budgetMonths()[0]])){try{checkBudget()}catch(e){console.error(e)}}}
   await entryReady();
-  render();hideEntry();
+  render();hideEntry();miraBuzon();publicaMenu();
   // Tras actualizar: explica qué ha mejorado (no a quien acaba de empezar); y avisa si su receta sugerida ya está
   const approved=checkApprovedSuggestions();
   if(approved)showApproved(approved);

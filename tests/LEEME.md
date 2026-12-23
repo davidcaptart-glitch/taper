@@ -14,7 +14,7 @@ Opciones:
 
 - `node tests/run.js -v`: toda la salida de cada prueba y todos los fallos.
 - `node tests/run.js --semillas 1,2,3,4,5`: el mes simulado con otras semillas del azar (por defecto 1, 2 y 3, en paralelo). La misma semilla da siempre el mismo menú.
-- `node tests/run.js --solo escenario` (o `sistema`, `casos`): solo una prueba.
+- `node tests/run.js --solo escenario` (o `sistema`, `casos`, `plato`): solo una prueba.
 - `VER=1 SEMILLA=1 TZ=Europe/Madrid node tests/escenario-david.js`: el menú del mes tal como quedó y lo que faltó al cocinar, para mirarlo a ojo.
 
 Hace falta Node 18 o más. No hay que instalar nada.
@@ -55,6 +55,8 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - «Cambiar plato › Con sobras»: se queda al recalcular (también las de la semana anterior), no se vuelve a comprar, se gasta al comerla, no se ofrece lo que ya tiene comida prevista ni lo pasado;
 - alguien que «está siempre» (la abuela, que come el táper en casa) está en cada comida y cuenta en las raciones;
 - los cambios de un día por comidas (`S.days[d].kids[id] = {comida, cena}`).
+
+**`plato.js`**: la orden que manda Plato (`js/buzon.js`): qué se rechaza, que el menú llega a la proteína mínima y se acerca a las calorías, que lo excluido no sale, que al renegociar el coste nunca sube, que lo elegido a mano se respeta, que «Deshacer» y «Dejar de seguir a Plato» lo dejan como estaba y que a Plato no va nada de la familia.
 
 ## Cómo funciona por dentro
 
