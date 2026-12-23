@@ -295,4 +295,71 @@ caso("permisos", "Datos: sin permiso no se sube nada en iPhone, y entrar en una 
   T.ok("permisos", N, ev(`saveSnapshot()&&snapshot().estado.people.length`) === 2, "no guarda la copia en el móvil");
 });
 
+/* ---------- Compra y precios creíbles (v126) ---------- */
+caso("cantidades", "Cantidades: la lista dice lo que se compra y lo que se usará, sin decimales y sin pasarse", () => {
+  const N = "Cantidades: la lista dice lo que se compra y lo que se usará, sin decimales y sin pasarse";
+  const { ev, copia } = casaNueva();
+  T.ok("cantidades", N, ev(`buyTxt("huevos",1,9.6)`) === "1 docena · usarás 10", `9,6 huevos: «${ev(`buyTxt("huevos",1,9.6)`)}»`);
+  T.ok("cantidades", N, ev(`buyTxt("huevos",1,12.3)`) === "1 docena · lo usarás todo", `12,3 huevos: «${ev(`buyTxt("huevos",1,12.3)`)}»`);
+  T.ok("cantidades", N, ev(`buyTxt("feta",1,48)`) === "150 g · usarás 50 g", `48 g de feta: «${ev(`buyTxt("feta",1,48)`)}»`);
+  for (const x of copia(`["2026-12","2027-01"].flatMap(m=>monthItems(m).items.map(i=>({pid:i.pid,t:buyTxt(i.pid,i.packs,i.q),ud:P[i.pid].unit==="ud"})))`))
+    T.ok("cantidades", N, !(x.ud && /\d,\d|½/.test(x.t)) && !/NaN|undefined/.test(x.t), `${x.pid}: «${x.t}»`);
+  T.ok("cantidades", N, ev(`P.tofu.sec===P.seitan.sec&&STORE_ORDER.includes(P.tofu.sec)&&!/queso|pizza/i.test(P.tofu.sec)`), "el tofu y el seitán no están en su pasillo");
+});
+
+caso("comparar-super", "Comparativa: lo que se enseña es lo que sale al cambiar de súper, y los precios viejos no cuentan", () => {
+  const N = "Comparativa: lo que se enseña es lo que sale al cambiar de súper, y los precios viejos no cuentan";
+  const app = casaNueva(), { ev, copia } = app, suma = () => ev(`monthItems("2027-01").items.reduce((t,i)=>t+i.cost,0)`);
+  const filas = copia(`compareSupers(monthItems("2027-01"))`), antes = suma(), casa = ev(`JSON.stringify([S.home.super,S.home.supers,S.home.shop])`);
+  T.ok("comparar-super", N, filas.filter(r => r.ok).length >= 3, "menos de tres súperes comparables");
+  for (const r of filas) {
+    ev(`__u=useSuper("${r.sid}")`);
+    T.ok("comparar-super", N, Math.abs(suma() - r.cost) < 0.01, `${r.sid}: se enseña ${r.cost} y la lista sale por ${suma()}`);
+    ev(`__u()`);
+    T.ok("comparar-super", N, Math.abs(suma() - antes) < 0.01 && ev(`JSON.stringify([S.home.super,S.home.supers,S.home.shop])`) === casa, `${r.sid}: deshacer no lo deja como estaba`);
+    // El fichero de precios se renueva solo: la regla se comprueba con la fecha que tenga cada uno
+    T.ok("comparar-super", N, !!r.date, `${r.sid}: sin fecha de precios`);
+  }
+  // Un súper con precios de hace 15 días: ni se compara ni entra en «cada cosa donde sea más barata»
+  ev(`PS.supers.dia.fecha=addDays(todayISO(),-15);S.home.supers=["mercadona","dia","consum"];S.home.shop.strategy="barato";save()`);
+  T.ok("comparar-super", N, !ev(`compareSupers(monthItems("2027-01")).find(r=>r.sid==="dia").ok`) && !ev(`chosenSupers().includes("dia")`), "DIA con precios de 15 días sigue contando");
+  T.ok("comparar-super", N, !ev(`monthItems("2027-01").items.some(i=>i.sup==="dia")`), "manda comprar en DIA con precios viejos");
+  T.ok("comparar-super", N, /No comparo[^<]*DIA/.test(ev(`compareCard("2027-01")`)), "no dice por qué falta DIA");
+  ev(`PS.supers.dia.fecha=addDays(todayISO(),-14)`);
+  T.ok("comparar-super", N, ev(`chosenSupers().includes("dia")`), "con 14 días justos ya no cuenta");
+});
+
+caso("envio-tienda", "Envío o tienda: cuadran pedidos y viajes, y se dice qué compras no llegan al mínimo", () => {
+  const N = "Envío o tienda: cuadran pedidos y viajes, y se dice qué compras no llegan al mínimo";
+  const { ev, copia } = casaNueva();
+  const p = copia(`shopPlans("2027-01")`).plans.find(x => x.id === "online"), n = ev(`Object.values(shopping("2027-01").lists).filter(l=>l.items.length).length`);
+  T.ok("envio-tienda", N, p.orders + p.trips === n && p.auto === p.trips, `${p.orders} pedidos + ${p.trips} viajes para ${n} compras (${p.auto} por no llegar al mínimo)`);
+  T.ok("envio-tienda", N, !p.auto || /pedido mínimo: esas las haces en tienda/.test(ev(`shopPlanCard("2027-01")`)), "no explica los viajes a la tienda");
+});
+
+caso("por-que", "Por qué este plato: cada razón es cierta para ese hueco", () => {
+  const N = "Por qué este plato: cada razón es cierta para ese hueco";
+  const app = casaNueva({ cole: true }), { ev, copia } = app;
+  ev(`S.people[1].allergies=["huevo"];S.comedor={k1:{"2027-01-13":{txt:"Lentejas · Merluza",tipos:["legumbre","pescado"]}}};save();redoFromToday()`);
+  const L = copia(`Object.keys(S.plans).flatMap(s=>buildSlots(s).map(sl=>{const v=S.plans[s].slots[sl.id],r=v&&RX[v.recipe];return r?{id:sl.id,w:whyDish(sl,r).map(x=>x[1]),leo:slotPeople(sl).some(p=>p.id==="k1"),huevo:recipeAllergens(r).includes("huevo"),tipos:recipeTypes(r),name:r.name,tup:sl.tupper.length,cost:rationCost(r)}:null})).filter(Boolean)`);
+  T.ok("por-que", N, L.length > 30 && L.filter(x => x.w.length).length > L.length * 0.6, `solo ${L.filter(x => x.w.length).length} de ${L.length} platos tienen alguna razón`);
+  const nombres = {}; for (const x of L) (nombres[x.name] = nombres[x.name] || []).push(x.id);
+  for (const x of L) {
+    const al = x.w.some(t => /no lleva huevo/.test(t));
+    T.ok("por-que", N, al === x.leo && !(al && x.huevo), `${x.id} ${x.name}: lo del huevo no cuadra`);
+    const otro = (x.w.map(t => (t.match(/también va en «(.*)»/) || [])[1]).find(Boolean));
+    if (otro) T.ok("por-que", N, (nombres[otro] || []).some(id => ev(`weekStartFor("${id.slice(0, 10)}")===weekStartFor("${x.id.slice(0, 10)}")`)), `${x.id}: «${otro}» no está esa semana`);
+    if (x.w.some(t => /táper/.test(t))) T.ok("por-que", N, x.tup > 0, `${x.id}: habla de un táper que no hay`);
+  }
+  const c = L.find(x => x.id === "2027-01-13|cena");
+  T.ok("por-que", N, c.w.some(t => /lo del cole/.test(t)) && !c.tipos.some(t => ["legumbre", "pescado"].includes(t)), "la cena del 13 no dice que evita lo del cole, o lo repite");
+  // Qué ha cambiado: solo los platos distintos
+  ev(`__a=menuLook()`);
+  T.ok("por-que", N, ev(`menuDiff(__a,menuLook()).length`) === 0, "sin rehacer nada dice que hay cambios");
+  ev(`(function(){const sl=slotFor("2027-01-14","cena");setSlotRecipe(sl,alternatives(sl,1)[0].r.id)})()`);
+  T.ok("por-que", N, ev(`menuDiff(__a,menuLook()).map(x=>x.id).includes("2027-01-14|cena")`), "no detecta el plato cambiado");
+  ev(`__b={...__a,dish:{"2027-01-14|cena":"x","2027-01-14|comida":"y","2027-01-13|cena":"z"}}`);
+  T.ok("por-que", N, ev(`menuDiff({...__a,dish:{}},__b).map(x=>x.id).join()`) === "2027-01-13|cena,2027-01-14|comida,2027-01-14|cena", "los cambios no salen en orden: día, comida y cena");
+});
+
 T.fin();

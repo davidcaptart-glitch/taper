@@ -153,7 +153,8 @@ function redoArt(coins){
 // «Rehaciendo tu menú»: su propia pantalla, con lo que va haciendo al recalcular (presupuesto, afinar, sacrificios…)
 function redoScreen(after){
   const m=(S.home.start&&S.home.start>todayISO()?S.home.start:todayISO()).slice(0,7),bs=budgetSet();
-  preparingScreen(()=>{redoFromToday();checkBudget()},()=>{render();after&&after()},{redo:true,coins:bs,title:"Rehaciendo *tu menú*",sub:bs?`Lo ajusto a tus ${eur(monthBudget(m))} al mes.`:"Un momento, lo dejo a tu medida.",
+  const was=menuLook();
+  preparingScreen(()=>{redoFromToday();checkBudget()},()=>{render();after&&after();showChanges(was)},{redo:true,coins:bs,title:"Rehaciendo *tu menú*",sub:bs?`Lo ajusto a tus ${eur(monthBudget(m))} al mes.`:"Un momento, lo dejo a tu medida.",
     msgs:[bs?`Cuadrando con tus ${eur(monthBudget(m))} al mes…`:"Ajustando a vuestros gustos…","Buscando platos más baratos que os gusten…","Aprovechando paquetes que ya compras…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
 }
 /* ---------- Cambiar el presupuesto o la compra: primero se enseña qué cambia ---------- */
@@ -168,20 +169,16 @@ function budgetNote(v){
 function tryHome(patch){
   const keys=["home","plans","budgetInfo","extraBuy"],pack=()=>JSON.stringify(Object.fromEntries(keys.map(k=>[k,S[k]])));
   const put=j=>{const o=JSON.parse(j);for(const k of keys)if(o[k]===undefined)delete S[k];else S[k]=o[k]};
-  const ms=budgetMonths(),today=todayISO();
-  const look=()=>{const dish={};for(const w of Object.values(S.plans))for(const [id,x] of Object.entries(w.slots||{}))if(id.slice(0,10)>=today&&x&&RX[x.recipe])dish[id]=x.recipe;
-    return {tot:ms.map(m=>shopping(m).total),bud:ms.map(m=>budgetSet(m)?monthBudget(m):null),dish}};
-  const keep=pack(),a=look();let b,next;
-  try{Object.assign(S.home,JSON.parse(JSON.stringify(patch)));S.home.tscale={};redoFromToday();checkBudget();b=look();next=pack()}finally{put(keep);save()}
-  const ids=[...new Set(Object.keys(a.dish).concat(Object.keys(b.dish)))].filter(id=>a.dish[id]!==b.dish[id]).sort();
+  const keep=pack(),a=menuLook(),ms=a.ms;let b,next;
+  try{Object.assign(S.home,JSON.parse(JSON.stringify(patch)));S.home.tscale={};redoFromToday();checkBudget();b=menuLook();next=pack()}finally{put(keep);save()}
   return {months:ms.map((m,i)=>({m,antes:a.tot[i],despues:b.tot[i],tope:b.bud[i]})),n:Object.keys(b.dish).length,
-    changes:ids.map(id=>({id,antes:a.dish[id]||null,despues:b.dish[id]||null})),apply(){put(next);save()}};
+    changes:menuDiff(a,b),apply(){put(next);save()}};
 }
 function previewShop(want){
   let t=null;
   preparingScreen(()=>{t=tryHome(want)},()=>{
     if(!t){toast("No he podido calcularlo. No he cambiado nada");return}
-    const nm=id=>id?esc(RX[id].name):"sin plato",v=Number(want.budget.month)||0,over=t.months.filter(x=>x.tope!=null&&x.despues>x.tope+1);
+    const v=Number(want.budget.month)||0,over=t.months.filter(x=>x.tope!=null&&x.despues>x.tope+1);
     showDialog(`<div class="mod">${closeBtn}<h2>Esto es lo que cambia</h2>
       <p class="small muted">Aún no he tocado nada. Míralo y decide.</p>
       <table class="wtable"><tr><th style="text-align:left">Compra del mes</th><th>Ahora</th><th>Quedaría</th>${v?"<th>Tope</th>":""}</tr>
@@ -189,7 +186,7 @@ function previewShop(want){
       ${v?`<p class="small">${budgetNote(v)}</p>`:""}
       ${over.length?`<div class="warnbox small">Con ese tope no llego en ${over.map(x=>esc(mName(x.m))).join(" ni en ")}: es lo más barato que encaja con vuestra casa.</div>`:""}
       <p><b>${t.changes.length?`Cambian ${t.changes.length} de ${t.n} platos.`:"No cambia ningún plato."}</b> ${t.changes.length?`<span class="small muted">Lo ya comprado, cocinado o elegido a mano se queda.</span>`:""}</p>
-      ${t.changes.length?`<details class="more"><summary>Ver qué platos cambian</summary>${t.changes.slice(0,40).map(c=>`<div class="fixed"><span><b>${nm(c.despues)}</b><small>${esc(DSHORT[dow(c.id.slice(0,10))])} ${esc(shortDate(c.id.slice(0,10)))}, ${esc(c.id.slice(11))} · antes: ${nm(c.antes)}</small></span></div>`).join("")}${t.changes.length>40?`<p class="small muted">…y ${t.changes.length-40} más.</p>`:""}</details>`:""}
+      ${dishChangesHTML(t.changes)}
       <div class="actions"><button class="btn wide" id="pvOk">Aplicar el cambio</button><button class="btn ghost wide" data-x>Dejarlo como estaba</button></div></div>`);
     dlg.querySelector("#pvOk").onclick=()=>{t.apply();dlg.close();render();toast(v?"Hecho: menú ajustado a "+eur(v)+" al mes":"Hecho: menú actualizado")};
   },{redo:true,coins:Number(want.budget.month)>0,title:"Probando *el cambio*",sub:"Calculo cómo quedaría, sin tocar tu menú todavía.",msgs:["Probando platos y precios…","Aprovechando paquetes que ya compras…","Repasando alergias y dietas…","Comparando con lo que tienes…"]});
@@ -290,7 +287,7 @@ function stepBody(fullId){
     return h+`<div class="okbox small">${n<10?"⚠️ ":"✓ "}<b>${n}</b> ${n===1?"plato encaja":"platos encajan"} con vuestra casa.</div>`;
   }
   if(id==="super"){const ch=H.supers&&H.supers.length?H.supers:[H.super||"mercadona"],ok=x=>superHasPrices(x.id);
-    const tile=x=>{const on=ch.includes(x.id);return `<button type="button" class="suptile" data-super="${x.id}" aria-pressed="${on}" ${ok(x)?"":"disabled"} style="--brand:${x.color||"var(--ink)"}"><span class="tick">✓</span>${x.logo?`<img class="slogo" src="${esc(x.logo)}" alt="${esc(x.nombre)}">`:`<b class="wm">${esc(x.nombre)}</b>`}<small>${ok(x)?(x.id==="mercadona"?"Precios de tu zona":"Precios semanales"):"Próximamente"}</small></button>`};
+    const tile=x=>{const on=ch.includes(x.id);return `<button type="button" class="suptile" data-super="${x.id}" aria-pressed="${on}" ${ok(x)?"":"disabled"} style="--brand:${x.color||"var(--ink)"}"><span class="tick">✓</span>${x.logo?`<img class="slogo" src="${esc(x.logo)}" alt="${esc(x.nombre)}">`:`<b class="wm">${esc(x.nombre)}</b>`}<small>${ok(x)?(x.id==="mercadona"?"Precios de tu zona":superFresh(x.id)?"Precios semanales":"Precios del "+esc(dayTxt(superDate(x.id)))):"Próximamente"}</small></button>`};
     return `<div class="field"><label for="wzCp">Tu código postal <span class="muted">(opcional)</span></label><input id="wzCp" type="text" inputmode="numeric" maxlength="5" value="${esc(H.cp)}" placeholder="Por ejemplo, 08784" autocomplete="postal-code">
       <div class="hint">${H.municipio&&H.cp===H.cpLooked?`📍 ${esc(H.municipio)} · tus precios y tus festivos`:"Con él uso los precios de tu zona y tus festivos. Si lo dejas vacío, verás precios de referencia de la zona de Barcelona."}</div></div>
     ${(H.cpPlaces||[]).length>1&&H.cp===H.cpLooked?`<div class="field"><label>¿Cuál es tu pueblo?</label><div class="chips">${H.cpPlaces.map(p=>chip("data-place",p,H.municipio===p,esc(p))).join("")}</div></div>`:""}
@@ -320,7 +317,7 @@ function stepBody(fullId){
   if(id==="zona"){const ch=H.supers&&H.supers.length?H.supers:[H.super||"mercadona"],ok=x=>superHasPrices(x.id);
     return `<p class="lead">¿Dónde te viene bien comprar? Marca todos los supermercados, aunque solo vayas a la tienda: comparo sus precios cada semana.</p>
     <div class="supgrid">${SUPERS.slice().sort((a,b)=>ok(b)-ok(a)).map(x=>{const on=ch.includes(x.id),sin=(x.sin_reparto||[]).includes(H.cp);
-      return `<button type="button" class="suptile" data-super="${x.id}" aria-pressed="${on}" ${ok(x)?"":"disabled"} style="--brand:${x.color||"var(--ink)"}"><span class="tick">✓</span>${x.logo?`<img class="slogo" src="${esc(x.logo)}" alt="${esc(x.nombre)}">`:`<b class="wm">${esc(x.nombre)}</b>`}<small>${ok(x)?(H.super===x.id&&ch.length>1?"Principal":sin?"Solo en tienda":x.id==="mercadona"?"Precios de tu zona":"Precios semanales"):"Próximamente"}</small></button>`}).join("")}</div>
+      return `<button type="button" class="suptile" data-super="${x.id}" aria-pressed="${on}" ${ok(x)?"":"disabled"} style="--brand:${x.color||"var(--ink)"}"><span class="tick">✓</span>${x.logo?`<img class="slogo" src="${esc(x.logo)}" alt="${esc(x.nombre)}">`:`<b class="wm">${esc(x.nombre)}</b>`}<small>${ok(x)?(H.super===x.id&&ch.length>1?"Principal":sin?"Solo en tienda":x.id==="mercadona"?"Precios de tu zona":superFresh(x.id)?"Precios semanales":"Precios del "+esc(dayTxt(superDate(x.id)))):"Próximamente"}</small></button>`}).join("")}</div>
     <p class="small muted" style="margin:-8px 0 14px">Los logotipos son de sus marcas y solo sirven para reconocer cada súper (imágenes de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>).</p>
     ${ch.length>1?`<div class="field"><label>Tu supermercado principal</label><div class="chips">${ch.map(s=>chip("data-mainsup",s,H.super===s,esc(superById(s).nombre))).join("")}</div></div>
     <div class="field"><label>¿Cómo hago la lista?</label><div class="chips">${chip("data-strat","barato",H.shop.strategy==="barato","Cada cosa donde sea más barata")}${chip("data-strat","principal",H.shop.strategy!=="barato","Todo en el principal")}</div>
@@ -659,10 +656,10 @@ function startAfinar(keys){
   wiz={i:0,single:null,afinar:ids,started:true};tab="wizard";render();scrollTo(0,0);
 }
 function finishAfinar(){
-  const inv=S.afinar&&S.afinar.invite;wiz={i:0,single:null};
+  const inv=S.afinar&&S.afinar.invite,was=menuLook();wiz={i:0,single:null};
   preparingScreen(()=>{redoFromToday();checkBudget()},()=>{
     if(inv){S.afinar.invite=false;tab="perfil";accOpen.add("compartir");render();toast("Invita desde aquí a tu familiar")}
-    else{tab="menu";render();toast("Menú rehecho con lo que me has contado")}},{redo:true,title:"Rehaciendo *tu menú*",sub:"Con lo que me has contado.",msgs:["Teniendo en cuenta lo nuevo…","Buscando platos que encajen…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
+    else{tab="menu";render();toast("Menú rehecho con lo que me has contado");showChanges(was)}},{redo:true,title:"Rehaciendo *tu menú*",sub:"Con lo que me has contado.",msgs:["Teniendo en cuenta lo nuevo…","Buscando platos que encajen…","Repasando alergias y dietas…","Rehaciendo la lista de la compra…"]});
 }
 // En el Menú: después del primer menú, "¿Quieres afinarlo más?" (y luego, siempre a mano)
 function afinarCard(){

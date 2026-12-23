@@ -819,7 +819,7 @@ function openRecipe(id,sid){
         <div class="rright"><button class="rbtn ${fav?"on":""}" data-love aria-label="Me encanta"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><span class="rprice">${eur(cost)}<small>/ración</small></span></div></div>
       ${photoCredit(r)}
       <div class="rtags">${tags.map(t=>`<span>${t}</span>`).join("")}</div>
-      <h2 class="rtitle">${esc(r.name)}</h2>
+      <h2 class="rtitle">${esc(r.name)}</h2>${sl?whyHTML(sl,r):""}
       ${(()=>{const bad=S.people.filter(p=>!canEat(p,r));return bad.length?`<div class="warnbox" style="margin:6px 0">⛔ <b>No apto para ${bad.map(p=>esc(isMe(p)?"ti":personName(p))).join(" ni ")}</b>: ${bad.map(p=>esc(whyCant(p,r))).filter((x,i,a)=>a.indexOf(x)===i).join(", ")}. No lo pondré en un día en que coma.</div>`:""})()}
       ${recipeAllergens(r).length?`<div class="chips" style="margin:2px 0 4px">${recipeAllergens(r).map(a=>`<span class="pill carga">⚠️ ${esc(ALLERGENS[a].split(" (")[0])}</span>`).join("")}</div>`:`<div class="small muted">Sin alérgenos principales</div>`}${r.sug?`<div class="small muted">💡 ${r.author?"Sugerida por "+esc(r.author):"Sugerida por la comunidad"}</div>`:""}
       <div class="scards">
@@ -1059,26 +1059,34 @@ function orderBlock(l,kind){
   for(const [pid,o] of del)h+=`<li><span class="del">Quitar</span> ${esc(P[pid].name)} (tenías ${o})</li>`;
   return h+`</ul><button class="btn small" data-saveorder="${kind}">Hecho: guardar este como mi ${name}</button></div>`;
 }
-// Comparativa: esta lista en cada supermercado elegido, y lo que ahorras repartiendo
-function compareCard(l){
-  const rows=compareSupers(l), best=rows[0], mix=l.cost;
-  return `<details class="card cmp"><summary><b>Comparar supermercados</b> <span class="small muted">· ${cheapestMode()?`repartiendo ahorras ${eur(Math.max(0,rows.find(r=>r.sid===mainSuper()).cost-mix))}`:`el más barato: ${esc(superById(best.sid).nombre)}`}</span></summary>
-    <table class="wtable">${rows.map(r=>`<tr><td>Todo en ${esc(superById(r.sid).nombre)}${r.miss?` <small class="muted">(${r.miss} sin precio)</small>`:""}</td><td>${eur(r.cost)}</td></tr>`).join("")}
-    ${cheapestMode()?`<tr><td><b>Repartido (lo que ves abajo)</b></td><td><b>${eur(mix)}</b></td></tr>`:""}</table>
-    <p class="small muted">Sin contar envíos. Precios de las webs de cada súper del ${esc(PS&&PS.ejecutado?longDate(PS.ejecutado.slice(0,10)).replace(/^\w+, /,""):"")}. Si el envase es distinto, se calcula el precio para la misma cantidad.</p>
-    <div class="chips">${chip("data-strat","principal",!cheapestMode(),"Todo en "+esc(superById(mainSuper()).nombre))}${chip("data-strat","barato",cheapestMode(),"Cada cosa donde sea más barata")}</div></details>`;
+// Comparativa: la misma compra del mes en cada supermercado, con la fecha de sus precios. Los que los tienen viejos o incompletos, aparte
+const dayTxt=d=>d?shortDate(d.slice(0,10)):"sin fecha";
+function compareCard(m){
+  const l=monthItems(m);if(!l.items.length)return "";
+  const main=mainSuper(),all=compareSupers(l),rows=all.filter(r=>r.ok||r.sid===main),out=all.filter(r=>!r.ok&&r.sid!==main),good=rows.filter(r=>r.ok),best=good[0],mine=rows.find(r=>r.sid===main);
+  const nm=r=>esc(superById(r.sid).nombre),mix=cheapestMode()?l.items.reduce((t,i)=>t+i.cost,0):null,mineBad=mine&&!mine.ok;
+  const row=r=>`<div class="cmprow ${r===best?"best":""}"><span><b>${nm(r)}</b><small>${r.sid===main?"El tuyo · ":""}precios del ${esc(dayTxt(r.date))}${r.miss?` · ${r.miss} de ${r.n} sin precio`:""}${delivers(r.sid)?"":" · en tu zona, solo en tienda"}</small></span>
+      <span class="r"><b>${eur(r.cost)}</b>${r===best?`<small class="okt">La más barata</small>`:""}</span>${r.sid===main&&mix==null?"":`<button class="btn ghost small" data-usesup="${esc(r.sid)}">Comprar en ${nm(r)}</button>`}</div>`;
+  const top=rows.slice(0,3);if(mine&&!top.includes(mine))top.push(mine);const rest=rows.filter(r=>!top.includes(r));
+  const head=mix!=null?`Repartes la compra entre ${chosenSupers().length} súperes: ${eur(mix)}, sin contar envíos.`:mineBad?`Los precios de ${nm(mine)} ${mine.fresh?"están incompletos":"son del "+esc(dayTxt(mine.date))}: no puedo decirte si te compensa cambiar.`
+    :best&&best!==mine&&mine.cost-best.cost>0.5?`En ${nm(best)} te saldría ${eur(mine.cost-best.cost)} más barata que en ${nm(mine)}.`:good.length>1?`${nm(mine)} es donde sale más barata.`:"Ahora mismo no hay otros súperes con precios recientes.";
+  return `<div class="card cmp" id="cmpCard"><h2>¿Dónde sale más barata?</h2><p class="small" style="margin:4px 0 8px">La compra de ${esc(mName(m))}, con el mismo menú. ${head}</p>
+    ${top.map(row).join("")}${rest.length?`<details class="more"><summary>Ver ${rest.length} más</summary>${rest.map(row).join("")}</details>`:""}
+    ${out.length?`<p class="small muted">No comparo ${out.map(r=>`${nm(r)} (${r.fresh?`le faltan ${r.miss} de ${r.n} precios`:`precios del ${esc(dayTxt(r.date))}`})`).join(", ")}.</p>`:""}
+    <details class="more"><summary>De dónde salen los precios</summary><p class="small muted">De la web de cada súper, sin envíos. ${rows.length>1?"Los de Mercadona son los de tu zona si has puesto el código postal; los demás, de una zona de Barcelona. ":""}Si el envase es de otro tamaño, calculo lo que costaría la misma cantidad. Lo que un súper no tiene lo cuento al precio de Mercadona.</p></details>
+    ${chosenSupers().length>1?`<div class="chips" style="margin-top:8px">${chip("data-strat","principal",!cheapestMode(),"Todo en "+esc(superById(main).nombre))}${chip("data-strat","barato",cheapestMode(),"Cada cosa donde sea más barata")}</div>`:""}</div>`;
 }
-// Tarjeta: qué forma de comprar sale más barata este mes
+// Tarjeta «Envío o tienda»: cuánto se paga de envíos este mes según cómo se compre
 function shopPlanCard(m){
   const {plans,cur,best,cheapest}=shopPlans(m);if(plans.length<2)return "";
   const curFees=cur?cur.fees:null, save=curFees!=null?curFees-best.fees:0;
   const isBest=cur&&cur.id===best.id;
-  return `<details class="card shopplan"><summary><b>${ico("bulb")} Cómo comprar más barato</b> <span class="small muted">· ${isBest?"ya usas la mejor opción":save>0.01?`puedes ahorrar ${eur(save)} este mes`:"compara las opciones"}</span></summary>
+  return `<details class="card shopplan"><summary><b>${ico("truck")} Envío o tienda</b> <span class="small muted">· ${isBest?"ya usas la mejor opción":save>0.01?`puedes ahorrar ${eur(save)} de envíos`:"compara las opciones"}</span></summary>
     <p class="small muted" style="margin:8px 0">La compra del mes (despensa y congelados) y la de cada semana (fresco) se pueden hacer de forma distinta. Envíos de ${esc(superInfo().nombre||"tu supermercado")} en todo el mes:</p>
-    ${plans.map(p=>`<div class="spl ${p.id===best.id?"best":""}"><span><b>${esc(p.t)}</b><small>${esc(p.d)}${p.orders?` · ${p.orders} ${p.orders===1?"pedido":"pedidos"}`:""}${p.trips?` · ${p.trips} ${p.trips===1?"viaje":"viajes"} a la tienda`:""}${p.below?` · <span class="up">${p.below} ${p.below===1?"no llega":"no llegan"} al mínimo</span>`:""}</small></span>
+    ${plans.map(p=>`<div class="spl ${p.id===best.id?"best":""}"><span><b>${esc(p.t)}</b><small>${esc(p.d)}${p.orders?` · ${p.orders} ${p.orders===1?"pedido":"pedidos"}`:""}${p.trips?` · ${p.trips} ${p.trips===1?"viaje":"viajes"} a la tienda`:""}${p.below?` · <span class="up">${p.below} ${p.below===1?"no llega":"no llegan"} al mínimo</span>`:""}</small>${p.auto?`<small>${p.auto===1?"Una compra no llega":p.auto+" compras no llegan"} a los ${eur(p.min)} de pedido mínimo: esas las haces en tienda.</small>`:""}</span>
       <span class="r"><b>${p.fees?eur(p.fees):"0 €"}</b>${p.id===best.id?`<small class="okt">Recomendada</small>`:p.id===cheapest.id?`<small class="okt">Lo más barato</small>`:""}${cur&&p.id===cur.id?`<small>La tuya</small>`:""}</span>
       ${cur&&p.id===cur.id?"":`<button class="btn ${p.id===best.id?"":"ghost"} small" data-splan="${p.id}">Usar</button>`}</div>`).join("")}
-    <p class="small muted" style="margin:8px 0 0">Los precios de los productos son los mismos; cambia lo que pagas de envío.${chosenSupers().length>1?" Con varios supermercados se cuenta el envío de cada uno.":""}</p></details>`;
+    <p class="small muted" style="margin:8px 0 0">Aquí solo se comparan los envíos: los productos cuestan lo mismo.${chosenSupers().length>1?" Con varios supermercados se cuenta el envío de cada uno.":""}</p></details>`;
 }
 // Compra en dos bloques fijos: el pedido del mes y el fresco de la semana (quien compra cada semana, solo la semana)
 let pedSel=null, pedOpen=false;   // mes del pedido que se ve (null: el que toca) y si su lista está desplegada
@@ -1113,7 +1121,7 @@ function shopListHTML(m,sh,key){
     h+=`<div class="warnbox">${l.groups.length>1?esc(superById(bg.sup).nombre)+": n":"N"}o llegas al pedido mínimo (${eur(bg.min)}): faltan ${eur(bg.min-bg.cost)}.${wi!=null?` <button class="btn small" data-fillmin>Completar con cosas del mes</button>`:" Pásala a compra en tienda o junta compras."}</div>`}
   {const bg=sh.bags[key]||[];if(bg.length){const done=bg.filter(b=>(S.bags||{})[b.id]).length;
     h+=`<details class="frzcard"><summary><span class="fzi">${ico("snowflake")}</span><span><b>Al llegar: ${bg.length} ${bg.length===1?"bolsa":"bolsas"} para congelar</b><small>${done===bg.length?"✓ Todas hechas":`${done} de ${bg.length} hechas · una bolsa por plato, con su día`}</small></span></summary>
-      ${bg.map(b=>{const r=RX[b.rid],on=!!(S.bags||{})[b.id];return `<label class="bag ${on?"done":""}"><input type="checkbox" data-bag="${esc(b.id)}" ${on?"checked":""}>${r?dishImg(r,"s"):prodImg(b.pid)}<span><b>${esc(P[b.pid].name)} · ${fmtQty(b.q,P[b.pid].unit)}</b><small>Etiqueta: ${esc(DAYS[dow(b.date)])} ${esc(shortDate(b.date))}${r?" · "+esc(r.name):""}</small></span></label>`}).join("")}
+      ${bg.map(b=>{const r=RX[b.rid],on=!!(S.bags||{})[b.id];return `<label class="bag ${on?"done":""}"><input type="checkbox" data-bag="${esc(b.id)}" ${on?"checked":""}>${r?dishImg(r,"s"):prodImg(b.pid)}<span><b>${esc(P[b.pid].name)} · ${P[b.pid].unit==="ud"?fmtQty(b.q,"ud"):fmtQty(kitchenQ(b.q),P[b.pid].unit)}</b><small>Etiqueta: ${esc(DAYS[dow(b.date)])} ${esc(shortDate(b.date))}${r?" · "+esc(r.name):""}</small></span></label>`}).join("")}
       <p class="small muted" style="margin:8px 2px 0">Aplana las bolsas para que se congelen y descongelen antes. La noche antes de cada día te aviso de pasarla a la nevera.</p></details>`}}
   // Por secciones, en el orden en que se recorre la tienda; por defecto solo va abierta la primera sección con cosas por coger
   const multi=l.groups.length>1,AO=aisleOpen[k]=aisleOpen[k]||{};let firstOpen=null;
@@ -1131,7 +1139,7 @@ function shopListHTML(m,sh,key){
       for(const it of bySec[sec].sort((a,b)=>P[a.pid].name.localeCompare(P[b.pid].name))){
         const ck=checkKey(m,key,it.pid),done=!!S.checks[ck],moved=(S.assign[m]||{})[it.pid]!=null&&key!=="mes";
         const sx=it.sup!=="mercadona"&&PS&&PS.supers[it.sup]?PS.supers[it.sup].productos[it.pid]:null;
-        h+=`<label class="item ${done?"done":""}"><input type="checkbox" data-ck="${ck}" ${done?"checked":""}>${prodImg(it.pid)}<span class="t">${it.packs} × ${esc(P[it.pid].name)}<small>Necesitas ${fmtQty(it.q,P[it.pid].unit)}${it.have&&!done?` (ya tienes ${fmtQty(it.have,P[it.pid].unit)} en casa)`:""}${P[it.pid].keep==="congelar"?", para congelar":""}${recurringFor(m).some(r=>r.pid===it.pid&&(r.freq==="semana")===(key!=="mes"))?" · lo compras siempre":""}${(((S.extraBuy||{})[m]||{})[key]||{})[it.pid]?" · te faltaba en la despensa":""}${moved?" · adelantado de la compra del mes":""}${sx?` · ${esc(sx.nombre)}`:""}</small></span><span class="p">${eur(it.cost)}${upTag(it.pid)}</span>${l.mode==="online"&&prodUrl(it)?`<a class="mlink" href="${esc(prodUrl(it))}" target="_blank" rel="noopener" aria-label="Abrir ${esc(P[it.pid].name)} en ${esc(superById(it.sup).nombre||"el súper")}">🛒</a>`:""}</label>`}
+        h+=`<label class="item ${done?"done":""}"><input type="checkbox" data-ck="${ck}" ${done?"checked":""}>${prodImg(it.pid)}<span class="t">${it.packs} × ${esc(P[it.pid].name)}<small>${buyTxt(it.pid,it.packs,it.q)}${it.have&&!done?` (ya tienes ${fmtQty(it.have,P[it.pid].unit)} en casa)`:""}${P[it.pid].keep==="congelar"?", para congelar":""}${recurringFor(m).some(r=>r.pid===it.pid&&(r.freq==="semana")===(key!=="mes"))?" · lo compras siempre":""}${(((S.extraBuy||{})[m]||{})[key]||{})[it.pid]?" · te faltaba en la despensa":""}${moved?" · adelantado de la compra del mes":""}${sx?` · ${esc(sx.nombre)}`:""}</small></span><span class="p">${eur(it.cost)}${upTag(it.pid)}</span>${l.mode==="online"&&prodUrl(it)?`<a class="mlink" href="${esc(prodUrl(it))}" target="_blank" rel="noopener" aria-label="Abrir ${esc(P[it.pid].name)} en ${esc(superById(it.sup).nombre||"el súper")}">🛒</a>`:""}</label>`}
       h+=`</details>`});
   }
   if((l.covered||[]).length)h+=`<p class="small muted" style="margin:6px 2px">🧺 No lo compro porque ya lo tienes en casa: ${esc(l.covered.map(x=>P[x.pid].name.toLowerCase()).join(", "))}.</p>`;
@@ -1214,11 +1222,10 @@ function renderCompra(){
     h+=shopListHTML(month,sh,key)+`</div>`;
   }
   h+=otherWeeksHTML(sh,key);
+  if(hasPlan)h+=compareCard(pm||month);
   // Todo lo secundario, plegado
-  const lMore=monthly&&shP?shP.lists.mes:l;
-  h+=`<details class="card cmore"><summary><b>Más opciones</b> <span class="small muted">· comparar, compartir, gasto y precios</span></summary>
+  h+=`<details class="card cmore"><summary><b>Más opciones</b> <span class="small muted">· compartir, envíos, gasto y precios</span></summary>
     <p class="small muted" style="margin:10px 0 0">${priceLine()}</p>`;
-  if(lMore&&lMore.items.length&&chosenSupers().length>1)h+=compareCard(lMore);
   if(servidorOn())h+=`<button class="btn ghost small" id="shareMenuC" style="margin-top:10px">${ico("users")} ${S.share?"Compartida con alguien de casa":"Compartir con alguien de casa"}</button>`;
   if(monthly&&shP){const lm=shP.lists.mes;if(lm&&lm.items.length&&lm.groups.length===1&&lm.groups[0].sup==="mercadona")h+=orderBlock(lm,"mes")}
   if(l&&key!=="mes"&&l.items.length&&l.groups.length===1&&l.groups[0].sup==="mercadona")h+=orderBlock(l,"semana");
@@ -1248,6 +1255,8 @@ function renderCompra(){
   main.querySelectorAll("[data-splan]").forEach(b=>b.onclick=()=>{const p=SHOP_PLANS.find(x=>x.id===b.dataset.splan),pm2=pm||month;
     S.home.shop.monthMode=p.month;S.home.shop.weekMode=p.week;for(const k of Object.keys(S.modes))if(k.startsWith(pm2+"|"))delete S.modes[k];
     save();render();toast("Hecho: "+p.t.toLowerCase())});
+  main.querySelectorAll("[data-usesup]").forEach(b=>b.onclick=()=>{const undo=useSuper(b.dataset.usesup);render();
+    toastAction(`Lista con los precios de ${superById(mainSuper()).nombre}: ${eur(monthItems(pm||month).items.reduce((t,i)=>t+i.cost,0))} en ${mName(pm||month)}`,"Deshacer",()=>{undo();render()})});
   main.querySelectorAll("[data-strat]").forEach(b=>b.onclick=()=>{S.home.shop.strategy=b.dataset.strat;save();render();toast(b.dataset.strat==="barato"?"Cada producto, donde sale más barato":"Todo en "+superById(mainSuper()).nombre)});
   main.querySelectorAll("[data-spent]").forEach(i=>i.onchange=()=>{const v=i.value,sk=i.dataset.spent;if(v==="")delete S.spent[sk];else S.spent[sk]=Number(v);save()});
   main.querySelectorAll("[data-saveorder]").forEach(b=>b.onclick=()=>{const kind=b.dataset.saveorder,lst=kind==="mes"?(shP||sh).lists.mes:l;if(!lst)return;const items={};for(const it of lst.items)items[it.pid]=it.packs;S.orders[kind]={items,savedAt:todayISO()};save();render();toast("Pedido guardado")});

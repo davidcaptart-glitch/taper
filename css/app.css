@@ -1328,3 +1328,13 @@ dialog:has(.mod.ped){background:var(--bg)}
 .cmprep{padding:12px 14px}
 .cmprep.msw{border:0}
 .cmday .small{line-height:1.35}
+/* Comparativa de súperes y «Por qué este plato» */
+.cmprow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px;border-radius:14px;background:var(--surface-2);margin:8px 0}
+.cmprow.best{box-shadow:inset 0 0 0 2px var(--accent)}
+.cmprow small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.cmprow .r{text-align:right;font-variant-numeric:tabular-nums}
+.cmprow .okt{color:var(--accent);font-weight:650}
+.cmprow .btn{grid-column:1/-1;justify-self:start}
+.whybox ul{list-style:none;margin:6px 0 0;padding:0}
+.whybox li{display:flex;gap:8px;margin:5px 0}
+.alt[data-chg]{box-sizing:border-box;width:100%;max-width:100%;margin-left:0;margin-right:0}

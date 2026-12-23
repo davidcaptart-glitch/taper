@@ -41,6 +41,12 @@ const halfTxt=n=>{const v=Math.max(0.5,Math.round(Number(n)*2)/2),i=Math.floor(v
 const racTxt=n=>halfTxt(n);
 // Gramos y mililitros redondeados como en una receta: de 5 en 5 hasta 100 y de 10 en 10 a partir de ahí (lo muy poco, tal cual)
 const kitchenQ=q=>q<20?Math.max(1,Math.round(q)):q<100?Math.round(q/5)*5:Math.round(q/10)*10;
+// Lo que se compra y lo que se usará, dicho como en la tienda: «1 docena · usarás 10», «150 g · usarás 50 g»
+function buyTxt(pid,packs,q){
+  const p=P[pid],tot=packs*p.env,ud=p.unit==="ud",use=Math.min(tot,ud?Math.max(1,Math.ceil(q-0.05)):kitchenQ(q));
+  const amt=pid==="huevos"&&p.env===12?(packs===1?"1 docena":packs+" docenas"):fmtQty(p.sec==="Fruta y verdura"&&!ud?kitchenQ(tot):tot,p.unit);
+  return use>=tot*0.93?`${amt} · lo usarás ${ud&&tot===1?"entero":"todo"}`:`${amt} · usarás ${ud?use:fmtQty(use,p.unit)}`;
+}
 // Unidades con nombre: «1 pastilla de caldo», «2 rebanadas de pan de molde»; el resto, «1 huevo», «1½ huevos»
 const UD_NAME=[[/pastilla/,"pastilla","pastillas"],[/pan de molde/,"rebanada","rebanadas"]];
 const singularName=nm=>nm.replace(/^(\S{3,}?)s\b/,"$1");

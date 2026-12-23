@@ -1046,6 +1046,19 @@
         "En iPhone, Táper pide permiso antes de subir la copia para pasar de Safari a la app.",
         "El código postal es opcional, y recién empezado ya no te pide tickets ni congelar lo que aún no has comprado."
       ]
+    },
+    {
+      "version": 126,
+      "fecha": "2026-12-23",
+      "titulo": "Una compra que se entiende",
+      "cambios": [
+        "La lista dice lo que compras y lo que usarás: «1 docena · usarás 10».",
+        "En Compra ves cuánto costaría tu compra del mes en cada súper, con la fecha de sus precios. Los que los tienen viejos o incompletos no se comparan.",
+        "Con un toque pasas toda la lista a los precios de otro súper, y se puede deshacer.",
+        "«Cómo comprar más barato» se llama ahora «Envío o tienda» y explica qué compras no llegan al pedido mínimo.",
+        "En la ficha de cada plato del menú: por qué ha salido ese plato.",
+        "Al rehacer el menú te enseño qué platos han cambiado y cuánto cuesta ahora."
+      ]
     }
   ]
 }

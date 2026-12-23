@@ -242,18 +242,28 @@ function fillToMinimum(m,wi){
   save();return {moved,ok:cost>=min,cost};
 }
 
-// Cuánto costaría esta lista entera en cada supermercado (los productos que no tiene se cuentan a precio del principal)
+// Cuánto costaría la misma compra en cada supermercado con precios. Lo que un súper no tiene se cuenta al precio de Mercadona
+// (o al estimado), que es lo mismo que usa la lista si lo eliges: lo que se enseña aquí es lo que sale después.
+// ok: sus precios son recientes y tiene casi todo (si faltan más del 15 % de los productos no se puede comparar)
 function compareSupers(l){
-  return chosenSupers().map(sid=>{let cost=0,miss=0;
-    for(const it of l.items){const v=superPrice(sid,it.pid);if(v==null){miss++;cost+=it.packs*(superPrice(mainSuper(),it.pid)??price(it.pid))}else cost+=it.packs*v}
-    return {sid,cost,miss}}).sort((a,b)=>a.cost-b.cost);
+  return (SUPERS||[]).filter(x=>superHasPrices(x.id)).map(({id:sid})=>{let cost=0,miss=0;
+    for(const it of l.items){const v=superPrice(sid,it.pid);if(v==null)miss++;cost+=it.packs*(v??(mprice(it.pid)?mprice(it.pid).precio:P[it.pid].est))}
+    const fresh=superFresh(sid);return {sid,cost,miss,n:l.items.length,date:superDate(sid),fresh,ok:fresh&&miss<=l.items.length*0.15}}).sort((a,b)=>a.cost-b.cost);
+}
+// Toda la comida del mes (la despensa y el fresco de cada semana) en una sola lista
+const monthItems=m=>({items:Object.values(shopping(m).lists).flatMap(l=>l.items)});
+// Cambiar de súper principal: la lista entera pasa a sus precios. Devuelve cómo deshacerlo
+function useSuper(sid){
+  const H=S.home,was=JSON.stringify([H.super,H.supers,H.shop.strategy]);
+  H.super=sid;H.supers=[...new Set([...(H.supers||[]),sid])];H.shop.strategy="principal";checkBudget();save();
+  return ()=>{const [a,b,c]=JSON.parse(was);H.super=a;if(b)H.supers=b;else delete H.supers;if(c)H.shop.strategy=c;else delete H.shop.strategy;checkBudget();save()};
 }
 
-/* ---------- Cómo comprar más barato ----------
+/* ---------- Envío o tienda ----------
    Compara formas de repartir la compra del mes (despensa, congelados) y la semanal (fresco):
    envíos de todo el mes y si cada pedido online llega al mínimo. */
 const SHOP_PLANS=[
-  {id:"online",month:"online",week:"online",t:"Todo online",d:"Te lo traen todo: un envío por pedido"},
+  {id:"online",month:"online",week:"online",t:"Todo online",d:"Te lo traen todo, si cada pedido llega al mínimo"},
   {id:"mixto",month:"online",week:"tienda",t:"Despensa online, fresco en tienda",d:"Un solo pedido grande al mes y el fresco lo compras tú"},
   {id:"domicilio",month:"domicilio",week:"tienda",t:"Despensa en tienda con entrega, fresco en tienda",d:"Compras en la tienda y te llevan a casa lo que pesa"},
   {id:"tienda",month:"tienda",week:"tienda",t:"Todo en tienda",d:"Sin envíos: lo llevas tú"}
@@ -268,8 +278,8 @@ function shopPlans(m){
       S.home.shop.monthMode=p.month;S.home.shop.weekMode=p.week;
       const sh=shopping(m),lists=Object.values(sh.lists).filter(l=>l.items.length);
       const fees=lists.reduce((t,l)=>t+l.fee,0),orders=lists.filter(l=>l.mode!=="tienda").length;
-      const below=lists.filter(l=>l.belowMin).length,trips=lists.filter(l=>l.mode==="tienda").length;
-      out.push({...p,fees,orders,below,trips,total:sh.total})}
+      const below=lists.filter(l=>l.belowMin).length,trips=lists.filter(l=>l.mode==="tienda").length,auto=lists.filter(l=>l.autoStore).length,min=Math.max(0,...lists.map(l=>l.autoStore?l.autoStore.min:0));
+      out.push({...p,fees,orders,below,trips,auto,min,total:sh.total})}
   }finally{S.home.shop.monthMode=keep.month;S.home.shop.weekMode=keep.week;Object.assign(S.modes,keepModes)}
   const cur=out.find(p=>p.month===keep.month&&p.week===keep.week&&!Object.keys(keepModes).length);
   // Recomendada: la más barata que te lleva la despensa a casa sin pedidos por debajo del mínimo

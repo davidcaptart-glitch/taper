@@ -218,7 +218,7 @@ function despMoreHTML(){
   h+=`</div>`;
   // Te sobrará: lo que tienes menos todo lo que piden los platos planificados (algún plato puede usar una parte antes)
   if(spare.length)h+=`<div class="card"><h2>${ico("package")} Te sobrará después del menú</h2><p class="small muted">Lo tienes en casa y los platos que ya están en el menú no lo gastan entero (unos ${eur(spare.reduce((t,x)=>t+x.q*uc(x.pid),0))}).</p>
-    ${spare.slice(0,12).map(x=>`<div class="fixed"><span>${esc(P[x.pid].name)}<small>sobrarán ${esc(fmtQty(x.q,P[x.pid].unit))}${first[x.pid]?` (lo demás es para el ${esc(DSHORT[dow(first[x.pid].date)]+" "+shortDate(first[x.pid].date))})`:""} · ${eur(x.q*uc(x.pid))}</small></span><button class="btn ghost small" data-dpuse="${x.pid}">Ponerlo en el menú</button></div>`).join("")}
+    ${spare.slice(0,12).map(x=>`<div class="fixed"><span>${esc(P[x.pid].name)}<small>sobrarán ${esc(fmtQty(P[x.pid].unit==="ud"?x.q:kitchenQ(x.q),P[x.pid].unit))}${first[x.pid]?` (lo demás es para el ${esc(DSHORT[dow(first[x.pid].date)]+" "+shortDate(first[x.pid].date))})`:""} · ${eur(x.q*uc(x.pid))}</small></span><button class="btn ghost small" data-dpuse="${x.pid}">Ponerlo en el menú</button></div>`).join("")}
     <div class="actions"><button class="btn small" id="dpRedo">${ico("repeat")} Rehacer los próximos 7 días con lo que tengo</button></div></div>`;
   // Otras cosas de los tickets (sin receta)
   const otros=ticketOtros();
@@ -330,14 +330,14 @@ function confirmRedoWithStock(){
   dlg.querySelector("#rwOk").onclick=()=>{dlg.close();redoWithStock()};
 }
 function redoWithStock(){
-  const stk={...despensaState().stock},slots=changeableSlots(7).sort((a,b)=>a.id.localeCompare(b.id));let changed=0,used=0;
+  const was=menuLook(),stk={...despensaState().stock},slots=changeableSlots(7).sort((a,b)=>a.id.localeCompare(b.id));let changed=0,used=0;
   for(const sl of slots){const start=weekStartFor(sl.date),wk=S.plans[start],was=wk.slots[sl.id]&&wk.slots[sl.id].recipe;
     delete wk.slots[sl.id];const ctx=makeCtx(start,sl.id);ctx.have=r=>2.5*stockCover(r,sl,stk);ctx.noise=0.4;
     const r=pickFor(sl,ctx);if(!r){if(was)wk.slots[sl.id]={recipe:was};continue}
     wk.slots[sl.id]={recipe:r.id};if(r.id!==was)changed++;
     for(const [pid,q] of slotIng(r,sl)){const t=Math.min(q,stk[pid]||0);used+=t*unitCost(pid);stk[pid]=(stk[pid]||0)-t}}
   for(const s of new Set(slots.map(sl=>weekStartFor(sl.date))))ensureWeek(s);
-  save();render();toast(changed?`He cambiado ${changed} ${changed===1?"plato":"platos"}: aprovechan ${eur(used)} de lo que tienes`:"Ya estaban aprovechando lo que tienes");
+  save();render();toast(changed?`He cambiado ${changed} ${changed===1?"plato":"platos"}: aprovechan ${eur(used)} de lo que tienes`:"Ya estaban aprovechando lo que tienes");showChanges(was);
 }
 
 /* ---------- Comer algo de la despensa ----------

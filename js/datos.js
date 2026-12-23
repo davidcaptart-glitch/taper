@@ -7,12 +7,14 @@ let PR = null, prOffline = false, SUPERS = [], ZONES = null, zoneMissing = false
 let PS = null;   // precios de los demás supermercados (data/precios_supers.json)
 let AJ = null;   // correcciones automáticas sacadas de los tickets de todos (servidor /ajustes)
 
+// Secciones corregidas: Mercadona guarda el tofu y el seitán con las pizzas, y ahí no los busca nadie
+const SEC_FIX={tofu:"Tofu y vegetal",seitan:"Tofu y vegetal"};
 function setProducts(list){
   P={};
-  for(const p of list)P[p.id]={id:p.id,name:p.nombre,env:p.envase,unit:p.unidad,est:p.precio_estimado,keep:p.conservacion,aisle:p.pasillo,sec:p.seccion||p.pasillo,thaw:!!p.descongelar,mid:p.mercadona_id||null,img:p.foto||null,alg:p.alergenos||[],org:p.origen||[],choice:p.eleccion||null};
+  for(const p of list)P[p.id]={id:p.id,name:p.nombre,env:p.envase,unit:p.unidad,est:p.precio_estimado,keep:p.conservacion,aisle:p.pasillo,sec:SEC_FIX[p.id]||p.seccion||p.pasillo,thaw:!!p.descongelar,mid:p.mercadona_id||null,img:p.foto||null,alg:p.alergenos||[],org:p.origen||[],choice:p.eleccion||null};
 }
 // Secciones de Mercadona en el orden habitual de recorrido de la tienda (congelados al final)
-const STORE_ORDER=["Fruta y verdura","Panadería y pastelería","Charcutería y quesos","Carne","Marisco y pescado","Huevos, leche y mantequilla","Postres y yogures",
+const STORE_ORDER=["Fruta y verdura","Panadería y pastelería","Charcutería y quesos","Carne","Marisco y pescado","Huevos, leche y mantequilla","Postres y yogures","Tofu y vegetal",
   "Pizzas y platos preparados","Aceite, especias y salsas","Arroz, legumbres y pasta","Conservas, caldos y cremas","Cereales y galletas","Cacao, café e infusiones",
   "Azúcar, caramelos y chocolate","Aperitivos","Agua y refrescos","Zumos","Bodega","Alimentación infantil","Congelados"];
 // Acepta recetas.json v1 (un aparato) y v2 (variantes por aparato, nutrición y conservación)
@@ -47,9 +49,13 @@ const mprice=pid=>{const x=PR&&PR.productos&&PR.productos[pid];return x&&typeof 
    S.home.shop.strategy: "principal" (todo en el principal) o "barato" (cada producto donde salga más barato) */
 const superById=sid=>(SUPERS||[]).find(x=>x.id===sid)||{id:sid,nombre:sid};
 const superHasPrices=sid=>sid==="mercadona"||!!(PS&&PS.supers&&PS.supers[sid]&&Object.keys(PS.supers[sid].productos||{}).length);
+// De cuándo son los precios de un súper. Con más de 14 días no se compara con él ni se recomienda
+const PRICE_DAYS=14;
+const superDate=sid=>sid==="mercadona"?(PR&&PR.fecha)||null:(PS&&PS.supers&&PS.supers[sid]&&PS.supers[sid].fecha)||null;
+const superFresh=sid=>{const d=superDate(sid);return !!d&&daysBetween(d.slice(0,10),todayISO())<=PRICE_DAYS};
 const mainSuper=()=>S.home.super||"mercadona";
-const chosenSupers=()=>{const c=(S.home.supers||[]).filter(superHasPrices);return c.includes(mainSuper())?c:[mainSuper(),...c]};
-const cheapestMode=()=>S.home.shop.strategy==="barato"&&chosenSupers().length>1;
+const chosenSupers=()=>{const c=(S.home.supers||[]).filter(s=>superHasPrices(s)&&(s===mainSuper()||superFresh(s)));return c.includes(mainSuper())?c:[mainSuper(),...c]};
+const cheapestMode=()=>S.home.shop.strategy==="barato"&&(S.home.supers||[]).length>0&&chosenSupers().length>1;
 // Precio del envase de Táper en un supermercado (se escala por tamaño si su envase es distinto)
 function superPrice(sid,pid){
   const aj=AJ&&AJ.productos&&AJ.productos[sid]&&AJ.productos[sid][pid];
