@@ -553,9 +553,9 @@ function restoreTicket(r){S.tickets=S.tickets||[];S.tickets.splice(Math.max(0,Ma
 // Aviso con «Deshacer» (el aviso normal no tiene botones)
 function undoToast(msg,fn){
   const el=document.getElementById("toast");if(!el)return toast(msg);
-  el.innerHTML=`${esc(msg)} <button class="tkundo" type="button">Deshacer</button>`;el.classList.add("on","undo");clearTimeout(el._t);
+  el.innerHTML=`${esc(msg)} <button class="tkundo" type="button">Deshacer</button>`;el.classList.add("undo");
   el.querySelector("button").onclick=()=>{clearTimeout(el._t);el.classList.remove("on","undo");fn()};
-  el._t=setTimeout(()=>el.classList.remove("on","undo"),6000);
+  showToast(el,6000);
 }
 function deleteTicket(id){
   const t=(S.tickets||[]).find(x=>x.id===id);if(!t)return;

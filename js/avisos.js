@@ -517,8 +517,8 @@ async function buyItem(k){
 function previewLook(k){
   const st=document.documentElement.style;
   if(k.startsWith("tema_")){const a=ACCENTS[k.slice(5)];document.body.className=document.body.className.replace(/\bskin-\S+/g,"").trim();
-    st.setProperty("--accent",a[0]);st.setProperty("--accent-2",a[1]);st.setProperty("--accent-soft",a[2]);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",a[0])}
-  if(k.startsWith("skin_")){["--accent","--accent-2","--accent-soft"].forEach(v=>st.removeProperty(v));loadSkinFonts();document.body.className=document.body.className.replace(/\bskin-\S+/g,"").trim();document.body.classList.add("skin-"+k.slice(5))}
+    st.setProperty("--accent",a[0]);st.setProperty("--accent-2",a[1]);st.setProperty("--accent-soft",a[2]);st.setProperty("--btn-mix",a[3]||"");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",a[0])}
+  if(k.startsWith("skin_")){["--accent","--accent-2","--accent-soft","--btn-mix"].forEach(v=>st.removeProperty(v));loadSkinFonts();document.body.className=document.body.className.replace(/\bskin-\S+/g,"").trim();document.body.classList.add("skin-"+k.slice(5))}
 }
 // Comprar desde Perfil: primero se ve cómo queda; si no se compra, todo vuelve a como estaba
 function askBuy(k){const v=SHOP[k];if(!v)return;
@@ -534,11 +534,11 @@ function askBuy(k){const v=SHOP[k];if(!v)return;
   if(look){const t=setInterval(()=>{if(dlg.open&&dlg.querySelector("#bkOk"))return;clearInterval(t);if(lookPreview!==k)return;lookPreview=null;applyAccent();applySkin()},150)}
   dlg.querySelector("#bkOk").onclick=async e=>{e.target.disabled=true;if(await buyItem(k)){bought=true;dlg.close()}else e.target.disabled=false};
 }
-const ACCENTS={rojo:["#D22F2A","#B42520","#FBE8E7"],oliva:["#5B7F2A","#4A6A20","#EEF4E3"],marino:["#1F4E8C","#173E70","#E6EEF9"],mostaza:["#B97F0F","#9C6A0B","#FBF1DC"],berenjena:["#6B2D5C","#56234A","#F4E6F0"],naranja:["#D2601A","#B04E12","#FCEBDD"],turquesa:["#0E8A8A","#0A6F6F","#E0F3F3"],rosa:["#C2366E","#A12A5B","#FBE6EE"],lavanda:["#6B55B5","#574497","#EEEAF9"],grafito:["#3D4552","#2C333D","#E9EBEE"]};
+const ACCENTS={rojo:["#D22F2A","#B42520","#FBE8E7"],oliva:["#5B7F2A","#4A6A20","#EEF4E3"],marino:["#1F4E8C","#173E70","#E6EEF9"],mostaza:["#B97F0F","#9C6A0B","#FBF1DC","85%"],berenjena:["#6B2D5C","#56234A","#F4E6F0"],naranja:["#D2601A","#B04E12","#FCEBDD","91%"],turquesa:["#0E8A8A","#0A6F6F","#E0F3F3","95%"],rosa:["#C2366E","#A12A5B","#FBE6EE"],lavanda:["#6B55B5","#574497","#EEEAF9"],grafito:["#3D4552","#2C333D","#E9EBEE"]};
 let lookPreview=null;   // color o estética que se está probando antes de comprar
 function applyAccent(){if(lookPreview){previewLook(lookPreview);return}const a=ACCENTS[S.accent]&&(S.accent==="rojo"||owns("tema_"+S.accent))?ACCENTS[S.accent]:null,st=document.documentElement.style;
-  if(!a){["--accent","--accent-2","--accent-soft"].forEach(v=>st.removeProperty(v));return}
-  st.setProperty("--accent",a[0]);st.setProperty("--accent-2",a[1]);st.setProperty("--accent-soft",a[2]);
+  if(!a){["--accent","--accent-2","--accent-soft","--btn-mix"].forEach(v=>st.removeProperty(v));return}
+  st.setProperty("--accent",a[0]);st.setProperty("--accent-2",a[1]);st.setProperty("--accent-soft",a[2]);st.setProperty("--btn-mix",a[3]||"");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content",a[0]);}
 async function fillStats(){
   const box=document.getElementById("coinsBox");if(!box||!servidorOn())return;

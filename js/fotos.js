@@ -23,6 +23,14 @@ function dishImg(r,size="s"){
   return `<span class="dish ${size} n${ps.length}" aria-hidden="true">${ps.map(p=>`<img src="${esc(P[p].img)}" alt="" loading="lazy" decoding="async">`).join("")}</span>`;
 }
 
+// Si una foto no carga (sin conexión, enlace caído…), en su sitio queda un dibujo y no un hueco en blanco
+document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG")return;
+  const d=i.closest(".dish");
+  if(d){i.remove();if(!d.querySelector("img")){d.classList.remove("photo");d.classList.add("noimg");d.textContent="🍽️"}}
+  else if(i.classList.contains("pimg")){const s=document.createElement("span");s.className=i.className+" noimg";s.textContent="🥫";i.replaceWith(s)}
+  else if(i.classList.contains("slogo")){const b=document.createElement("b");b.className="wm";b.textContent=i.alt;i.replaceWith(b)}
+},true);
+
 /* ---------- Fotos propias (IndexedDB) ---------- */
 function photoDB(){return new Promise((ok,ko)=>{const rq=indexedDB.open("taper-fotos",1);rq.onupgradeneeded=()=>rq.result.createObjectStore("fotos");rq.onsuccess=()=>ok(rq.result);rq.onerror=()=>ko(rq.error)})}
 async function loadMyPhotos(){

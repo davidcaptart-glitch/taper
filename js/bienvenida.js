@@ -58,8 +58,10 @@ const stepKind=id=>id.split(":")[0];
 /* ---------- Pantalla de bienvenida (antes de la primera pregunta) ---------- */
 function renderWelcome(){
   const pick=["marmitako","padthai","tacospastor","salmorejo","curry"].map(id=>RX[id]).filter(r=>r&&hasPhoto(r)).slice(0,3);
+  // Ejemplo: la semana que viene de una casa de dos (cifras sacadas de la propia app)
+  const d0=addDays(mondayOf(todayISO()),7),dn=i=>Number(addDays(d0,i).slice(8)),mon=d=>shortDate(d).split(" ")[1]||"";
   const days=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
-  const card=(r,dia,n)=>`<div class="mday">${dia} <small>${n} nov</small></div><div class="mcard"><span class="mimg" style="background-image:url('${esc(dishPhoto(r))}')"></span><span><span class="mtags"><i>${r.type==="c"?"Con hidratos":"Ligera"}</i>${(r.prot||0)>=30?"<i>Alto en proteína</i>":""}</span><b>${esc(r.name)}</b><small>Para 2 · ${recipeTime(r)} min</small></span><span class="mp">${eur(rationCost(r))}<small>/rac.</small></span></div>`;
+  const card=(r,dia,n)=>`<div class="mday">${dia} <small>${esc(shortDate(addDays(d0,n)))}</small></div><div class="mcard"><span class="mimg" style="background-image:url('${esc(dishPhoto(r))}')"></span><span><span class="mtags"><i>${r.type==="c"?"Con hidratos":"Ligera"}</i>${(r.prot||0)>=30?"<i>Alto en proteína</i>":""}</span><b>${esc(r.name)}</b><small>Para 2 · ${recipeTime(r)} min</small></span><span class="mp">${eur(rationCost(r))}<small>/rac.</small></span></div>`;
   const snap=snapshot();
   main.innerHTML=`<section class="welcome">
     <div class="wbrand"><svg class="wlogo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#D22F2A"/><rect x="72" y="176" width="368" height="52" rx="22" fill="#fff"/><rect x="92" y="244" width="328" height="112" rx="34" fill="#fff"/><rect x="140" y="276" width="232" height="14" rx="7" fill="#D22F2A" opacity=".35"/></svg>Táper</div>
@@ -67,12 +69,13 @@ function renderWelcome(){
     <div class="wstage" aria-hidden="true">
       ${["🥦","🍅","🥑","🧄","🌽","🌶️","🫑","🍋"].map((e,i)=>`<span class="veg v${i}">${e}</span>`).join("")}
       <div class="mphone"><div class="mnotch"></div>
-        <div class="mhead"><div class="mring"><b>28%</b><small>usado</small></div><div><b>La semana que viene</b><small>2 – 8 nov · 7 platos</small><small><b>22,53 €</b> de 80 € · 🛒 Mercadona</small></div></div>
-        <div class="mdays">${days.map((d,i)=>`<span class="${i===0?"on":""}"><small>${d}</small><b>${i+2}</b></span>`).join("")}</div>
+        <div class="mhead"><div class="mring"><b>94%</b><small>previsto</small></div><div><b>La semana que viene</b><small>${dn(0)}${mon(d0)===mon(addDays(d0,6))?"":" "+esc(mon(d0))} – ${esc(shortDate(addDays(d0,6)))} · 14 platos</small><small><b>65,84 €</b> de 70 € · 🛒 Mercadona</small></div></div>
+        <div class="mdays">${days.map((d,i)=>`<span class="${i===0?"on":""}"><small>${d}</small><b>${dn(i)}</b></span>`).join("")}</div>
         <div class="mbtns"><span class="a">☰ Lista de la compra</span><span>↻ Rehacer</span></div>
-        ${pick.map((r,i)=>card(r,days[i]==="Lun"?"Lunes":days[i]==="Mar"?"Martes":"Miércoles",i+2)).join("")}
+        ${pick.map((r,i)=>card(r,days[i]==="Lun"?"Lunes":days[i]==="Mar"?"Martes":"Miércoles",i)).join("")}
       </div>
     </div>
+    <p class="wex">Ejemplo de una casa de dos personas</p>
     <h1 class="wtitle2">Deja que <em>Táper</em><br>organice tu semana.</h1>
     <p class="wsub">Ahorra dinero, gana tiempo<br>y come más sano sin esfuerzo.</p>
     <div class="wfoot"><button class="btn cta" id="wStart">Empezar <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>

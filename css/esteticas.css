@@ -3,8 +3,8 @@
    Cambia colores, fondo, tipografía, tarjetas y adornos. Todo dibujado con CSS: sin imágenes. */
 
 /* ---------- 📓 Libreta de la abuela ---------- */
-.skin-libreta{--bg:#F6EFDD;--surface:#FFFCF3;--surface-2:#F1E8D2;--surface-3:#E4D7B8;--line:#E0D2B0;--silver-1:#FBF6E8;--silver-2:#EDE2C8;--silver-3:#CDB98E;
-  --ink:#3B2F25;--ink-2:#5A4838;--muted:#8A7560;--accent:#9C4A2F;--accent-2:#7E3A24;--accent-soft:#F3DFD3;--serif:"Caveat",cursive;
+.skin-libreta{--btn-mix:100%;--bg:#F6EFDD;--surface:#FFFCF3;--surface-2:#F1E8D2;--surface-3:#E4D7B8;--line:#E0D2B0;--silver-1:#FBF6E8;--silver-2:#EDE2C8;--silver-3:#CDB98E;
+  --ink:#3B2F25;--ink-2:#5A4838;--muted:#756151;--accent:#9C4A2F;--accent-2:#7E3A24;--accent-soft:#F3DFD3;--serif:"Caveat",cursive;
   background-color:var(--bg);background-image:linear-gradient(90deg,transparent 30px,#E7A9A0 30px,#E7A9A0 32px,transparent 32px),repeating-linear-gradient(transparent 0 29px,#CFDCEA 29px 30px)}
 .skin-libreta h1,.skin-libreta h2,.skin-libreta .vh,.skin-libreta .wh,.skin-libreta .rtitle{font-family:"Caveat",cursive;letter-spacing:0;font-weight:700}
 .skin-libreta .vh{font-size:2.9rem}
@@ -13,7 +13,7 @@
 .skin-libreta nav.tabs{background:#4A3A2C}
 
 /* ---------- 🇮🇹 Trattoria ---------- */
-.skin-trattoria{--bg:#FBF5F0;--surface:#FFFFFF;--surface-2:#F4ECE4;--surface-3:#E7D9CB;--line:#EADBCD;--ink:#2B2522;--ink-2:#4A3F39;--muted:#86766B;
+.skin-trattoria{--btn-mix:100%;--bg:#FBF5F0;--surface:#FFFFFF;--surface-2:#F4ECE4;--surface-3:#E7D9CB;--line:#EADBCD;--ink:#2B2522;--ink-2:#4A3F39;--muted:#75665D;
   --accent:#2E7D32;--accent-2:#246428;--accent-soft:#E2F0E3;--serif:"Caveat",cursive;
   background-color:#fff;background-image:linear-gradient(45deg,rgba(200,16,46,.10) 25%,transparent 25%,transparent 75%,rgba(200,16,46,.10) 75%),linear-gradient(45deg,rgba(200,16,46,.10) 25%,transparent 25%,transparent 75%,rgba(200,16,46,.10) 75%);
   background-size:44px 44px;background-position:0 0,22px 22px}
@@ -26,7 +26,7 @@
 .skin-trattoria .btn:not(.ghost){background:#C8102E}
 
 /* ---------- 🌊 Mediterránea ---------- */
-.skin-mediterranea{--bg:#F3F8FC;--surface:#FFFFFF;--surface-2:#E7F0F8;--surface-3:#D3E3F1;--line:#D8E6F2;--ink:#0F2A44;--ink-2:#294A6B;--muted:#5F7A94;
+.skin-mediterranea{--btn-mix:100%;--bg:#F3F8FC;--surface:#FFFFFF;--surface-2:#E7F0F8;--surface-3:#D3E3F1;--line:#D8E6F2;--ink:#0F2A44;--ink-2:#294A6B;--muted:#536A81;
   --accent:#1F5FAD;--accent-2:#174C8C;--accent-soft:#E2EDFA;--serif:"Playfair Display",Georgia,serif;
   background-color:var(--bg);
   background-image:radial-gradient(circle at 50% 50%,rgba(31,95,173,.10) 0 9px,transparent 10px),radial-gradient(circle at 0 0,rgba(31,95,173,.07) 0 14px,transparent 15px),radial-gradient(circle at 100% 100%,rgba(31,95,173,.07) 0 14px,transparent 15px);
@@ -37,7 +37,7 @@
 .skin-mediterranea .slot,.skin-mediterranea .card{border-radius:14px}
 
 /* ---------- 🍂 Otoño acogedor ---------- */
-.skin-otono{--bg:#EADBC3;--surface:#FFF8EC;--surface-2:#F3E6D1;--surface-3:#E3CFB0;--line:#E2CEAE;--ink:#3E2A18;--ink-2:#5E4229;--muted:#8B6E50;
+.skin-otono{--btn-mix:98%;--bg:#EADBC3;--surface:#FFF8EC;--surface-2:#F3E6D1;--surface-3:#E3CFB0;--line:#E2CEAE;--ink:#3E2A18;--ink-2:#5E4229;--muted:#71593F;
   --accent:#C2571A;--accent-2:#9E4513;--accent-soft:#F8E1CF;--serif:"Fredoka",system-ui,sans-serif;
   background-color:var(--bg);background-image:radial-gradient(rgba(120,80,40,.10) 1px,transparent 1.4px),radial-gradient(rgba(120,80,40,.07) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
 .skin-otono h1,.skin-otono h2,.skin-otono .vh,.skin-otono .wh,.skin-otono .rtitle{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
@@ -46,7 +46,7 @@
 .skin-otono .slot,.skin-otono .card,.skin-otono .rtile{border-radius:26px}
 
 /* ---------- 🌙 Noche neón ---------- */
-.skin-neon{color-scheme:dark;--bg:#0B0B16;--surface:#151528;--surface-2:#1E1E36;--surface-3:#2A2A48;--line:#2B2B4A;--silver-1:#1A1A30;--silver-2:#26264A;--silver-3:#4A4A7A;
+.skin-neon{--btn-mix:82%;color-scheme:dark;--bg:#0B0B16;--surface:#151528;--surface-2:#1E1E36;--surface-3:#2A2A48;--line:#2B2B4A;--silver-1:#1A1A30;--silver-2:#26264A;--silver-3:#4A4A7A;
   --ink:#F3F2FF;--ink-2:#CFCDF2;--muted:#9C99C9;--accent:#FF3D9A;--accent-2:#E62C85;--accent-soft:#3A1630;
   background-color:var(--bg);background-image:linear-gradient(rgba(32,227,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(32,227,255,.06) 1px,transparent 1px);background-size:32px 32px}
 .skin-neon .vh{text-transform:uppercase;letter-spacing:.02em;text-shadow:0 0 18px rgba(255,61,154,.55)}
@@ -57,7 +57,7 @@
 .skin-neon .dish,.skin-neon .pimg{background:#fff}
 
 /* ---------- 🧒 Pop infantil ---------- */
-.skin-pop{--bg:#FFF6D6;--surface:#FFFFFF;--surface-2:#FFEFC2;--surface-3:#FFE1A0;--line:#FFE4A8;--ink:#2B2340;--ink-2:#4A3F66;--muted:#7D7396;
+.skin-pop{--btn-mix:78%;--bg:#FFF6D6;--surface:#FFFFFF;--surface-2:#FFEFC2;--surface-3:#FFE1A0;--line:#FFE4A8;--ink:#2B2340;--ink-2:#4A3F66;--muted:#716787;
   --accent:#FF5A5F;--accent-2:#E8474C;--accent-soft:#FFE1E2;--serif:"Fredoka",system-ui,sans-serif;
   background-color:var(--bg);background-image:radial-gradient(#7BD3EA 2.2px,transparent 2.6px),radial-gradient(#FFB4C2 2.2px,transparent 2.6px),radial-gradient(#A1EEBD 2.2px,transparent 2.6px);
   background-size:46px 46px,46px 46px,46px 46px;background-position:0 0,15px 23px,31px 8px}
@@ -68,7 +68,7 @@
 .skin-pop .btn{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 
 /* ---------- 🍣 Minimal japonés ---------- */
-.skin-japon{--bg:#F4EFE6;--surface:#FBF8F2;--surface-2:#EFE8DC;--surface-3:#E2D8C7;--line:#DED3C0;--ink:#1A1A1A;--ink-2:#3A3631;--muted:#7A7166;
+.skin-japon{--btn-mix:100%;--bg:#F4EFE6;--surface:#FBF8F2;--surface-2:#EFE8DC;--surface-3:#E2D8C7;--line:#DED3C0;--ink:#1A1A1A;--ink-2:#3A3631;--muted:#6E655C;
   --accent:#C0392B;--accent-2:#A33024;--accent-soft:#F4E2DE;background-color:var(--bg)}
 .skin-japon .vh{font-weight:500;letter-spacing:.02em}
 .skin-japon .vh em{font-style:normal;color:var(--ink)}
@@ -77,7 +77,7 @@
 .skin-japon nav.tabs{background:#1A1A1A;border-radius:6px}
 
 /* ---------- 🎄 Navidad ---------- */
-.skin-navidad{--bg:#FBF6F1;--surface:#FFFFFF;--surface-2:#F5ECE3;--surface-3:#EAD9C9;--line:#EBDDCF;--ink:#26201C;--ink-2:#4A3E36;--muted:#86766B;
+.skin-navidad{--btn-mix:100%;--bg:#FBF6F1;--surface:#FFFFFF;--surface-2:#F5ECE3;--surface-3:#EAD9C9;--line:#EBDDCF;--ink:#26201C;--ink-2:#4A3E36;--muted:#75665D;
   --accent:#B3122E;--accent-2:#930E25;--accent-soft:#F8DDE2;--serif:"Playfair Display",Georgia,serif;background-color:var(--bg)}
 .skin-navidad .vh,.skin-navidad .wh,.skin-navidad .rtitle{font-family:"Playfair Display",Georgia,serif}
 .skin-navidad .vh em{color:#1E6B3A}
@@ -105,9 +105,9 @@ body.skin-navidad::before{content:"";position:fixed;inset:-40px 0 0;pointer-even
 
 /* Noche neón: lo que normalmente es "tinta sobre blanco" se invierte */
 .skin-neon .tcbtns .btn:first-child{color:#0B0B16}
-.skin-neon .wp.on{background:var(--accent);color:#fff;box-shadow:0 0 18px -4px rgba(255,61,154,.7)}
+.skin-neon .wp.on{background:var(--fill);color:#fff;box-shadow:0 0 18px -4px rgba(255,61,154,.7)}
 .skin-neon .wiz .chip.t-9,.skin-neon .chip.t-9{background:#F3F2FF;color:#0B0B16}
-.skin-neon .segtab button[aria-selected="true"],.skin-neon .seg button[aria-pressed="true"],.skin-neon .chip[aria-pressed="true"]{background:var(--accent);color:#fff}
+.skin-neon .segtab button[aria-selected="true"],.skin-neon .seg button[aria-pressed="true"],.skin-neon .chip[aria-pressed="true"]{background:var(--fill);color:#fff}
 .skin-neon .dp[aria-pressed="true"] i{background:var(--accent)}
 
 /* Los adornos de la cabecera flotan en la esquina y no empujan el título */

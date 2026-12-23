@@ -80,13 +80,13 @@ T.ok("precios", "Los productos con id de Mercadona tienen precio en data/precios
 }
 // Al activarse, el service worker borra las versiones viejas de Táper y nada más (el dominio, y sus cachés, se comparten con Plato y otras apps)
 (async () => {
-  const oyentes = {}, guardadas = new Set(["taper-v1", "taper-v121", "taper-meta", "plato-x", "zancada-v1"]);
+  const oyentes = {}, guardadas = new Set(["taper-v1", "taper-v121", "taper-meta", "taper-fotos", "plato-x", "zancada-v1"]);
   const caches = { keys: async () => [...guardadas], delete: async k => guardadas.delete(k), open: async k => { guardadas.add(k); return { addAll: async () => {} } } };
   const self = { addEventListener: (t, f) => { oyentes[t] = f }, skipWaiting: async () => {}, clients: { claim: async () => {} } };
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), actual = (sw.match(/VERSION\s*=\s*"([^"]+)"/) || [])[1];
   require("vm").runInNewContext(sw, { self, caches });
   for (const t of ["install", "activate"]) { let p; oyentes[t]({ waitUntil: x => { p = x } }); await p }
   const quedan = [...guardadas].sort().join(", ");
-  T.ok("sw-caches", "Al actualizarse, el service worker borra solo las versiones viejas de Táper, no las cachés de otras apps", quedan === ["plato-x", "taper-meta", actual, "zancada-v1"].sort().join(", "), `quedan: ${quedan}`);
+  T.ok("sw-caches", "Al actualizarse, el service worker borra solo las versiones viejas de Táper, no las cachés de otras apps", quedan === ["plato-x", "taper-meta", "taper-fotos", actual, "zancada-v1"].sort().join(", "), `quedan: ${quedan}`);
   T.fin();
 })().catch(e => { console.error(e); process.exit(1) });

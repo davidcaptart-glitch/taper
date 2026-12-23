@@ -25,7 +25,7 @@ Hace falta Node 18 o más. No hay que instalar nada.
 - Cada nombre global se declara una sola vez entre todos los scripts (si dos archivos declaran lo mismo, uno pisa al otro o no carga: así se rompió el historial en la v121).
 - Todos los scripts de `index.html` se cargan juntos sin errores.
 - Los datos: cada ingrediente de cada receta existe en `productos.json`, cada receta dice cuántos días aguanta en la nevera, los productos tienen envase, unidad y precio, los JSON de `data/` se leen y la versión es la misma en `base.js`, `index.html` y `sw.js`.
-- El service worker, al activarse, borra solo las versiones viejas de Táper: las cachés de otras apps del mismo dominio (Plato…) se quedan.
+- El service worker, al activarse, borra solo las versiones viejas de Táper: las fotos guardadas y las cachés de otras apps del mismo dominio (Plato…) se quedan.
 
 **`escenario-david.js`**: un mes entero de uso, día a día (noviembre de 2026).
 David (31–50, entrena fuerza lunes y miércoles a las 19:00) y su hijo Lukas (6–9): Lukas está lunes y martes, los miércoles solo a cenar y fines de semana alternos (desde el viernes 6, llega a cenar); de lunes a viernes come en el cole. Táper de lunes a viernes, se cocina el fin de semana, cena cada día; solo, la cena se repite dos noches. Pedido del mes en Mercadona (CP 08784) + fresco cada martes. 300 €/mes. Postre: fruta a mediodía y, en la cena, fruta o yogur alternos. El menú del comedor de Lukas es el de verdad: el PDF de noviembre del cole, su página «Basal» (`fixtures/comedor-basal-nov.json`, los trozos de texto con su posición tal como los da pdf.js), leído con las funciones de «Menú del comedor» (`pdfMenus`, `parsePdfMenu`, `cEntry`).

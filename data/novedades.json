@@ -1070,6 +1070,17 @@
         "La lista compartida se pone al día en los dos móviles: también cuando marcas la compra entera, y si te quedas sin cobertura en el súper.",
         "Los packs de recetas y el menú imprimible son gratis. Los coins quedan solo para el aspecto de la app y aparecen después de tu primera compra."
       ]
+    },
+    {
+      "version": 128,
+      "fecha": "2026-12-23",
+      "titulo": "Más fácil de leer y de tocar",
+      "cambios": [
+        "Los mensajes salen arriba y ya no tapan los botones.",
+        "Letra más grande y más oscura donde costaba leer, y botones pequeños más fáciles de tocar.",
+        "Las fotos no se borran al actualizar la app y, si alguna no carga, se ve un dibujo en su sitio.",
+        "Al elegir supermercados se ve claro cuáles tienes marcados."
+      ]
     }
   ]
 }

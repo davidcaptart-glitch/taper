@@ -223,6 +223,6 @@ function cookedUses(from){
 // Aviso con un botón («Deshacer»): dura algo más y solo el botón recibe el toque (el aviso deja pasar los toques)
 function toastAction(msg,label,fn){
   const t=document.getElementById("toast");if(!t)return;t.textContent=msg+" ";const b=document.createElement("button");
-  b.textContent=label;b.style.cssText="pointer-events:auto;margin-left:10px;background:none;border:1px solid currentColor;color:inherit;border-radius:10px;padding:4px 10px;font:inherit;cursor:pointer";
-  b.onclick=()=>{t.classList.remove("on");fn()};t.appendChild(b);t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),7000);
+  b.textContent=label;b.style.cssText="pointer-events:auto;margin-left:10px;background:none;border:1px solid currentColor;color:inherit;border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer";
+  b.onclick=()=>{t.classList.remove("on");fn()};t.classList.remove("undo");t.appendChild(b);showToast(t,7000);
 }

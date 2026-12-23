@@ -1,7 +1,7 @@
 # Táper en móviles de verdad: lista de pruebas
 
 Esto no se puede comprobar desde un ordenador. Hace falta un Android con Chrome y un iPhone con Safari
-(iOS 16.4 o posterior, que es desde donde hay avisos), y que la versión 127 esté publicada: antes, los móviles ven la anterior.
+(iOS 16.4 o posterior, que es desde donde hay avisos), y que la versión 128 esté publicada: antes, los móviles ven la anterior.
 Unos 20 minutos por móvil. Para no tocar tus datos, usa móviles donde Táper no esté en uso o exporta antes una copia
 (Perfil › Tus datos › Exportar copia).
 
@@ -56,6 +56,14 @@ Apunta en cada paso ✓ o ✗ y, si falla, haz una captura.
 | 5.3 | A toca «Ya lo he comprado» | En B sale todo tachado en uno o dos minutos | |
 | 5.4 | B en modo avión tacha o destacha algo y luego quita el modo avión | Dice que ve la última copia; al volver la conexión, A lo recibe | |
 | 5.5 | A: «Dejar de compartir» | B ve «Este menú ya no se comparte» | |
+
+## 6. Lectura y fotos
+
+| | Qué haces | Qué tiene que pasar | Android | iPhone |
+|---|---|---|---|---|
+| 6.1 | Marca un táper como comido en En casa | El mensaje sale arriba, entero, sin quedar bajo la cámara o la hora; «Deshacer» funciona | | |
+| 6.2 | Pon el móvil en modo oscuro y recorre las cinco pestañas | Todo se lee, también al sol | | |
+| 6.3 | Abre Semana, activa el modo avión, cierra la app y ábrela | Las fotos que ya habías visto siguen ahí; las demás enseñan un dibujo | | |
 
 ## Si algo falla
 

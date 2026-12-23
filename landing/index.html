@@ -20,7 +20,7 @@
 :root{
   color-scheme: light;
   --bg:#ECEEF1; --surface:#FFFFFF; --surface-2:#E3E6EA; --surface-3:#D3D8DE;
-  --ink:#14171C; --ink-2:#363C44; --muted:#69717C; --line:#D9DDE2;
+  --ink:#14171C; --ink-2:#363C44; --muted:#59616B; --line:#D9DDE2;
   --accent:#D22F2A; --accent-2:#B42520; --accent-ink:#FFFFFF; --accent-soft:#FBE8E7;
   --ok:#2B7A57; --ok-soft:#E3F1EA; --warn:#A8661C; --warn-soft:#FBF0E1; --kid:#4F5BC4; --kid-soft:#E9EBFA;
   --r-xl:22px; --r-lg:16px; --r-md:12px;
@@ -114,7 +114,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .tk .big{font-size:1.5rem;font-weight:700;letter-spacing:-.04em;line-height:1}
 .tk .of{font-size:.66rem;color:var(--muted)}
 .tk .bar{height:6px;border-radius:99px;background:var(--surface-2);margin-top:8px;overflow:hidden}
-.tk .bar i{display:block;height:100%;width:58%;border-radius:99px;background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 75%,white));transform-origin:left;animation:grow 1.4s .5s var(--ease) both}
+.tk .bar i{display:block;height:100%;width:89%;border-radius:99px;background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 75%,white));transform-origin:left;animation:grow 1.4s .5s var(--ease) both}
 .tk .note{font-size:.62rem;color:var(--muted);margin-top:6px}
 .vh{margin:14px 2px 10px}
 .vh .veb{font-size:.56rem}
@@ -130,7 +130,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .tag{display:inline-block;font-size:.55rem;font-weight:650;border-radius:99px;padding:2px 7px;margin-bottom:4px;margin-right:3px}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.kid{background:var(--kid-soft);color:var(--kid)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
 .thaw{margin-top:6px;font-size:.6rem;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:5px 7px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px 16px;background:color-mix(in srgb,var(--surface) 90%,transparent);border-top:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px 16px;background:color-mix(in srgb,var(--surface) 90%,transparent);border-top:1px solid var(--line)}
 .tabs span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.55rem;font-weight:600;color:var(--muted)}
 .tabs span.on{color:var(--accent)}
 .tabs svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -150,6 +150,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 /* Vídeo de 10 s */
 section.vid{padding-top:8px}
 .vframe{position:relative;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--sh-3);aspect-ratio:16/9}
+.ejem{margin:18px auto 0;max-width:34em;text-align:center;font-size:.86rem;line-height:1.45;color:var(--muted)}
 .vframe video{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:600px){.vframe{border-radius:18px}}
 
@@ -275,31 +276,33 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     </div>
   </div>
 
+  <div>
   <div class="stage" aria-hidden="true">
-    <div class="float f1"><span class="ico">🛒</span><div>Lista lista<small>32 productos · 61,40 €</small></div></div>
+    <div class="float f1"><span class="ico">🛒</span><div>Compra del mes<small>50 productos · 166 €</small></div></div>
     <div class="float f2"><span class="ico">🧊</span><div>Descongela hoy<small>Pechuga para mañana</small></div></div>
     <div class="float f3"><span class="ico">🥗</span><div>Táper hecho<small>Comida del miércoles</small></div></div>
     <div class="phone">
       <div class="screen">
         <div class="notch"></div>
         <div class="sc">
-          <div class="brand"><b>Táper</b><span class="mn">‹ Noviembre ›</span></div>
+          <div class="brand"><b>Táper</b><span class="mn">Este mes</span></div>
           <div class="tk">
-            <div class="r"><span class="big">184 €</span><span class="of">de 320 € este mes</span></div>
+            <div class="r"><span class="big">275 €</span><span class="of">previstos de 310 €</span></div>
             <div class="bar"><i></i></div>
-            <div class="note">Vas bien: te sobran unos 30 € al ritmo de ahora.</div>
+            <div class="note">Dentro del presupuesto: te sobran 35 €.</div>
           </div>
           <div class="vh"><span class="veb">Hoy · martes</span><h3>Hoy toca <em>cuchareo</em></h3></div>
           <div class="slot"><div class="day">14:00<small>Comida</small><span class="em">🥣</span></div>
-            <div><span class="tag ok">Ligera</span><span class="tag warn">Táper</span><div class="nm">Lentejas estofadas con verduras</div><div class="mt">Raciones para 3 · 2,10 € por persona</div></div></div>
+            <div><span class="tag ok">Ligera</span><span class="tag warn">Táper</span><div class="nm">Lentejas estofadas con verduras</div><div class="mt">Para 2 · 1,08 € por ración</div></div></div>
           <div class="slot"><div class="day">21:00<small>Cena</small><span class="em">🐟</span></div>
-            <div><span class="tag kid">Le encanta</span><div class="nm">Salmón al horno con patata</div><div class="mt">25 min · horno</div>
+            <div><span class="tag kid">Le encanta</span><div class="nm">Salmón al horno con patatas</div><div class="mt">30 min · horno</div>
             <div class="thaw">🧊 Saca el pollo del congelador para mañana</div></div></div>
           <div class="slot"><div class="day">Mañ.<small>Comida</small><span class="em">🍝</span></div>
-            <div><div class="nm">Macarrones con tomate y atún</div><div class="mt">Sale de la cena: táper hecho</div></div></div>
+            <div><div class="nm">Macarrones con atún y tomate</div><div class="mt">Sale de la cena: táper hecho</div></div></div>
         </div>
         <div class="tabs">
           <span class="on"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></span>Hoy</span>
+          <span><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>Semana</span>
           <span><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>Mes</span>
           <span><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.1 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L20.5 8.5H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg></span>Compra</span>
           <span><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/></svg></span>En casa</span>
@@ -307,9 +310,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       </div>
     </div>
   </div>
+  <p class="ejem">Pantalla ilustrativa. Las cifras son de una casa de ejemplo: un adulto y un niño que comen y cenan en casa todo enero de 2027, con precios de Mercadona en Barcelona de diciembre de 2026. Lo tuyo dependerá de quiénes sois, qué coméis y dónde compráis.</p>
+  </div>
 </div>
 
-<!-- Vídeo -->
+<!-- Vídeo: pantallas de una casa de ejemplo -->
 <section class="blk vid" id="video">
   <div class="wrap">
     <div class="shead rv">
@@ -323,6 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         <source src="../promo/taper-promo.mp4" type="video/mp4">
       </video>
     </div>
+    <p class="ejem">Vídeo grabado con una casa de ejemplo en noviembre de 2026. La app cambia a menudo: alguna pantalla puede verse distinta.</p>
   </div>
 </section>
 
@@ -339,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <article class="card ok rv"><div class="ico">🥡</div><h3>Tápers sin pensar</h3><p>La cena de hoy deja hecha la comida de mañana. Raciones calculadas para cada uno.</p></article>
       <article class="card rv"><div class="ico">🛒</div><h3>La compra, con precios reales</h3><p>Lista ordenada por pasillos con los precios del súper, actualizados cada semana. Sabes lo que vas a gastar antes de ir.</p></article>
       <article class="card warn rv"><div class="ico">🏠</div><h3>Lo que tienes en casa</h3><p>Despensa, congelador y lo fresco que caduca. Te avisa de qué descongelar y mete en el menú lo que hay que gastar.</p></article>
-      <article class="card kid rv"><div class="ico">🏫</div><h3>El menú del comedor</h3><p>Sube el PDF del comedor escolar y la cena no repetirá lo que ya comieron a mediodía.</p></article>
+      <article class="card kid rv"><div class="ico">🏫</div><h3>El menú del comedor</h3><p>Sube el PDF o una foto del menú del cole, o escríbelo, y la cena no repetirá lo que ya comieron a mediodía.</p></article>
       <article class="card ok rv"><div class="ico">💶</div><h3>Presupuesto y tickets</h3><p>Fotografía el ticket y Táper lleva la cuenta del mes. Si te pasas, propone recetas más baratas.</p></article>
       <article class="card rv"><div class="ico">❤️</div><h3>Aprende vuestros gustos</h3><p>Valora los platos y cada mes el menú se parece más a lo que de verdad os gusta.</p></article>
       <article class="card warn rv"><div class="ico">🔔</div><h3>Avisos a su hora</h3><p>Descongelar, hacer la compra, preparar el mes… un recordatorio justo cuando toca.</p></article>
@@ -367,9 +373,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   <div class="wrap">
     <div class="band rv">
       <div>
-        <h2>Tus datos se quedan <em>en tu móvil.</em></h2>
-        <p>Sin cuentas, sin anuncios y sin servidores que guarden lo que comes. Táper vive en tu teléfono y funciona aunque no tengas cobertura en el súper.</p>
-        <ul><li>Sin registro</li><li>Sin anuncios</li><li>Sin conexión</li><li>Copia de seguridad cuando quieras</li></ul>
+        <h2>Tus datos viven <em>en tu móvil.</em></h2>
+        <p>Sin cuentas y sin anuncios. Tu familia, tus menús y tu compra se guardan en tu teléfono y solo salen de él si tú lo activas: la copia de recuperación, compartir con alguien de casa o pasar tus datos de Safari a la app en iPhone. Aparte, se envía lo justo para lo que uses, como el código postal para los precios o los avisos.</p>
+        <ul><li>Sin registro</li><li>Sin anuncios</li><li>Funciona sin conexión</li><li>Copia de seguridad cuando quieras</li></ul>
       </div>
       <div class="entart" aria-hidden="true"><div class="tlid"></div><div class="tbox"></div><span>🥦</span><span>🍅</span><span>🧀</span><span>🍗</span></div>
     </div>
@@ -429,9 +435,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     <div class="faq">
       <details class="rv"><summary>¿Cuánto cuesta?</summary><p>Nada. Táper es gratis, sin suscripciones ni compras dentro.</p></details>
       <details class="rv"><summary>¿Por qué no está en Google Play o en la App Store?</summary><p>Es una aplicación web: se instala directamente desde el navegador y funciona igual que una app normal, con su icono, a pantalla completa y sin conexión. Así se actualiza sola y no hace falta ninguna tienda.</p></details>
-      <details class="rv"><summary>¿Dónde se guardan mis menús y ajustes?</summary><p>Solo en tu móvil. Desde Ajustes puedes hacer una copia de seguridad para pasarla a otro teléfono o guardarla por si acaso.</p></details>
-      <details class="rv"><summary>¿De qué súper son los precios?</summary><p>Táper consulta cada semana los precios de tu súper y tu zona, así que la lista y el presupuesto se acercan mucho a lo que pagarás en caja.</p></details>
-      <details class="rv"><summary>¿Sirve si en casa hay niños, alergias o dietas especiales?</summary><p>Sí. Cada persona tiene su perfil: gustos, alergias, deporte, si come en el comedor o se lleva táper. El menú se ajusta a todos.</p></details>
+      <details class="rv"><summary>¿Dónde se guardan mis menús y ajustes?</summary><p>En tu móvil. Si borras los datos del navegador o lo pierdes, se pierden, salvo que tengas una copia: en Perfil › Tus datos puedes exportarla a un archivo o activar la copia de recuperación. Esa copia, el menú compartido y la casa compartida sí se guardan en un servidor propio de Táper: el menú compartido caduca a los 3 meses sin actualizarse y las otras dos, tras un año sin usarse.</p></details>
+      <details class="rv"><summary>¿Qué se envía fuera de mi móvil?</summary><p>El código postal, para saber qué precios te tocan; el texto de los avisos, si los activas; de los tickets, los precios que no cuadran con los nuestros, y un código anónimo, sin nombre ni correo. También un recuento anónimo de visitas, sin cookies, que puedes quitar. La foto del ticket se lee en el móvil y no se envía. Está todo detallado en Perfil › Tus datos.</p></details>
+      <details class="rv"><summary>¿De qué súper son los precios?</summary><p>Cada semana se actualizan los de Mercadona, por zonas, y los de otros supermercados, con la fecha a la vista. Son orientativos: el precio final es el de la caja, y los que tienen más de 14 días no se comparan.</p></details>
+      <details class="rv"><summary>¿Sirve si en casa hay niños, alergias o dietas especiales?</summary><p>Sí. Cada persona tiene su perfil: gustos, alergias, deporte, si come en el comedor o se lleva táper. El menú se ajusta a todos. Con las alergias, Táper quita los platos que llevan ese ingrediente, pero no sabe si un producto tiene trazas: mira siempre la etiqueta.</p></details>
     </div>
   </div>
 </section>

@@ -1,27 +1,27 @@
 // Service worker de Táper: guarda la app para usarla sin conexión.
 // Al cambiar cualquier archivo de la app, sube VERSION aquí y el ?v= de index.html para que los móviles descarguen la nueva.
-const VERSION = "taper-v127";
+const VERSION = "taper-v128";
 const SHELL = [
   "./",
   "index.html",
-  "css/app.css?v=127", "css/esteticas.css?v=127",
-  "js/base.js?v=127",
-  "js/iconos.js?v=127",
-  "js/datos.js?v=127",
-  "js/fotos.js?v=127",
-  "js/gustos.js?v=127",
-  "js/plan.js?v=127",
-  "js/compra.js?v=127",
-  "js/tickets.js?v=127",
-  "js/congelador.js?v=127",
-  "js/despensa.js?v=127",
-  "js/preparacion.js?v=127",
-  "js/historial.js?v=127",
-  "js/avisos.js?v=127",
-  "js/compartir.js?v=127",
-  "js/casa.js?v=127",
-  "js/bienvenida.js?v=127",
-  "js/hoy.js?v=127", "js/mes.js?v=127", "js/semana.js?v=127", "js/encasa.js?v=127", "js/pedido.js?v=127", "js/comedor.js?v=127", "js/postre.js?v=127", "js/porque.js?v=127", "js/caduca.js?v=127", "js/ui.js?v=127",
+  "css/app.css?v=128", "css/esteticas.css?v=128",
+  "js/base.js?v=128",
+  "js/iconos.js?v=128",
+  "js/datos.js?v=128",
+  "js/fotos.js?v=128",
+  "js/gustos.js?v=128",
+  "js/plan.js?v=128",
+  "js/compra.js?v=128",
+  "js/tickets.js?v=128",
+  "js/congelador.js?v=128",
+  "js/despensa.js?v=128",
+  "js/preparacion.js?v=128",
+  "js/historial.js?v=128",
+  "js/avisos.js?v=128",
+  "js/compartir.js?v=128",
+  "js/casa.js?v=128",
+  "js/bienvenida.js?v=128",
+  "js/hoy.js?v=128", "js/mes.js?v=128", "js/semana.js?v=128", "js/encasa.js?v=128", "js/pedido.js?v=128", "js/comedor.js?v=128", "js/postre.js?v=128", "js/porque.js?v=128", "js/caduca.js?v=128", "js/ui.js?v=128",
   "manifest.webmanifest",
   "data/festivos.json",
   "data/supermercados.json",
@@ -44,6 +44,8 @@ self.addEventListener("install", e => {
 
 // Otras apps (Plato…) comparten dominio y, con él, las cachés: aquí solo se borran las versiones viejas de Táper
 // ("taper-v" y un número). "taper-meta" y las de las demás apps no se tocan.
+// Las fotos van aparte ("taper-fotos"), para no quedarse sin ellas al actualizar. Si se cambia una foto, que cambie de nombre.
+const FOTOS = "taper-fotos";
 const ES_VERSION = /^taper-v\d+$/;
 self.addEventListener("activate", e => {
   e.waitUntil(
@@ -210,7 +212,7 @@ self.addEventListener("fetch", e => {
 
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+      if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(isPhoto || /\/images\//.test(url.pathname) ? FOTOS : VERSION).then(c => c.put(req, copy)); }
       return res;
     }))
   );

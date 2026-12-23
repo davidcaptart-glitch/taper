@@ -2,7 +2,7 @@
 "use strict";
 
 // Versión de la app: súbela (y el ?v= de index.html y VERSION de sw.js) en cada mejora, y añade sus novedades a data/novedades.json
-const APP_VERSION=127;
+const APP_VERSION=128;
 
 /* ---------- Utilidades ---------- */
 const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];   // índice 0 = lunes
@@ -81,7 +81,12 @@ function shortDate(s){return parseISO(s).toLocaleDateString("es-ES",{day:"numeri
 function longDate(s){return parseISO(s).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}
 function monthName(m){const [y,mm]=m.split("-").map(Number);const t=new Date(y,mm-1,1).toLocaleDateString("es-ES",{month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)+" "+y}
 function fmtQty(q,u){if(u==="ud")return (q>0?halfTxt(q):"0")+" ud";if(q>=1000)return (Math.round(q/100)/10).toString().replace(".",",")+(u==="g"?" kg":" l");return Math.round(q)+" "+u}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)}
+// Mensajes breves: salen arriba, sin tapar botones ni la barra, y por delante de las ventanas (popover); los largos duran más
+function showToast(t,ms){
+  try{if(t.showPopover){if(t.matches(":popover-open"))t.hidePopover();t.showPopover();void t.offsetWidth}}catch(e){}
+  t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),ms);
+}
+function toast(msg){const t=document.getElementById("toast");t.classList.remove("undo");t.textContent=msg;showToast(t,Math.min(6500,Math.max(2400,String(msg).length*60)))}
 // Ración según la edad (editable después)
 // 0–2 años: un tercio escaso de la ración de un adulto (antes contaba como 3–5 años)
 function factorForAge(a){a=Number(a);if(!a)return 0.6;if(a<=2)return 0.3;if(a<=5)return 0.5;if(a<=9)return 0.6;if(a<=13)return 0.75;return 1}
