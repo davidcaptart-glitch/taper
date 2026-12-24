@@ -135,6 +135,21 @@ caso("caduca", "Una orden caducada deja de influir", ok => {
   const app = casa(); acepta(app, orden()); app.reloj("2026-11-16T10:00:00");
   ok(app.ev("ordenActiva()") === null && app.ev(`ordenPuntos(R[0],slotFor("2026-11-17","cena"))`) === 0, "sigue activa");
 });
+caso("comido", "A Plato le llega lo que ya has comido y comprado, no lo que falta ni lo que te saltaste", ok => {
+  const app = casa(); acepta(app, orden()); app.reloj("2026-11-05T17:00:00");
+  app.ev(`for(const p of Object.values(S.plans))p.createdAt="2026-10-01";
+    globalThis.__d=["2026-11-03","2026-11-04","2026-11-05"].flatMap(d=>["comida","cena"].filter(m=>ordenPlato(d,m)).map(m=>d+"|"+m)).filter(k=>slotEaten(k));0`);
+  const claves = app.copia("__d"), otro = app.ev("R.find(r=>!r.small&&!r.cap).id"); ok(claves.join() === "2026-11-03|cena,2026-11-04|comida,2026-11-04|cena,2026-11-05|comida", "la casa ha cambiado: " + claves.join());
+  app.ev(`S.meals={["${claves[0]}"]:{status:"otro",rid:"${otro}"},["${claves[3]}"]:{status:"fuera"}};
+    S.tickets=[{id:"t",date:"2026-11-02",m:"2026-11",list:"x",super:"mercadona",total:30,food:24.5,lines:[{food:true,amount:2,qty:1,desc:"ARROZ",name:"Arroz"},{food:false,amount:5.5,qty:1,desc:"LEJIA",name:"Lejía"}],checks:[]},{id:"v",date:"2026-08-02",m:"2026-08",list:"x",super:"mercadona",total:9,food:9,lines:[],checks:[]}];S.shopDone={"2026-11|y":"2026-11-04"};S.checks={}`);
+  const { comido, compras } = app.copia("menuParaPlato()").datos, de = k => comido.find(c => c.fecha + "|" + c.momento === k);
+  ok(de(claves[0]).receta === otro && de(claves[0]).kcal > 0, "no dice el plato que se comió en su lugar");
+  ok(de(claves[3])?.estado === "otra" && !de(claves[3]).receta, "no avisa de que se comió otra cosa");
+  ok(de(claves[1])?.estado === "otra", "sin la cena no hubo táper, y no lo dice: " + JSON.stringify(de(claves[1])));
+  ok(de(claves[2])?.estado === "comido", "falta un plato ya comido");
+  ok(!comido.some(c => c.fecha > "2026-11-05" || (c.fecha === "2026-11-05" && c.momento === "cena")), "cuenta comidas que aún no han llegado");
+  ok(compras.length === 2 && compras[0].fecha === "2026-11-04" && compras[0].coste_eur === null && compras[1].coste_eur === 24.5 && compras[1].productos.join() === "Arroz", JSON.stringify(compras));
+});
 caso("privado", "A Plato solo van los platos de quien lleva la app, y la orden no se comparte con la casa", ok => {
   const app = casa(), m = acepta(app, orden()), txt = JSON.stringify(m);
   ok(!/Lukas|David/.test(txt), "aparece un nombre de la familia");

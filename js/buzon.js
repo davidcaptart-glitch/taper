@@ -106,23 +106,47 @@ function ordenPlato(d,meal){
   const x=dishOfMeal(d,meal);if(!x.recipe||x.capricho)return null;
   const taper=x.state==="taper",sl=taper?slotFor(addDays(d,-1),"cena"):slotFor(d,meal);
   return {r:x.recipe,f:adultFactor(me(),sl||undefined),taper}}
+// Lo que ya has comido, para que Plato no te lo pregunte. Si no fue lo previsto y no se sabe qué fue, se dice «otra»
+const COMIDO_ATRAS=14;
+function comidoParaPlato(plato){
+  const t=todayISO(),out=[],pon=(d,m,r,f,taper)=>{
+    const x=(S.meals||{})[d+"|"+m];
+    if(x&&x.status==="otro"&&RX[x.rid])out.push({fecha:d,estado:"comido",...plato(m,RX[x.rid],Number(me().factor)||1,false)});
+    else if(x&&x.status!=="ok")out.push({fecha:d,momento:m,estado:"otra"});
+    else if(slotEaten(d+"|"+m))out.push({fecha:d,estado:"comido",...plato(m,r,f,taper)})};
+  for(let i=COMIDO_ATRAS;i>=0;i--){const d=addDays(t,-i),wk=S.plans[weekStartFor(d)];
+    if(!wk||d<(wk.createdAt||"9")||(S.home.start&&d<S.home.start))continue;
+    for(const [m,v] of Object.entries(smallOf(d))){const r=v&&RX[v.recipe];if(r&&smallEaters(d,m).some(isMe))pon(d,m,r,Number(me().factor)||1,false)}
+    for(const meal of ["comida","cena"]){const y=ordenPlato(d,meal);if(y)pon(d,meal,y.r,y.f,y.taper);
+      // Tocaba táper y no lo había porque la cena de la víspera no se hizo: algo comería, pero no se sabe qué
+      else if(dishOfMeal(d,meal).sinTaper&&slotEaten(d+"|"+meal))out.push({fecha:d,momento:meal,estado:"otra"})}}
+  return out}
+// Las compras de las últimas cinco semanas: con ticket, lo pagado en comida; sin él, solo la fecha
+function comprasParaPlato(){
+  const desde=addDays(todayISO(),-35),con=new Set(),out=[];
+  for(const t of S.tickets||[]){con.add(t.m+"|"+t.list);if(t.date<desde)continue;
+    out.push({fecha:t.date,coste_eur:t.food,productos:[...new Set(t.lines.filter(l=>l.food&&!l.dev&&l.amount>0).map(l=>l.pid&&P[l.pid]?P[l.pid].name:l.name||l.desc))]})}
+  for(const [k,d] of Object.entries(S.shopDone||{})){if(con.has(k)||typeof d!=="string"||d<desde)continue;
+    out.push({fecha:d,coste_eur:null,productos:Object.keys(S.checks||{}).filter(c=>S.checks[c]&&c.startsWith(k+"|")).map(c=>P[c.slice(k.length+1)]).filter(Boolean).map(p=>p.name)})}
+  return out.sort((a,b)=>a.fecha<b.fecha?1:-1)}
 function menuParaPlato(){
   const o=S.orden&&S.orden.doc;if(!o)return null;const yo=me(),compra={};
-  const plato=(momento,r,f,taper)=>{
-    for(const [p,q] of r.ing){const c=(yo.choices||{})[P[p].choice],pid=P[p].choice&&P[c]?c:p;compra[pid]=(compra[pid]||0)+q*f}
+  const plato=(momento,r,f,taper,cuenta)=>{
+    if(cuenta)for(const [p,q] of r.ing){const c=(yo.choices||{})[P[p].choice],pid=P[p].choice&&P[c]?c:p;compra[pid]=(compra[pid]||0)+q*f}
     const n=portionNutr(r,f);
     return {momento,receta:r.id,nombre:r.name,taper,raciones:Math.round(f*100)/100,kcal:n.kcal||0,proteina_g:n.prot||0,hidratos_g:n.carb||0,grasa_g:n.fat||0,
       coste_eur:Math.round(rationCost(r)*f*100)/100,excluidos:ordenExcluidos(r,o.excluidos)}};
   const dias=o.dias.map(x=>{const platos=[];
-    for(const [m,v] of Object.entries(smallOf(x.fecha))){const r=v&&RX[v.recipe];if(r&&smallEaters(x.fecha,m).some(isMe))platos.push(plato(m,r,Number(yo.factor)||1,false))}
-    for(const meal of ["comida","cena"]){const y=ordenPlato(x.fecha,meal);if(y)platos.push(plato(meal,y.r,y.f,y.taper))}
+    for(const [m,v] of Object.entries(smallOf(x.fecha))){const r=v&&RX[v.recipe];if(r&&smallEaters(x.fecha,m).some(isMe))platos.push(plato(m,r,Number(yo.factor)||1,false,true))}
+    for(const meal of ["comida","cena"]){const y=ordenPlato(x.fecha,meal);if(y)platos.push(plato(meal,y.r,y.f,y.taper,true))}
     return {fecha:x.fecha,platos}});
   const principales=dias.flatMap(x=>x.platos.filter(p=>p.momento==="comida"||p.momento==="cena").map(p=>({p,c:ordenComida(o,x.fecha,p.momento)})));
   return {esquema:MENU_ESQ,origen:"taper",versionApp:APP_VERSION,generado:new Date().toISOString(),desde:o.desde,hasta:o.hasta,
     datos:{orden:o.generado,dias,
       cumplimiento:{comidas:principales.length,proteina:principales.filter(x=>!x.c||x.p.proteina_g>=x.c.proteina_min_g).length,excluidos:dias.reduce((t,x)=>t+x.platos.filter(p=>p.excluidos.length).length,0)},
       coste_eur:Math.round(dias.reduce((t,x)=>t+x.platos.reduce((u,p)=>u+p.coste_eur,0),0)*100)/100,
-      compra:Object.entries(compra).map(([p,q])=>({producto:P[p].name,cantidad:Math.round(q*10)/10,unidad:P[p].unit,coste_eur:Math.round(q/P[p].env*price(p)*100)/100})).sort((a,b)=>a.producto.localeCompare(b.producto,"es"))}};
+      compra:Object.entries(compra).map(([p,q])=>({producto:P[p].name,cantidad:Math.round(q*10)/10,unidad:P[p].unit,coste_eur:Math.round(q/P[p].env*price(p)*100)/100})).sort((a,b)=>a.producto.localeCompare(b.producto,"es")),
+      comido:comidoParaPlato(plato),compras:comprasParaPlato()}};
 }
 // Deja el menú en el buzón. Con la orden caducada ya no se escribe: Plato se queda con el último
 async function publicaMenu(){
@@ -135,6 +159,7 @@ save=function(){_saveOrden();if(ordenActiva()){clearTimeout(_ordTimer);_ordTimer
 // Mira si hay una orden sin contestar
 async function miraBuzon(){
   if(!S.onboarded)return;
+  publicaMenu();   // con el paso de las horas hay más comidas hechas, aunque no se haya tocado nada
   try{const o=leeOrden(await suiteTx("readonly",s=>s.get(ORDEN_ESQ)));
     const antes=ordenNueva&&ordenNueva.generado;
     ordenNueva=o&&o.hasta>=todayISO()&&o.generado!==S.ordenVista?o:null;

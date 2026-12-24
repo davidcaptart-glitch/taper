@@ -1119,6 +1119,15 @@
         "El postre solo sale si lo pueden tomar todos los que están en esa comida, según sus alergias, su dieta y lo que no pueden comer.",
         "Si alguien no puede tomar yogur, sale fruta y te dice por qué."
       ]
+    },
+    {
+      "version": 132,
+      "fecha": "2026-12-24",
+      "titulo": "Plato ya sabe lo que has comido",
+      "cambios": [
+        "Si sigues el menú de Plato, Táper le cuenta qué platos has comido y qué has comprado. Así no tienes que apuntarlo allí.",
+        "Todo se queda en tu móvil. Si dejas de seguir a Plato, se retira."
+      ]
     }
   ]
 }
