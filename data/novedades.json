@@ -1101,6 +1101,15 @@
         "En pausa no hay menú, ni compra, ni avisos. Antes de irte te dice qué se puede estropear.",
         "Al volver repasas qué queda en casa: lo que ya no está vuelve a la lista de la compra y se rehace el menú."
       ]
+    },
+    {
+      "version": 130,
+      "fecha": "2026-12-24",
+      "titulo": "Lo que no comes no sale en el menú",
+      "cambios": [
+        "Si sigues a Plato, lo que excluyes (alergias incluidas) ya no se cuela: tampoco en la comida de hoy, en los desayunos, en los platos fijos ni en el postre.",
+        "Si no queda ningún plato que encaje, la comida se queda sin plato y te lo dice en Hoy."
+      ]
     }
   ]
 }

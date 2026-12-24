@@ -60,7 +60,7 @@ Y además: lo elegido a mano se respeta, cada comida que se cocina tiene plato, 
 - fase 3 (v127): la pestaña Semana y los avisos que la abren (`goWeek`), los coins ocultos hasta la primera compra y solo para lo estético (`firstBuyDone`, `packsOn`), y la lista compartida, donde manda el último cambio (`trackShare`, `markOf`).
 - la pausa (v129, `js/pausa.js`): 22 días, un mes, sin fecha, quitarla y volver antes o tarde; ni menú, ni compra, ni avisos mientras dura; al volver (`casaVuelta`, `cierraPausa`), lo que ya no está en casa se vuelve a comprar, lo que sigue no, y lo pagado antes no se pierde.
 
-**`plato.js`**: la orden que manda Plato (`js/buzon.js`): qué se rechaza, que el menú llega a la proteína mínima y se acerca a las calorías, que lo excluido no sale, que al renegociar el coste nunca sube, que lo elegido a mano se respeta, que «Deshacer» y «Dejar de seguir a Plato» lo dejan como estaba y que a Plato no va nada de la familia.
+**`plato.js`**: la orden que manda Plato (`js/buzon.js`): qué se rechaza, que el menú llega a la proteína mínima y se acerca a las calorías, que lo excluido no sale por ningún camino (la comida de hoy ya pasada, platos fijos, a mano, comprados, desayunos, postre, al renegociar) y que, si no queda ningún plato apto, se deja el hueco y se avisa, que al renegociar el coste nunca sube, que lo elegido a mano se respeta, que «Deshacer» y «Dejar de seguir a Plato» lo dejan como estaba y que a Plato no va nada de la familia.
 
 ## Cómo funciona por dentro
 

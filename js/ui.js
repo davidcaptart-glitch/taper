@@ -488,8 +488,8 @@ function homeCard(){
 function safetyCard_(){
   if(!safetyNotes.length)return "";
   return `<div class="warnbox" id="safetyBox"><b>${ico("alert-triangle")} He cambiado ${safetyNotes.length===1?"un plato":safetyNotes.length+" platos"} por alergias o dieta</b>
-    <ul style="margin:6px 0 4px 18px;padding:0">${safetyNotes.map(n=>`<li>${esc(n.name)} · ${esc(DAYS[dow(n.d)].toLowerCase())} ${esc(shortDate(n.d))}, ${esc(MEAL_ART[n.meal]?MEAL_ART[n.meal].split(" ")[1]:n.meal)} · ${esc(n.who.join("; "))}</li>`).join("")}</ul>
-    <small>Ya tienes otro plato en su lugar y la lista de la compra está al día.</small> <button class="btn ghost small" id="safetyOk">Entendido</button></div>`;
+    <ul style="margin:6px 0 4px 18px;padding:0">${safetyNotes.slice(0,8).map(n=>`<li>${esc(n.name)} · ${esc(DAYS[dow(n.d)].toLowerCase())} ${esc(shortDate(n.d))}, ${esc(MEAL_ART[n.meal]?MEAL_ART[n.meal].split(" ")[1]:n.meal)} · ${esc(n.who.join("; "))}</li>`).join("")}${safetyNotes.length>8?`<li>y ${safetyNotes.length-8} más</li>`:""}</ul>
+    <small>Los he cambiado por otros que sí encajan y la lista de la compra está al día.</small> <button class="btn ghost small" id="safetyOk">Entendido</button></div>`;
 }
 // Fila compacta con las comidas pequeñas del día
 function smallLine(d){

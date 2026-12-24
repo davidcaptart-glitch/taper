@@ -8,7 +8,7 @@ const HOY = "2026-11-01";
 // Una sola app para todos los casos: cada uno empieza con la misma casa y el mismo menú ya hecho
 const app = cargarApp({ semilla: 7, hoy: HOY + "T10:00:00" }); crearCasa(app);
 app.ev("ensureHorizon();save();globalThis.__casa=JSON.stringify(S)");
-function casa() { app.reloj(HOY + "T10:00:00"); app.ev("S=mergeState(JSON.parse(__casa));save()"); return app }
+function casa() { app.reloj(HOY + "T10:00:00"); app.ev("S=mergeState(JSON.parse(__casa));safetyNotes=[];save()"); return app }
 // Una orden como la que escribe Plato: 14 días, más hidratos los de correr
 function orden({ desde = HOY, semana = 40, min = 30, excluidos = [], ronda = 1, barata = [] } = {}) {
   const dias = Array.from({ length: 14 }, (_, i) => {
@@ -47,6 +47,62 @@ caso("macros", "El menú llega a la proteína mínima en todas las comidas y se 
 caso("excluidos", "Lo excluido no sale en los platos nuevos, se escriba como se escriba", ok => {
   const app = casa(), ps = principales(acepta(app, orden({ excluidos: ["champiñón", "Mariscos", "atunes"] })));
   for (const p of ps) { const n = app.ev(`RX["${p.receta}"].ing.map(([x])=>P[x].name).join(", ")`); ok(!p.excluidos.length && !/champi|gamba|langostino|mejill|at[uú]n/i.test(n), `${p.nombre}: ${n}`) }
+});
+// Lo excluido puede ser una alergia: se mira por todos los caminos que ponen platos, no solo al elegirlos
+const LACT = `R.filter(r=>!r.small&&!r.cap&&r.kid&&r.fridge>=2&&recipeAllergens(r).includes("lacteos"))`;
+const conLacteos = (app, m) => m.datos.dias.flatMap(d => d.platos.filter(p => p.excluidos.length || app.ev(`recipeAllergens(RX["${p.receta}"]).includes("lacteos")`)).map(p => `${fecha(d.fecha)} ${p.momento}: ${p.nombre}`));
+caso("excluidos-hoy", "La comida de hoy con su hora ya pasada tampoco sale con algo excluido", ok => {
+  const app = casa(); app.reloj("2026-11-07T16:00:00");
+  app.ev(`S.plans["2026-11-02"].slots["2026-11-07|comida"]={recipe:${LACT}[0].id};save()`);
+  const m = acepta(app, orden({ desde: "2026-11-07", excluidos: ["lácteos"] })), malos = conLacteos(app, m);
+  ok(!malos.length && m.datos.cumplimiento.excluidos === 0, malos.join(" · "));
+  ok(app.ev(`safetyNotes.some(n=>n.d==="2026-11-07"&&n.meal==="comida"&&/lácteos/.test(n.who.join()))`), "no se avisa del plato cambiado");
+});
+caso("excluidos-caminos", "Lo excluido tampoco sale en platos fijos, elegidos a mano, ya comprados, repetidos ni en desayunos", ok => {
+  const app = casa();
+  app.ev(`(()=>{const l=${LACT};me().smallMeals={desayuno:Array(7).fill("casa"),merienda:Array(7).fill("casa")};S.fixed=[{id:"f1",recipe:l[1].id,dow:4,meal:"cena",who:"todas"}];
+    S.plans["2026-11-02"].slots["2026-11-05|cena"]={recipe:l[0].id,locked:true,manual:true};
+    for(const s of Object.keys(S.plans))ensureWeek(s);
+    const d=R.find(r=>r.small&&r.moments.includes("desayuno")&&recipeAllergens(r).includes("lacteos"));S.plans["2026-11-02"].small["2026-11-04"].desayuno={recipe:d.id,locked:true};
+    save();globalThis.__sin=S.plans["2026-11-02"].slots["2026-11-06|cena"].recipe===l[1].id})()`);
+  ok(app.ev("__sin"), "la prueba no ha puesto el plato fijo");
+  for (const id of ["2026-11-02|cena", "2026-11-03|cena"]) app.ev(`S.plans["2026-11-02"].slots["${id}"]={recipe:${LACT}[2].id};save()`);
+  ok(app.ev(`slotNoShop("2026-11-02|cena")`), "la prueba no tiene días fuera de la compra");
+  const m = acepta(app, orden({ excluidos: ["lácteos"] })), malos = conLacteos(app, m);
+  ok(!malos.length, malos.join(" · "));
+  ok(m.datos.dias.some(d => d.platos.some(p => p.momento === "desayuno")), "no hay desayunos: no se prueba nada");
+  // Lukas sigue pudiendo comer lácteos: la orden es solo de quien lleva la app
+  ok(app.ev(`canEat(S.people.find(p=>p.id==="k1"),${LACT}[0])&&!canEat(me(),${LACT}[0])`), "lo excluido se aplica a quien no es");
+});
+caso("excluidos-azar", "Muchos menús seguidos, a distintas horas, y ninguno trae lo excluido", ok => {
+  for (const [i, hora] of ["10:00", "15:00", "16:30", "22:30"].entries()) { const app = casa(); app.reloj(`2026-11-0${7 + i % 2}T${hora}:00`);
+    const m = acepta(app, orden({ desde: `2026-11-0${7 + i % 2}`, excluidos: ["lácteos", "huevo"] })), malos = m.datos.dias.flatMap(d => d.platos.filter(p => p.excluidos.length).map(p => d.fecha + " " + p.nombre));
+    ok(principales(m).length >= 18 && !malos.length, `${hora}: ${malos.join(" · ") || "faltan platos"}`) }
+});
+caso("excluidos-hueco", "Si no queda ningún plato apto se deja el hueco y se avisa en Hoy", ok => {
+  const app = casa(), grupos = app.copia("[...new Set(R.map(r=>r.group))]"), m = acepta(app, orden({ excluidos: grupos }));
+  ok(!principales(m).length, principales(m).slice(0, 3).map(p => p.nombre).join(" · "));
+  ok(/sin plato/.test(app.ev("ordenCard()")), "no se avisa de los huecos");
+});
+caso("excluidos-ronda", "Al renegociar, si vuelve el menú de antes, lo que ahora se excluye se cambia igual", ok => {
+  const app = casa(); acepta(app, orden({ semana: 15 }));
+  const real = app.ev("globalThis.__redo=redoFromToday;1"); app.ev("redoFromToday=()=>{}");   // el menú nuevo no abarata: se recupera el de antes
+  const m = acepta(app, orden({ semana: 10, ronda: 2, excluidos: ["lácteos", "huevo", "gluten"] })); app.ev("redoFromToday=__redo");
+  ok(real && m.datos.cumplimiento.excluidos === 0, `${m.datos.cumplimiento.excluidos} platos con algo excluido`);
+});
+caso("excluidos-cocinado", "Lo ya cocinado no se borra: se le dice a Plato y se avisa en Hoy; «Deshacer» recupera lo quitado", ok => {
+  const app = casa(); app.reloj("2026-11-07T22:30:00");
+  app.ev(`S.plans["2026-11-02"].slots["2026-11-07|cena"]={recipe:${LACT}[0].id};S.plans["2026-11-02"].slots["2026-11-08|cena"]={recipe:${LACT}[1].id,locked:true};S.cooked={...(S.cooked||{}),"2026-11-07|cena":{at:"2026-11-07"}};save()`);
+  const platos = () => app.ev(`JSON.stringify(Object.entries(S.plans).map(([s,w])=>[s,Object.entries(w.slots).map(([id,v])=>[id,v.recipe]).sort(),w.small]))`), antes = platos(), m = acepta(app, orden({ desde: "2026-11-07", excluidos: ["lácteos"] }));
+  const malos = conLacteos(app, m); ok(malos.length === 1 && /sáb 7\/11 cena/.test(malos[0]), malos.join(" · ") || "ha borrado lo cocinado");
+  ok(/ya estaba hecho/.test(app.ev("ordenCard()")), "no se avisa en Hoy");
+  app.ev("__deshacer()"); ok(platos() === antes && !app.ev("safetyNotes.length"), "deshacer no lo deja como estaba");
+});
+caso("excluidos-postre", "El postre tampoco lleva lo excluido", ok => {
+  const app = casa(); app.ev(`S.home.postre={comida:"yogur",cena:"alterna"};S.days["2026-11-10"]={postre:{cena:"yogur"}};save()`);
+  const postres = () => app.copia(`Array.from({length:14},(_,i)=>addDays("2026-11-02",i)).flatMap(d=>["comida","cena"].map(m=>(postreFor(d,m)||{}).pid)).filter(Boolean)`);
+  ok(postres().includes("yogur"), "la prueba no pone yogur"); acepta(app, orden({ excluidos: ["lácteos", "plátano"] }));
+  const p = postres(); ok(p.length > 5 && !p.includes("yogur") && !p.includes("platano"), p.join());
 });
 caso("barato", "Con menos presupuesto el menú sale más barato y la proteína mínima no baja", ok => {
   const app = casa(), caro = acepta(app, orden({ semana: 60 })), barato = acepta(app, orden({ semana: 25, ronda: 2, barata: ["huevo", "legumbre", "atun", "pollo"] }));

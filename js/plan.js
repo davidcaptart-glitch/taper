@@ -413,7 +413,7 @@ let candMemo=null;
 const withCandMemo=f=>{const own=!candMemo;if(own)candMemo={};try{return f()}finally{if(own)candMemo=null}};
 // Menú del comedor: si el niño ya comió legumbre (pasta, pescado…) en el cole, su cena no lo repite (si quedan platos; si no, puntúa muy poco)
 const cAvoid=slot=>typeof comedorAvoid==="function"?comedorAvoid(slot):null;
-// Con una orden de Plato aceptada (js/buzon.js), de ahí se quita lo que no llega a su proteína mínima o lleva algo excluido
+// Con una orden de Plato aceptada (js/buzon.js), de ahí se quita lo que no llega a su proteína mínima (lo excluido ya lo quita canEat)
 function candidates(slot,opts={}){const l=candidates_(slot,opts);return opts.cap?l:ordenFiltra(slot,l)}
 function candidates_(slot,opts){
   let key=null;const av=cAvoid(slot);
@@ -659,13 +659,15 @@ function whyCant(p,r){
   const bad=r.ing.find(([pid])=>!dietAllows(p,pid));if(bad)return P[bad[0]].name.toLowerCase()+" ("+DIETS[dietOf(p)][1].toLowerCase()+")";
   if(!rawOk(p,r))return "platos cocinados (crudivegano)";
   if(isBaby(p)){const b=r.ing.find(([pid])=>babyNo(pid));if(b)return P[b[0]].name.toLowerCase()+" (menores de 3 años)"}
+  const o=ordenNoPuede(p,r)?ordenExcluidos(r,ordenActiva().excluidos):[];if(o.length)return o.join(" ni ").toLowerCase()+" (lo dice tu orden de Plato)";
   return "algún ingrediente";
 }
 function safetySweep(start,slots,small){
   const wk=S.plans[start];if(!wk)return false;const today=todayISO();let any=false;
   const note=(d,meal,r,bad)=>{if(!safetyNotes.some(n=>n.d===d&&n.meal===meal&&n.rid===r.id))safetyNotes.push({d,meal,rid:r.id,name:r.name,who:bad.map(p=>(isMe(p)?"tú":personName(p))+": "+whyCant(p,r))})};
   if(!small){for(const sl of slots||buildSlots(start)){if(sl.date<today)continue;const v=wk.slots[sl.id],r=v&&RX[v.recipe];if(!r)continue;
-    const bad=unsafeFor(slotPeople(sl),r);if(bad.length){delete wk.slots[sl.id];note(sl.date,sl.meal,r,bad);any=true}}}
+    // Lo que Plato excluye también se quita, salvo si ya lo cocinaste o lo contestaste: eso ya pasó (se avisa en Hoy, ordenAviso)
+    const hecho=(S.cooked||{})[sl.id]||(S.meals||{})[sl.id],bad=hecho?slotPeople(sl).filter(p=>!canEatOwn(p,r)):unsafeFor(slotPeople(sl),r);if(bad.length){delete wk.slots[sl.id];note(sl.date,sl.meal,r,bad);any=true}}}
   else for(const [d,dd] of Object.entries(wk.small||{})){if(d<today)continue;
     for(const [m,v] of Object.entries(dd)){const r=v&&RX[v.recipe];if(!r)continue;const bad=unsafeFor(smallEaters(d,m),r);
       if(bad.length){delete dd[m];note(d,m,r,bad);any=true}}}

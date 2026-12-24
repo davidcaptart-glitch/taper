@@ -3,7 +3,9 @@
    - Sale «taper.menu.v1»: tus platos con tu ración, sus macros, su coste y la compra de tu parte.
    - Las dos apps comparten dominio y, con él, la base IndexedDB «suite» (almacén «buzon», una clave por esquema). Cada app
      solo escribe sus claves. Si no la comparten (en iPhone cada app instalada tiene la suya), va el mismo documento en un archivo.
-   - Nada cambia hasta que lo aceptas, y lo comprado, lo cocinado y lo elegido a mano se respeta siempre.
+   - Nada cambia hasta que lo aceptas, y lo comprado, lo cocinado y lo elegido a mano se respeta.
+   - Lo excluido manda sobre todo (puede ser una alergia): pasa por canEat, como las alergias de tu perfil, y así no sale por ningún
+     camino. Se quita también de lo comprado, lo fijo y lo elegido a mano; si no queda ningún plato, el hueco se queda vacío y se avisa.
    El contrato está en el repositorio de Plato: docs/contrato-suite.md
    S.orden = {doc, desde (cuándo se aceptó), antes (tu ración de antes)} · S.ordenVista = última orden contestada. */
 "use strict";
@@ -48,7 +50,7 @@ const ordenActiva=()=>S.orden&&S.orden.doc&&S.orden.doc.hasta>=todayISO()?S.orde
 let _ordC={};
 function ordenIdx(o){
   if(_ordC.o!==o||_ordC.R!==R){const m={};for(const x of o.dias)for(const c of x.comidas)m[x.fecha+"|"+c.momento]=c;
-    _ordC={o,R,m,exc:new Set(o.excluidos.length?R.filter(r=>ordenExcluidos(r,o.excluidos).length):[])}}
+    _ordC={o,R,m,prod:{},exc:new Set(o.excluidos.length?R.filter(r=>ordenExcluidos(r,o.excluidos).length):[])}}
   return _ordC}
 const ordenComida=(o,d,meal)=>ordenIdx(o).m[d+"|"+meal]||null;
 // Lo que tiene que cumplir un hueco: lo que comes ese día y, si sale táper, la comida de mañana
@@ -71,14 +73,19 @@ function ordenPalabrasReceta(r){
 function ordenExcluidos(r,lista){
   return lista.filter(t=>{const ws=ordPalabras(t);return ws.length&&ordenPalabrasReceta(r).some(i=>ws.every(w=>i.includes(w)))})}
 
+// ¿Lleva algo que excluye la orden que sigues? Solo cuenta para ti: los demás comen lo suyo
+const ordenNoPuede=(p,r)=>{if(!S.orden||!isMe(p))return false;const o=ordenActiva();return !!o&&!!o.excluidos.length&&ordenIdx(o).exc.has(r)};
+// Lo mismo con un producto suelto (el postre)
+const ordenProducto=pid=>{const o=ordenActiva();if(!o||!o.excluidos.length)return false;const c=ordenIdx(o).prod;
+  if(!(pid in c))c[pid]=ordenExcluidos({group:"",main:"",ing:[[pid,1]]},o.excluidos).length>0;return c[pid]};
+
 /* ---------- Cómo influye en el menú ---------- */
-// Lo que no se negocia: lo excluido y la proteína mínima de cada comida. Si no dejara nada, manda que haya plato
+// La proteína mínima de cada comida. Si no dejara nada, manda que haya plato. Lo excluido no llega aquí: lo quita canEat
 function ordenFiltra(slot,list){
   const o=ordenActiva(),cs=o?ordenDeHueco(slot):[];if(!cs.length)return list;
   const f=adultFactor(me(),slot),min=Math.max(...cs.map(c=>c.proteina_min_g));
-  const exc=ordenIdx(o).exc,sin=exc.size?list.filter(r=>!exc.has(r)):list;
-  const ok=sin.filter(r=>Math.round((r.prot||0)*f)>=min);
-  return ok.length?ok:sin.length?sin:list}
+  const ok=list.filter(r=>Math.round((r.prot||0)*f)>=min);
+  return ok.length?ok:list}
 // Lo demás suma o resta puntos: calorías, proteína e hidratos de esa comida, tope de coste, tiempo y proteína barata
 function ordenPuntos(r,slot){
   const o=ordenActiva(),cs=o?ordenDeHueco(slot):[];if(!cs.length)return 0;
@@ -150,6 +157,7 @@ function ordenRacion(o){
 // Rehace el menú para la orden y devuelve cómo deshacerlo
 function sigueOrden(o,conRacion){
   const copia=JSON.stringify({plans:S.plans,orden:S.orden||null,vista:S.ordenVista||null,factor:me().factor,tscale:S.home.tscale||null,extra:S.extraBuy||null});
+  const notas=safetyNotes.slice();
   // Lo que cuesta ahora, si lo que se pide es abaratar un menú que ya sigue a Plato
   const costeAntes=o.ronda>1&&S.orden?menuParaPlato().datos.coste_eur:null;
   const antes=S.orden&&S.orden.antes!=null?S.orden.antes:(Number(me().factor)||1);
@@ -160,9 +168,10 @@ function sigueOrden(o,conRacion){
   try{redoFromToday()}finally{if(memo)priceMemo=null}
   // El azar del menú puede dar uno más caro: entonces se queda el que había, con su ración
   if(costeAntes!=null&&menuParaPlato().datos.coste_eur>=costeAntes){const c=JSON.parse(copia);S.plans=c.plans;me().factor=c.factor;S.extraBuy=c.extra||undefined}
+  safetyAll();   // el menú que había puede llevar algo que esta orden excluye
   checkBudget();
   return ()=>{const c=JSON.parse(copia);S.plans=c.plans;me().factor=c.factor;S.home.tscale=c.tscale||undefined;S.extraBuy=c.extra||undefined;
-    if(c.orden)S.orden=c.orden;else{delete S.orden;retiraMenu()}S.ordenVista=o.generado;checkBudget();save();render();toast("Vuelve el menú de antes")};
+    if(c.orden)S.orden=c.orden;else{delete S.orden;retiraMenu()}S.ordenVista=o.generado;safetyNotes=notas;checkBudget();save();render();toast("Vuelve el menú de antes")};
 }
 function aceptaOrden(o,conRacion){
   let deshacer=()=>{};
@@ -178,9 +187,23 @@ function quitaOrden(){
 
 /* ---------- Pantallas ---------- */
 const ordRango=o=>`del ${shortDate(o.desde)} al ${shortDate(o.hasta)}`;
+// Lo que hay que saber de lo excluido: comidas que se quedan sin plato y lo ya cocinado que lo lleva (hoy o en el táper de mañana)
+function ordenHuecos(){
+  const o=ordenActiva(),t=todayISO();if(!o||!o.excluidos.length)return [];
+  return o.dias.filter(x=>x.fecha>=t).flatMap(x=>["comida","cena"].map(meal=>({d:x.fecha,meal}))).filter(({d,meal})=>{
+    const x=dishOfMeal(d,meal),sid=x.state==="taper"?addDays(d,-1)+"|cena":d+"|"+meal;
+    if(x.recipe||x.sinTaper||!["cocinar","taper"].includes(x.state)||slotDone(d+"|"+meal)||fixedFor(sid.slice(0,10),sid.slice(11)))return false;
+    const v=(S.plans[weekStartFor(sid.slice(0,10))]||{slots:{}}).slots[sid];return !(v&&v.despensa)})}
+function ordenAviso(){
+  const o=ordenActiva();if(!o||!o.excluidos.length)return "";
+  const t=todayISO(),dia=d=>d===t?"hoy":DAYS[dow(d)].toLowerCase()+" "+shortDate(d),h=ordenHuecos(),li=[];
+  for(const d of [t,addDays(t,1)])for(const meal of ["comida","cena"]){const y=(S.meals||{})[d+"|"+meal]?null:ordenPlato(d,meal),e=y?ordenExcluidos(y.r,o.excluidos):[];
+    if(e.length)li.push(`<li><b>${esc(y.r.name)}</b> (${esc(dia(d))}, ${meal}) lleva ${esc(e.join(" y "))} y ya estaba hecho: no te lo comas si es una alergia.</li>`)}
+  if(h.length)li.push(`<li>${h.length===1?"Una comida se queda":h.length+" comidas se quedan"} sin plato: ${esc(h.slice(0,6).map(x=>dia(x.d)+", "+x.meal).join("; "))}${h.length>6?"…":""}. No tengo recetas que encajen sin ${esc(o.excluidos.join(", "))}.</li>`);
+  return li.length?`<div class="warnbox" id="ordenAviso"><b>${ico("alert-triangle")} Ojo con lo que no comes</b><ul style="margin:6px 0 4px 18px;padding:0">${li.join("")}</ul></div>`:""}
 function ordenCard(){
-  const o=ordenNueva;if(!o)return "";
-  return `<div class="card" id="ordenCard" style="margin-bottom:14px"><h2>${o.ronda>1?"Plato te pide un menú más barato":"Plato te dice qué necesitas comer"}</h2>
+  const o=ordenNueva;if(!o)return ordenAviso();
+  return ordenAviso()+`<div class="card" id="ordenCard" style="margin-bottom:14px"><h2>${o.ronda>1?"Plato te pide un menú más barato":"Plato te dice qué necesitas comer"}</h2>
     <p class="small" style="margin:0 0 10px">${o.ronda>1?"Con la misma proteína. ":""}Puedo ajustar tu menú ${ordRango(o)}. No cambia nada hasta que lo aceptes.</p>
     <div class="actions"><button class="btn" id="ordVer">Ver qué cambia</button><button class="btn ghost" id="ordNo">Ahora no</button></div></div>`}
 function bindOrdenCard(){
@@ -203,10 +226,10 @@ function openOrden(o){
       ${o.excluidos.length?li("Sin",esc(o.excluidos.join(", "))):""}
       ${o.barata.length?li("Proteína barata",esc(o.barata.map(b=>b==="atun"?"atún":b).join(", "))):""}</ul>
     ${sinNada.length?`<p class="small">No reconozco ${esc(sinNada.map(x=>`«${x}»`).join(", "))} en mis recetas: revisa tú los platos.</p>`:""}
-    ${o.excluidos.length?`<p class="small muted">Si es una alergia, ponla también en tu perfil de Táper: ahí se vigila cada ingrediente.</p>`:""}
+    ${o.excluidos.length?`<p class="small muted">Si es una alergia, ponla también en tu perfil de Táper: así se vigila aunque dejes de seguir a Plato.</p>`:""}
     ${falta.length?`<p class="small">Plato cuenta con que el ${dn(falta)} comes de táper, y tu semana de Táper no. Puedes cambiarla en Perfil › Tu semana normal.</p>`:""}
     ${Math.abs(f-fa)>=0.05?`<label class="alt" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ordRac" checked style="width:auto;margin-top:4px"><span><b>Cambiar mi ración de ×${n1(fa)} a ×${n1(f)}</b><small>Para llegar a esas calorías con comida y cena. También cambia lo que se compra.</small></span></label>`:""}
-    <p class="small">Rehago tus platos desde hoy. Se quedan como están los que ya has comprado, cocinado o elegido a mano.${otros?" En las comidas que compartes, los demás comen el mismo plato con su ración de siempre.":""}</p>
+    <p class="small">Rehago tus platos desde hoy. Se quedan como están los que ya has comprado, cocinado o elegido a mano${o.excluidos.length?", salvo los que aún no has cocinado y llevan algo que no comes":""}.${otros?" En las comidas que compartes, los demás comen el mismo plato con su ración de siempre.":""}</p>
     <div class="actions"><button class="btn" id="ordSi">Rehacer mi menú</button><button class="btn ghost" id="ordNo2">Ahora no</button></div></div>`);
   dlg.querySelector("#ordSi").onclick=()=>{const c=dlg.querySelector("#ordRac");dlg.close();aceptaOrden(o,!!(c&&c.checked))};
   dlg.querySelector("#ordNo2").onclick=()=>{dlg.close();dejaOrden(o)}}
