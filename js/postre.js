@@ -11,8 +11,9 @@ const FRUTA_MES={1:["mandarina","naranja","kiwi","pera","manzana","platano"],2:[
   4:["platano","naranja","kiwi","manzana","pera"],5:["platano","manzana","pera","naranja"],6:["platano","manzana","pera"],7:["platano","manzana","pera"],8:["platano","manzana","pera"],
   9:["manzana","pera","platano"],10:["manzana","pera","mandarina","platano","kiwi"],11:["mandarina","manzana","kiwi","pera","naranja","platano"],12:["mandarina","naranja","kiwi","manzana","pera","platano"]};
 const postreModo=meal=>((S.home||{}).postre||{})[meal]||"no";
-// Lo que excluye tu orden de Plato tampoco sale de postre si tú estás en esa comida
-const postreVale=(pid,d,meal)=>!!P[pid]&&!(ordenProducto(pid)&&postreEaters(d,meal).some(isMe));
+// Es uno para todos: solo vale si lo pueden tomar todos los que están (alergias, dieta, «no puede» y lo que excluye tu orden de Plato)
+const postreNoPuede=(pid,d,meal)=>postreEaters(d,meal).find(p=>!canEatPid(p,pid)||(isMe(p)&&ordenProducto(pid)));
+const postreVale=(pid,d,meal)=>!!P[pid]&&!postreNoPuede(pid,d,meal);
 const frutaDe=(d,meal)=>{const l=(FRUTA_MES[Number(d.slice(5,7))]||["manzana"]).filter(p=>P[p]&&(!meal||postreVale(p,d,meal)));return l.length?l[(Number(d.slice(8))+(Number(d.slice(5,7))*3))%l.length]:null};
 // Quién toma postre en esa comida (los que comen en casa o se llevan el táper)
 function postreEaters(d,meal){
@@ -32,7 +33,8 @@ function postreFor(d,meal){
   if(meal==="cena"&&typeof S.comedor==="object")for(const k of kidsAt(d,"cena")){const c=((S.comedor||{})[k.id]||{})[d];if(!c||!c.postre)continue;
     if((c.postre==="yogur"||c.postre==="lacteo")&&tipo==="yogur"){tipo="fruta";por=`${personName(k)} tomó yogur en el cole`}
     else if(c.postre==="fruta"&&tipo==="fruta"&&modo!=="fruta"&&P.yogur){tipo="yogur";por=`${personName(k)} tomó fruta en el cole`}}
-  if(tipo==="yogur"&&P.yogur&&!postreVale("yogur",d,meal)){tipo="fruta";por=null}
+  const sin=tipo==="yogur"&&P.yogur&&postreNoPuede("yogur",d,meal);
+  if(sin){tipo="fruta";por=isMe(sin)?"no puedes tomar yogur":personName(sin)+" no puede tomar yogur"}
   const pid=tipo==="yogur"?(P.yogur?"yogur":null):frutaDe(d,meal);
   return pid?{pid,nombre:P[pid].name,por}:null;
 }

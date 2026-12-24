@@ -1110,6 +1110,15 @@
         "Si sigues a Plato, lo que excluyes (alergias incluidas) ya no se cuela: tampoco en la comida de hoy, en los desayunos, en los platos fijos ni en el postre.",
         "Si no queda ningún plato que encaje, la comida se queda sin plato y te lo dice en Hoy."
       ]
+    },
+    {
+      "version": 131,
+      "fecha": "2026-12-24",
+      "titulo": "El postre también respeta las alergias",
+      "cambios": [
+        "El postre solo sale si lo pueden tomar todos los que están en esa comida, según sus alergias, su dieta y lo que no pueden comer.",
+        "Si alguien no puede tomar yogur, sale fruta y te dice por qué."
+      ]
     }
   ]
 }

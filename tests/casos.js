@@ -504,4 +504,26 @@ caso("pausa-olvido", "Volver tarde y un mes entero parado: los días sin abrir l
   T.ok("pausa-olvido", N, st !== "{}" && ev(`Object.keys(despensaState().stock).length`) > 0, "se pierde lo que sí queda en casa");
 });
 
+/* Postre: es uno para todos, así que tiene que poder tomarlo cada uno de los que están */
+caso("postre-alergias", "Postre: nunca lleva algo que uno de los que comen no puede tomar", () => {
+  const N = "Postre: nunca lleva algo que uno de los que comen no puede tomar";
+  const DIAS = `Array.from({length:28},(_,i)=>addDays("2026-11-02",i)).flatMap(d=>["comida","cena"].map(m=>({d,m,p:postreFor(d,m),k:postreEaters(d,m).some(p=>p.id==="k1"),yo:postreEaters(d,m).some(isMe)}))).filter(x=>x.p)`;
+  const nueva = extra => { const app = casa(); app.ev(`S.home.postre={comida:"yogur",cena:"alterna"};S.days["2026-11-10"]={...(S.days["2026-11-10"]||{}),postre:{cena:"yogur"}};${extra};save()`); return app };
+  const pids = (app, f = () => true) => app.copia(DIAS).filter(f).map(x => x.p.pid);
+  T.ok("postre-alergias", N, pids(nueva("")).includes("yogur"), "la prueba no pone yogur");
+  for (const [que, extra, malo] of [["alergia", `me().allergies=["lacteos"]`, "yogur"], ["vegano", `me().diet="vegano"`, "yogur"], ["no puede plátano", `me().tastes.ing.platano=-9`, "platano"], ["no puede yogur", `me().tastes.ing.yogur=-9`, "yogur"]]) {
+    const app = nueva(extra), l = pids(app, x => x.yo), compra = app.copia(`(monthUses("2026-11")||[]).filter(u=>u.postre&&postreEaters(u.date,u.slot.meal).some(isMe)).map(u=>u.pid)`);
+    T.ok("postre-alergias", N, l.length > 10 && !l.includes(malo), `${que}: ${l.length} postres, con ${malo}: ${l.filter(x => x === malo).length}`);
+    T.ok("postre-alergias", N, compra.length > 0 && !compra.includes(malo), `${que}: la compra trae ${malo} de postre (${compra.length} usos)`);
+  }
+  // Si el alérgico es Lukas, solo cambia cuando está él, y se dice por qué
+  const app = nueva(`S.people.find(p=>p.id==="k1").allergies=["lacteos"]`), con = pids(app, x => x.k), sin = pids(app, x => !x.k);
+  T.ok("postre-alergias", N, con.length > 0 && !con.includes("yogur"), "Lukas es alérgico y hay yogur estando él");
+  T.ok("postre-alergias", N, sin.includes("yogur"), "sin Lukas en la mesa también se quita el yogur");
+  T.ok("postre-alergias", N, app.copia(DIAS).some(x => x.k && /no puede tomar yogur/.test(x.p.por || "")), "no se dice por qué");
+  // Al cambiarlo a mano tampoco se ofrece
+  const mano = nueva(`me().allergies=["lacteos"]`), v = mano.copia(`Array.from({length:6},()=>{cyclePostre("2026-11-12","cena");return ((S.days["2026-11-12"].postre)||{}).cena||"siempre"})`);
+  T.ok("postre-alergias", N, !v.includes("yogur") && v.includes("no") && v.includes("siempre"), v.join(", "));
+  T.ok("postre-alergias", N, !mano.errores.length, JSON.stringify(mano.errores[0]));
+});
 T.fin();

@@ -73,7 +73,9 @@ const babyNo=pid=>BABY_NO.has(pid)||((P[pid]&&P[pid].org)||[]).includes("miel")|
 // ¿Puede comerlo? (alergias e intolerancias de la persona, ingredientes marcados como "no puede" y, si sigues a Plato, lo que excluye su orden)
 const canEat=(p,r)=>canEatOwn(p,r)&&!ordenNoPuede(p,r);
 // Solo por lo que dice su perfil de Táper
-const canEatOwn=(p,r)=>{const al=p.allergies||[],baby=isBaby(p);if(!rawOk(p,r))return false;return !r.ing.some(([pid])=>ingPref(p,pid)===-9||!dietAllows(p,pid)||(baby&&babyNo(pid))||(al.length&&((P[pid]&&P[pid].alg)||[]).some(a=>al.includes(a))))};
+const canEatOwn=(p,r)=>rawOk(p,r)&&r.ing.every(([pid])=>canEatPid(p,pid));
+// Lo mismo con un producto suelto (el postre)
+const canEatPid=(p,pid)=>{const al=p.allergies||[];return !(ingPref(p,pid)===-9||!dietAllows(p,pid)||(isBaby(p)&&babyNo(pid))||(al.length&&((P[pid]&&P[pid].alg)||[]).some(a=>al.includes(a))))};
 
 /* ---------- Valoraciones ---------- */
 function addRating(o){
